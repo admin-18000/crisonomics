@@ -488,24 +488,32 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 @keyframes dpFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @media (max-width:720px){.demo-prompt{flex-direction:column;align-items:flex-start}.demo-prompt-actions{width:100%;justify-content:flex-end}}
 
+
+/* I18N TOGGLE */
+.lang-toggle{display:inline-flex;background:var(--elev);border:1px solid var(--bord);border-radius:3px;overflow:hidden;font-size:10px;font-weight:500;line-height:1}
+.lang-toggle button{background:transparent;border:none;color:var(--t2);padding:6px 10px;cursor:pointer;font-family:inherit;transition:.15s;letter-spacing:.08em}
+.lang-toggle button.on{background:var(--r2);color:#fff}
+.lang-toggle button:not(.on):hover{color:var(--t1);background:var(--panel)}
+
 </style>
 </head>
 <body>
 
 <header>
   <div class="brand">
-    <h1>Théorème de <span class="a">Filiation Naturelle</span></h1>
-    <div class="sub">Vérification visuelle du théorème — v1.0</div>
+    <h1 data-i18n-html="h1">Théorème de <span class="a">Filiation Naturelle</span></h1>
+    <div class="sub" data-i18n="sub">Vérification visuelle du théorème — v1.0</div>
   </div>
   <div class="nav">
-    <span class="crumb active" id="crumb-home" onclick="goHome()">Théorème</span>
+    <span class="crumb active" id="crumb-home" onclick="goHome()" data-i18n="crumb.home">Théorème</span>
     <span class="sep" id="sep-inst" style="display:none">▸</span>
     <span class="crumb" id="crumb-inst" style="display:none"></span>
   </div>
   <div class="actions">
     <button class="btn icon" id="theme-tg" onclick="toggleTheme()" title="Clair/sombre">☾</button>
     <button class="btn" onclick="openModal('m-sources')">Sources</button>
-    <button class="btn" id="demo-btn" onclick="toggleDemo()">Démo</button>
+    <div class="lang-toggle"><button id="lang-fr" class="on" onclick="setLang('fr')">FR</button><button id="lang-en" onclick="setLang('en')">EN</button></div>
+    <button class="btn" id="demo-btn" onclick="toggleDemo()" data-i18n="btn.demo">Démo</button>
   </div>
 </header>
 
@@ -515,43 +523,41 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 <div class="view active" id="view-home">
   <div class="home-inner">
     <div class="hero">
-      <div class="kicker">Loi mathématique constitutive du coût du risque</div>
-      <h2>Le coût financier hérite de la forme du système qui le produit</h2>
-      <p class="lead">Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés structurelles pertinentes du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur trois substrats naturels — et sur leur couplage polycrise.</p>
+      <div class="kicker" data-i18n="hero.kicker2">Loi mathématique constitutive du coût du risque</div>
+      <h2 data-i18n="hero.title">Le coût financier hérite de la forme du système qui le produit</h2>
+      <p class="lead" data-i18n-html="hero.lead">Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés structurelles pertinentes du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur trois substrats naturels — et sur leur couplage polycrise.</p>
     </div>
     <div class="theorem-box">
-      <div class="label">Énoncé — Théorème</div>
+      <div class="label" data-i18n="theorem.label">Énoncé — Théorème</div>
       <div class="formula">C(t) = F[X(t)]</div>
-      <p class="desc">où <strong>F</strong> est un opérateur de filiation dont la forme est <em>morpho-adaptée</em> au générateur X(t) — c'est-à-dire dont la morphologie mathématique préserve <strong>l'ensemble</strong> des propriétés dynamiques du système naturel producteur. Un modèle qui trahit cette filiation sur une ou plusieurs propriétés est <strong style="color:var(--dy)">dysmorphique</strong>.</p>
+      <p class="desc" data-i18n-html="theorem.desc">où <strong>F</strong> est un opérateur de filiation dont la forme est <em>morpho-adaptée</em> au générateur X(t) — c'est-à-dire dont la morphologie mathématique préserve <strong>l'ensemble</strong> des propriétés dynamiques du système naturel producteur. Un modèle qui trahit cette filiation sur une ou plusieurs propriétés est <strong style="color:var(--dy)">dysmorphique</strong>.</p>
     </div>
     <div class="corollaries">
-      <div class="corol"><div class="n">COROLLAIRE 1</div><div class="t">Démarcation</div><div class="d">La filiation cesse dès qu'un maillon devient conventionnel (contrat, plafond) — introduisant un point de bascule.</div></div>
-      <div class="corol"><div class="n">COROLLAIRE 2</div><div class="t">Audit morpho-compatibilité</div><div class="d">Six dimensions : ontologique, causale, dynamique, temporelle, spatiale, épistémique.</div></div>
-      <div class="corol"><div class="n">COROLLAIRE 3</div><div class="t">Synchronie ontologique</div><div class="d">Un modèle morpho-adapté est synchrone avec son générateur par construction, non par méthode.</div></div>
+      <div class="corol"><div class="n" data-i18n="corol.1.n">COROLLAIRE 1</div><div class="t" data-i18n="corol.1.t">Démarcation</div><div class="d" data-i18n="corol.1.d">La filiation cesse dès qu'un maillon devient conventionnel (contrat, plafond) — introduisant un point de bascule.</div></div>
+      <div class="corol"><div class="n" data-i18n="corol.2.n">COROLLAIRE 2</div><div class="t" data-i18n="corol.2.t">Audit morpho-compatibilité</div><div class="d" data-i18n="corol.2.d">Six dimensions : ontologique, causale, dynamique, temporelle, spatiale, épistémique.</div></div>
+      <div class="corol"><div class="n" data-i18n="corol.3.n">COROLLAIRE 3</div><div class="t" data-i18n="corol.3.t">Synchronie ontologique</div><div class="d" data-i18n="corol.3.d">Un modèle morpho-adapté est synchrone avec son générateur par construction, non par méthode.</div></div>
     </div>
     <div class="demo-prompt" id="demo-prompt">
-      <div class="demo-prompt-text">
-        <b>Démo guidée</b> — parcourt les 10 vues en ~2 minutes. Démarrage automatique dans <span id="demo-countdown">10</span>s, ou explorez librement ci-dessous.
-      </div>
+      <div class="demo-prompt-text" data-i18n="prompt.text"><b>Démo guidée</b> — parcourt les 10 vues en ~2 minutes. Démarrage automatique dans <span id="demo-countdown">10</span>s, ou explorez librement ci-dessous.</div>
       <div class="demo-prompt-actions">
-        <button class="dp-btn dp-btn-secondary" onclick="cancelAutoDemo()" title="Annuler le démarrage automatique">Annuler</button>
-        <button class="dp-btn dp-btn-primary" onclick="startNow()" title="Lancer immédiatement">▶ Lancer maintenant</button>
+        <button class="dp-btn dp-btn-secondary" onclick="cancelAutoDemo()" data-i18n="prompt.cancel">Annuler</button>
+        <button class="dp-btn dp-btn-primary" onclick="startNow()" data-i18n="prompt.start">▶ Lancer maintenant</button>
       </div>
     </div>
-    <div class="instances-title">Sélectionnez un <span>système générateur</span> pour vérifier le théorème</div>
+    <div class="instances-title" data-i18n-tpl="instances"><span data-i18n="instances.title.pre">Sélectionnez un </span><span data-i18n="instances.title.mid">système générateur</span><span data-i18n="instances.title.post"> pour vérifier le théorème</span></div>
     <div class="instances">
-      <div class="inst-card" onclick="openInstance('climat')"><span class="ico">🌡️</span><div class="cat">Physique</div><div class="n">Climat</div><div class="desc">Bascule à seuils. Mémoire longue, hystérèse, queues lourdes.</div><div class="props">Pareto généralisée<br>ξ ≈ 0.45</div></div>
-      <div class="inst-card" onclick="openInstance('epidemie')"><span class="ico">🦠</span><div class="cat">Biologie</div><div class="n">Épidémie virale</div><div class="desc">Bascule à R=1. Explosion exponentielle, réseau scale-free.</div><div class="props">Loi puissance<br>γ ≈ 2.3</div></div>
-      <div class="inst-card" onclick="openInstance('bio')"><span class="ico">⚗️</span><div class="cat">Chimie</div><div class="n">Bioaccumulation</div><div class="desc">Persistance ultra-longue. Seuils toxicologiques.</div><div class="props">Log-normale<br>σ ≈ 0.9</div></div>
-      <div class="inst-card" onclick="openInstance('cyber')" style="border-color:var(--st)"><span class="ico">💻</span><div class="cat">Socio-technique</div><div class="n">Cyber</div><div class="desc">Corrélation extrême, adversarialité, propagation scale-free. 1re place France Assureurs 9 ans consécutifs.</div><div class="props">Loi de puissance<br>γ ≈ 1.9 (Verizon)</div></div>
-      <div class="inst-card polycrise" onclick="openPolycrise()"><span class="ico">🔗</span><div class="cat">Polycrise</div><div class="n">Couplage</div><div class="desc">Les quatre substrats couplés avec leurs interdépendances causales.</div><div class="props">Théorème étendu<br>multi-générateurs</div></div>
-      <div class="inst-card" onclick="openRecits()" style="border-color:var(--r2)"><span class="ico">🔭</span><div class="cat">Trichotomie</div><div class="n">Récits climat</div><div class="desc">Split-screen isomorphique. Quatre récits : inaction, à temps, tardive, mal-action.</div><div class="props">Triplet<br>montant × timing × espace</div></div>
-      <div class="inst-card" onclick="openBoucle()" style="border-color:var(--mo)"><span class="ico">⟲</span><div class="cat">Fermeture causale</div><div class="n">Boucle d'action</div><div class="desc">L'action informée par le coût rétroagit sur le générateur. Cinq exemples empiriques.</div><div class="props">C(t) → Action → X(t)<br>théorème étendu</div></div>
-      <div class="inst-card" onclick="openRegime()" style="border-color:var(--th)"><span class="ico">⏱</span><div class="cat">Diagnostic présent</div><div class="n">Régime déjà là</div><div class="desc">Dette prudentielle cachée — même mécanisme sur climat et cyber.</div><div class="props">Dette cachée<br>cas documentés</div></div>
-      <div class="inst-card" onclick="openEcart()" style="border-color:var(--dy)"><span class="ico">⇅</span><div class="cat">Écart structurel</div><div class="n">Facteur N</div><div class="desc">Le coût morpho-adapté est de l'ordre de N fois le coût standard. Pas une marge, un facteur.</div><div class="props">C_filial ≈ N × C_standard<br>N &gt; 1 structurellement</div></div>
-      <div class="inst-card" onclick="openPrincipe()" style="border-color:var(--r2)"><span class="ico">⚖</span><div class="cat">Principe de méthode</div><div class="n">Sincérité de coûtenance</div><div class="desc">Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Six déclarations conditionnent la sincérité.</div><div class="props">Ni sous-estimer<br>ni surestimer</div></div>
+      <div class="inst-card" onclick="openInstance('climat')"><span class="ico">🌡️</span><div class="cat" data-i18n="card.climat.cat">Physique</div><div class="n" data-i18n="card.climat.n">Climat</div><div class="desc" data-i18n="card.climat.d">Bascule à seuils. Mémoire longue, hystérèse, queues lourdes.</div><div class="props" data-i18n-html="card.climat.p">Pareto généralisée<br>ξ ≈ 0.45</div></div>
+      <div class="inst-card" onclick="openInstance('epidemie')"><span class="ico">🦠</span><div class="cat" data-i18n="card.epidemie.cat">Biologie</div><div class="n" data-i18n="card.epidemie.n">Épidémie virale</div><div class="desc" data-i18n="card.epidemie.d">Bascule à R=1. Explosion exponentielle, réseau scale-free.</div><div class="props" data-i18n-html="card.epidemie.p">Loi puissance<br>γ ≈ 2.3</div></div>
+      <div class="inst-card" onclick="openInstance('bio')"><span class="ico">⚗️</span><div class="cat" data-i18n="card.bio.cat">Chimie</div><div class="n" data-i18n="card.bio.n">Bioaccumulation</div><div class="desc" data-i18n="card.bio.d">Persistance ultra-longue. Seuils toxicologiques.</div><div class="props" data-i18n-html="card.bio.p">Log-normale<br>σ ≈ 0.9</div></div>
+      <div class="inst-card" onclick="openInstance('cyber')" style="border-color:var(--st)"><span class="ico">💻</span><div class="cat" data-i18n="card.cyber.cat">Socio-technique</div><div class="n" data-i18n="card.cyber.n">Cyber</div><div class="desc" data-i18n="card.cyber.d">Corrélation extrême, adversarialité, propagation scale-free. 1re place France Assureurs 9 ans consécutifs.</div><div class="props" data-i18n-html="card.cyber.p">Loi de puissance<br>γ ≈ 1.9 (Verizon)</div></div>
+      <div class="inst-card polycrise" onclick="openPolycrise()"><span class="ico">🔗</span><div class="cat" data-i18n="card.polycrise.cat">Polycrise</div><div class="n" data-i18n="card.polycrise.n">Couplage</div><div class="desc" data-i18n="card.polycrise.d">Les quatre substrats couplés avec leurs interdépendances causales.</div><div class="props" data-i18n-html="card.polycrise.p">Théorème étendu<br>multi-générateurs</div></div>
+      <div class="inst-card" onclick="openRecits()" style="border-color:var(--r2)"><span class="ico">🔭</span><div class="cat" data-i18n="card.recits.cat">Trichotomie</div><div class="n" data-i18n="card.recits.n">Récits climat</div><div class="desc" data-i18n="card.recits.d">Split-screen isomorphique. Quatre récits : inaction, à temps, tardive, mal-action.</div><div class="props" data-i18n-html="card.recits.p">Triplet<br>montant × timing × espace</div></div>
+      <div class="inst-card" onclick="openBoucle()" style="border-color:var(--mo)"><span class="ico">⟲</span><div class="cat" data-i18n="card.boucle.cat">Fermeture causale</div><div class="n" data-i18n="card.boucle.n">Boucle d'action</div><div class="desc" data-i18n="card.boucle.d">L'action informée par le coût rétroagit sur le générateur. Cinq exemples empiriques.</div><div class="props" data-i18n-html="card.boucle.p">C(t) → Action → X(t)<br>théorème étendu</div></div>
+      <div class="inst-card" onclick="openRegime()" style="border-color:var(--th)"><span class="ico">⏱</span><div class="cat" data-i18n="card.regime.cat">Diagnostic présent</div><div class="n" data-i18n="card.regime.n">Régime déjà là</div><div class="desc" data-i18n="card.regime.d">Dette prudentielle cachée — même mécanisme sur climat et cyber.</div><div class="props" data-i18n-html="card.regime.p">Dette cachée<br>cas documentés</div></div>
+      <div class="inst-card" onclick="openEcart()" style="border-color:var(--dy)"><span class="ico">⇅</span><div class="cat" data-i18n="card.ecart.cat">Écart structurel</div><div class="n" data-i18n="card.ecart.n">Facteur N</div><div class="desc" data-i18n="card.ecart.d">Le coût morpho-adapté est de l'ordre de N fois le coût standard. Pas une marge, un facteur.</div><div class="props" data-i18n-html="card.ecart.p">C_filial ≈ N × C_standard<br>N &gt; 1 structurellement</div></div>
+      <div class="inst-card" onclick="openPrincipe()" style="border-color:var(--r2)"><span class="ico">⚖</span><div class="cat" data-i18n="card.principe.cat">Principe de méthode</div><div class="n" data-i18n="card.principe.n">Sincérité de coûtenance</div><div class="desc" data-i18n="card.principe.d">Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Six déclarations conditionnent la sincérité.</div><div class="props" data-i18n-html="card.principe.p">Ni sous-estimer<br>ni surestimer</div></div>
     </div>
-    <div class="home-footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit) et cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème.</div>
+    <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit) et cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème.</div>
   </div>
 </div>
 
@@ -560,9 +566,9 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
   <div class="inst-header">
     <div class="inst-title"><span class="ic" id="ih-ico">🌡️</span><div class="txt"><div class="cat" id="ih-cat">Physique</div><div class="nm" id="ih-nm">Climat</div></div></div>
     <div class="tabs">
-      <button class="tab active" data-tab="tab-forme" onclick="switchTab('tab-forme')">Forme</button>
-      <button class="tab" data-tab="tab-dyn" onclick="switchTab('tab-dyn')">Dynamique</button>
-      <button class="tab" data-tab="tab-audit" onclick="switchTab('tab-audit')">Audit</button>
+      <button class="tab active" data-tab="tab-forme" onclick="switchTab('tab-forme')" data-i18n="tab.forme">Forme</button>
+      <button class="tab" data-tab="tab-dyn" onclick="switchTab('tab-dyn')" data-i18n="tab.dyn">Dynamique</button>
+      <button class="tab" data-tab="tab-audit" onclick="switchTab('tab-audit')" data-i18n="tab.audit">Audit</button>
     </div>
     <div style="width:80px"></div>
   </div>
@@ -570,73 +576,71 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
   <!-- FORME -->
   <div class="tab-content active" id="tab-forme">
     <aside class="forme-side">
-      <div class="forme-explain">
-        <strong>Vérification du théorème.</strong> Les six dimensions du <em>Corollaire 2</em> sont instanciées pour ce générateur. Pour chacune, deux courbes : la forme <em>vraie</em> du système (orange) et celle du modèle statistique (bleu). Un modèle <em>morpho-adapté</em> les fait coïncider sur <strong>toutes</strong> les dimensions.
-      </div>
+      <div class="forme-explain" data-i18n="forme.explain"><strong>Vérification du théorème.</strong> Les six dimensions du <em>Corollaire 2</em> sont instanciées pour ce générateur. Pour chacune, deux courbes : la forme <em>vraie</em> du système (orange) et celle du modèle statistique (bleu). Un modèle <em>morpho-adapté</em> les fait coïncider sur <strong>toutes</strong> les dimensions.</div>
       <div class="morpho-slider-wrap">
-        <div class="lbl">Morpho-adaptation du modèle</div>
+        <div class="lbl" data-i18n="forme.morphoLbl">Morpho-adaptation du modèle</div>
         <div class="val" id="morpho-val">0.30</div>
         <input type="range" id="morpho-slider" min="0" max="1" step="0.01" value="0.30">
-        <div class="ends"><span>DYSMORPHIQUE</span><span>MORPHO-ADAPTÉ</span></div>
+        <div class="ends" data-i18n-html="forme.ends"><span>DYSMORPHIQUE</span><span>MORPHO-ADAPTÉ</span></div>
       </div>
       <div class="dims-legend">
-        <div><span class="dot" style="background:var(--r2)"></span>Générateur — forme naturelle</div>
-        <div style="margin-top:4px"><span class="dot" style="background:var(--r1)"></span>Modèle — représentation statistique</div>
-        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bord);font-size:9px;color:var(--t3);letter-spacing:.05em">Score par dim = recouvrement L¹. Score global = moyenne.</div>
+        <div data-i18n-html="forme.legGen"><span class="dot" style="background:var(--r2)"></span>Générateur — forme naturelle</div>
+        <div style="margin-top:4px" data-i18n-html="forme.legMod"><span class="dot" style="background:var(--r1)"></span>Modèle — représentation statistique</div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bord);font-size:9px;color:var(--t3);letter-spacing:.05em" data-i18n="forme.score">Score par dim = recouvrement L¹. Score global = moyenne.</div>
       </div>
     </aside>
     <section class="forme-main">
       <div class="forme-title-block">
-        <div class="t" id="forme-title">Six dimensions du Corollaire 2</div>
-        <div class="s">Ontologique · Causale · Dynamique · Temporelle · Spatiale · Épistémique</div>
+        <div class="t" id="forme-title" data-i18n="forme.sixDims">Six dimensions du Corollaire 2</div>
+        <div class="s" data-i18n="forme.dimList">Ontologique · Causale · Dynamique · Temporelle · Spatiale · Épistémique</div>
       </div>
       <div class="dims-grid" id="dims-grid"></div>
     </section>
     <aside class="forme-kpis">
       <div class="global-score">
-        <div class="lbl">Recouvrement global</div>
+        <div class="lbl" data-i18n="forme.globOv">Recouvrement global</div>
         <div class="val" id="global-val" style="color:var(--dy)">28<span class="unit">%</span></div>
-        <div class="verdict dysmorphic" id="global-verdict">Filiation trahie</div>
+        <div class="verdict dysmorphic" id="global-verdict" data-i18n="forme.verdict">Filiation trahie</div>
       </div>
-      <div class="forme-diag" id="forme-diag"><strong>Diagnostic :</strong> Le modèle actuel trahit la filiation.</div>
+      <div class="forme-diag" id="forme-diag" data-i18n-html="forme.diag"><strong>Diagnostic :</strong> Le modèle actuel trahit la filiation.</div>
     </aside>
   </div>
 
   <!-- DYNAMIQUE -->
   <div class="tab-content" id="tab-dyn">
     <aside class="side">
-      <div class="side-title">Générateur</div>
+      <div class="side-title" data-i18n="dyn.gen">Générateur</div>
       <div class="side-sub" id="dyn-genexp">—</div>
       <div id="block-gen"></div>
-      <div class="side-title" style="margin-top:14px">Filiation</div>
-      <div class="side-sub">Opérateur F</div>
+      <div class="side-title" style="margin-top:14px" data-i18n="dyn.fil">Filiation</div>
+      <div class="side-sub" data-i18n="dyn.opF">Opérateur F</div>
       <div id="block-fil"></div>
-      <div class="side-title" style="margin-top:14px">Modèle</div>
-      <div class="side-sub">Morpho-compatibilité</div>
+      <div class="side-title" style="margin-top:14px" data-i18n="dyn.mod">Modèle</div>
+      <div class="side-sub" data-i18n="dyn.morph">Morpho-compatibilité</div>
       <div id="block-mod"></div>
     </aside>
     <section class="dyn-charts">
-      <div class="dyn-diag" id="dyn-diag"><div class="label">Diagnostic dynamique</div><div class="text" id="dyn-diag-text">—</div></div>
+      <div class="dyn-diag" id="dyn-diag"><div class="label" data-i18n="dyn.diagLbl">Diagnostic dynamique</div><div class="text" id="dyn-diag-text">—</div></div>
       <div class="dyn-panel">
-        <div class="h"><div><div class="t">Coût C(t) — unités relatives</div><div class="s">Espéré, P95, P99 (rapportés à R1)</div></div><div><span class="regime-bd r1" id="regime-bd"><span class="pulse"></span>R1</span></div></div>
+        <div class="h"><div><div class="t" data-i18n="dyn.ctT">Coût C(t) — unités relatives</div><div class="s" data-i18n="dyn.ctS">Espéré, P95, P99 (rapportés à R1)</div></div><div><span class="regime-bd r1" id="regime-bd"><span class="pulse"></span>R1</span></div></div>
         <div class="cc-main"><canvas id="ch-dyn1"></canvas></div>
-        <div class="leg"><span><span class="dot" style="background:var(--r1)"></span>E[C(t)]</span><span><span class="dot" style="background:rgba(232,93,60,.4)"></span>P95–P99</span><span><span class="dot" style="background:var(--th)"></span>Capacité</span><span><span class="dot" style="background:var(--st)"></span>Transféré</span></div>
+        <div class="leg"><span><span class="dot" style="background:var(--r1)"></span>E[C(t)]</span><span><span class="dot" style="background:rgba(232,93,60,.4)"></span>P95–P99</span><span data-i18n-html="dyn.legCap"><span class="dot" style="background:var(--th)"></span>Capacité</span><span data-i18n-html="dyn.legTr"><span class="dot" style="background:var(--st)"></span>Transféré</span></div>
       </div>
       <div class="cc-row">
-        <div class="dyn-panel"><div class="h"><div><div class="t" id="dyn-chart2-t">Trajectoire X(t)</div><div class="s" id="dyn-chart2-s">—</div></div></div><div class="cc-sec"><canvas id="ch-dyn2"></canvas></div></div>
-        <div class="dyn-panel"><div class="h"><div><div class="t">Cumul relatif</div><div class="s">Morpho vs dysmorphique</div></div></div><div class="cc-sec"><canvas id="ch-dyn3"></canvas></div></div>
+        <div class="dyn-panel"><div class="h"><div><div class="t" id="dyn-chart2-t" data-i18n="dyn.trajT">Trajectoire X(t)</div><div class="s" id="dyn-chart2-s">—</div></div></div><div class="cc-sec"><canvas id="ch-dyn2"></canvas></div></div>
+        <div class="dyn-panel"><div class="h"><div><div class="t" data-i18n="dyn.cumT">Cumul relatif</div><div class="s" data-i18n="dyn.cumS">Morpho vs dysmorphique</div></div></div><div class="cc-sec"><canvas id="ch-dyn3"></canvas></div></div>
       </div>
     </section>
     <aside class="dyn-kpis">
-      <div class="kpi-sec">État présent</div>
-      <div class="kpi"><div class="kpi-l">Coût relatif</div><div class="kpi-v" id="k-cur">— <span class="kpi-u">×</span></div><div class="kpi-s">rapporté à R1</div></div>
-      <div class="kpi warn"><div class="kpi-l">P99 relatif</div><div class="kpi-v" id="k-p99">— <span class="kpi-u">×</span></div><div class="kpi-s">extrême</div></div>
-      <div class="kpi-sec">Horizon</div>
-      <div class="kpi"><div class="kpi-l">Cumul</div><div class="kpi-v" id="k-cum">— <span class="kpi-u">×</span></div><div class="kpi-s">unités R1·an</div></div>
-      <div class="kpi crit"><div class="kpi-l">Transféré</div><div class="kpi-v" id="k-tr">— <span class="kpi-u">×</span></div><div class="kpi-s">> capacité</div></div>
-      <div class="kpi-sec">Modèle</div>
-      <div class="kpi mor"><div class="kpi-l">Morpho-compat.</div><div class="kpi-v" id="k-mo">— <span class="kpi-u">%</span></div><div class="kpi-s">score audit</div></div>
-      <div class="kpi"><div class="kpi-l">Écart au dysmo.</div><div class="kpi-v" id="k-gap">— <span class="kpi-u">×</span></div><div class="kpi-s">sous-estim.</div></div>
+      <div class="kpi-sec" data-i18n="kpi.now">État présent</div>
+      <div class="kpi"><div class="kpi-l" data-i18n="kpi.coutRel">Coût relatif</div><div class="kpi-v" id="k-cur">— <span class="kpi-u">×</span></div><div class="kpi-s" data-i18n="kpi.vsR1">rapporté à R1</div></div>
+      <div class="kpi warn"><div class="kpi-l" data-i18n="kpi.p99">P99 relatif</div><div class="kpi-v" id="k-p99">— <span class="kpi-u">×</span></div><div class="kpi-s" data-i18n="kpi.extr">extrême</div></div>
+      <div class="kpi-sec" data-i18n="kpi.hz">Horizon</div>
+      <div class="kpi"><div class="kpi-l" data-i18n="kpi.cum">Cumul</div><div class="kpi-v" id="k-cum">— <span class="kpi-u">×</span></div><div class="kpi-s" data-i18n="kpi.unitR1">unités R1·an</div></div>
+      <div class="kpi crit"><div class="kpi-l" data-i18n="kpi.tr">Transféré</div><div class="kpi-v" id="k-tr">— <span class="kpi-u">×</span></div><div class="kpi-s" data-i18n="kpi.gtCap">> capacité</div></div>
+      <div class="kpi-sec" data-i18n="kpi.mod">Modèle</div>
+      <div class="kpi mor"><div class="kpi-l" data-i18n="kpi.morph">Morpho-compat.</div><div class="kpi-v" id="k-mo">— <span class="kpi-u">%</span></div><div class="kpi-s" data-i18n="kpi.auditScore">score audit</div></div>
+      <div class="kpi"><div class="kpi-l" data-i18n="kpi.gapDysm">Écart au dysmo.</div><div class="kpi-v" id="k-gap">— <span class="kpi-u">×</span></div><div class="kpi-s" data-i18n="kpi.under">sous-estim.</div></div>
     </aside>
   </div>
 
@@ -644,12 +648,12 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
   <div class="tab-content" id="tab-audit">
     <div class="audit-inner">
       <div class="audit-header">
-        <div class="k">Corollaire 2 — Audit de morpho-compatibilité</div>
-        <h2>Grille des six dimensions</h2>
-        <p>Chaque dimension est évaluée à partir du paramétrage actuel de l'instance et des recouvrements observés dans l'onglet Forme.</p>
+        <div class="k" data-i18n="audit.k">Corollaire 2 — Audit de morpho-compatibilité</div>
+        <h2 data-i18n="audit.h">Grille des six dimensions</h2>
+        <p data-i18n="audit.p">Chaque dimension est évaluée à partir du paramétrage actuel de l'instance et des recouvrements observés dans l'onglet Forme.</p>
       </div>
       <div class="audit-grid" id="audit-grid"></div>
-      <div class="audit-summary" id="audit-summary"><div class="lbl">Synthèse</div><div class="txt" id="audit-summary-text">—</div></div>
+      <div class="audit-summary" id="audit-summary"><div class="lbl" data-i18n="audit.synth">Synthèse</div><div class="txt" id="audit-summary-text">—</div></div>
     </div>
   </div>
 </div>
@@ -657,67 +661,59 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 <!-- POLYCRISE -->
 <div class="view" id="view-polycrise">
   <div class="poly-header">
-    <div class="poly-title"><span class="ic">🔗</span><div class="txt"><div class="cat">Théorème étendu</div><div class="nm">Polycrise couplée</div></div></div>
-    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic">Extension multi-générateurs : C(t) = G[X_climat, X_épid, X_bio, couplages]</div>
+    <div class="poly-title"><span class="ic">🔗</span><div class="txt"><div class="cat" data-i18n="poly.cat">Théorème étendu</div><div class="nm" data-i18n="poly.nm">Polycrise couplée</div></div></div>
+    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic" data-i18n="poly.sub">Extension multi-générateurs : C(t) = G[X_climat, X_épid, X_bio, couplages]</div>
     <div style="width:80px"></div>
   </div>
   <div class="poly-main">
     <aside class="poly-side">
-      <div class="poly-explain">
-        <strong>Filiation multi-générateurs.</strong> Le théorème étendu pose qu'en polycrise, le coût total dépend non seulement des générateurs individuels mais de leurs <em>couplages causaux</em>. Ajustez l'intensité de chaque couplage pour voir l'écart entre coût couplé et somme des coûts isolés.
-      </div>
+      <div class="poly-explain" data-i18n="poly.explain"><strong>Filiation multi-générateurs.</strong> Le théorème étendu pose qu'en polycrise, le coût total dépend non seulement des générateurs individuels mais de leurs <em>couplages causaux</em>. Ajustez l'intensité de chaque couplage pour voir l'écart entre coût couplé et somme des coûts isolés.</div>
       <div class="coupling-block">
-        <div class="h">Climat → Épidémie</div>
-        <div class="sub">Réchauffement libère nouveaux vecteurs (zoonoses, arboviroses)</div>
+        <div class="h" data-i18n="poly.c1h">Climat → Épidémie</div><div class="sub" data-i18n="poly.c1s">Réchauffement libère nouveaux vecteurs (zoonoses, arboviroses)</div>
         <div id="cpl-clim-epi"></div>
       </div>
       <div class="coupling-block">
-        <div class="h">Climat → Bioaccumulation</div>
-        <div class="sub">Mégafeux et inondations libèrent polluants piégés (PFAS, dioxines)</div>
+        <div class="h" data-i18n="poly.c2h">Climat → Bioaccumulation</div><div class="sub" data-i18n="poly.c2s">Mégafeux et inondations libèrent polluants piégés (PFAS, dioxines)</div>
         <div id="cpl-clim-bio"></div>
       </div>
       <div class="coupling-block">
-        <div class="h">Épidémie → Climat</div>
-        <div class="sub">Saturation sanitaire réduit capacité d'action climatique (attention publique, budget)</div>
+        <div class="h" data-i18n="poly.c3h">Épidémie → Climat</div><div class="sub" data-i18n="poly.c3s">Saturation sanitaire réduit capacité d'action climatique (attention publique, budget)</div>
         <div id="cpl-epi-clim"></div>
       </div>
       <div class="coupling-block">
-        <div class="h">Bio → Épidémie</div>
-        <div class="sub">Bioaccumulation réduit résistance immunitaire, aggrave sévérité épidémique</div>
+        <div class="h" data-i18n="poly.c4h">Bio → Épidémie</div><div class="sub" data-i18n="poly.c4s">Bioaccumulation réduit résistance immunitaire, aggrave sévérité épidémique</div>
         <div id="cpl-bio-epi"></div>
       </div>
       <div class="coupling-block">
-        <div class="h">Cyber → Climat</div>
-        <div class="sub">Cyberattaques sur infrastructures énergétiques amplifient vulnérabilité climatique (réseau électrique, adaptation)</div>
+        <div class="h" data-i18n="poly.c5h">Cyber → Climat</div><div class="sub" data-i18n="poly.c5s">Cyberattaques sur infrastructures énergétiques amplifient vulnérabilité climatique (réseau électrique, adaptation)</div>
         <div id="cpl-cyber-clim"></div>
       </div>
       <div class="coupling-block">
-        <div class="h">Cyber → Épidémie</div>
-        <div class="sub">Cyberattaques hospitalières fragilisent la réponse sanitaire (Corbeil-Essonnes 2022, Rennes 2023, cascades)</div>
+        <div class="h" data-i18n="poly.c6h">Cyber → Épidémie</div><div class="sub" data-i18n="poly.c6s">Cyberattaques hospitalières fragilisent la réponse sanitaire (Corbeil-Essonnes 2022, Rennes 2023, cascades)</div>
         <div id="cpl-cyber-epi"></div>
       </div>
     </aside>
     <section class="poly-content">
-      <div class="poly-diag" id="poly-diag"><div class="label">Diagnostic polycrise</div><div class="text" id="poly-diag-text">—</div></div>
+      <div class="poly-diag" id="poly-diag"><div class="label" data-i18n="poly.diag">Diagnostic polycrise</div><div class="text" id="poly-diag-text">—</div></div>
       <div class="poly-panel">
-        <div class="h"><div><div class="t">Coût total polycrise vs somme des coûts isolés</div><div class="s">L'écart mesure la surcharge polycrise — non-additivité des risques couplés</div></div></div>
+        <div class="h"><div><div class="t" data-i18n="poly.chT">Coût total polycrise vs somme des coûts isolés</div><div class="s" data-i18n="poly.chS">L'écart mesure la surcharge polycrise — non-additivité des risques couplés</div></div></div>
         <div class="poly-cc"><canvas id="ch-poly-total"></canvas></div>
-        <div class="leg"><span><span class="dot" style="background:var(--st)"></span>Coût couplé</span><span><span class="dot" style="background:var(--t2)"></span>Somme isolée</span><span><span class="dot" style="background:var(--dy)"></span>Surcharge polycrise</span></div>
+        <div class="leg"><span data-i18n-html="poly.legCpl"><span class="dot" style="background:var(--st)"></span>Coût couplé</span><span data-i18n-html="poly.legIso"><span class="dot" style="background:var(--t2)"></span>Somme isolée</span><span data-i18n-html="poly.legSur"><span class="dot" style="background:var(--dy)"></span>Surcharge polycrise</span></div>
       </div>
       <div class="poly-cc-row">
-        <div class="poly-panel"><div class="h"><div><div class="t">Climat</div><div class="s">avec/sans couplages</div></div></div><div class="poly-cc-sec"><canvas id="ch-poly-clim"></canvas></div></div>
-        <div class="poly-panel"><div class="h"><div><div class="t">Épidémie</div><div class="s">avec/sans couplages</div></div></div><div class="poly-cc-sec"><canvas id="ch-poly-epi"></canvas></div></div>
-        <div class="poly-panel"><div class="h"><div><div class="t">Bioaccumulation</div><div class="s">avec/sans couplages</div></div></div><div class="poly-cc-sec"><canvas id="ch-poly-bio"></canvas></div></div>
+        <div class="poly-panel"><div class="h"><div><div class="t" data-i18n="poly.climT">Climat</div><div class="s" data-i18n="poly.wWo">avec/sans couplages</div></div></div><div class="poly-cc-sec"><canvas id="ch-poly-clim"></canvas></div></div>
+        <div class="poly-panel"><div class="h"><div><div class="t" data-i18n="poly.epiT">Épidémie</div><div class="s" data-i18n="poly.wWo2">avec/sans couplages</div></div></div><div class="poly-cc-sec"><canvas id="ch-poly-epi"></canvas></div></div>
+        <div class="poly-panel"><div class="h"><div><div class="t" data-i18n="poly.bioT">Bioaccumulation</div><div class="s" data-i18n="poly.wWo3">avec/sans couplages</div></div></div><div class="poly-cc-sec"><canvas id="ch-poly-bio"></canvas></div></div>
       </div>
     </section>
     <aside class="poly-kpis">
-      <div class="kpi-sec">Somme isolée</div>
-      <div class="kpi"><div class="kpi-l">Cumul horizon</div><div class="kpi-v" id="k-poly-iso">— <span class="kpi-u">×</span></div><div class="kpi-s">3 instances</div></div>
-      <div class="kpi-sec">Couplée</div>
-      <div class="kpi crit"><div class="kpi-l">Cumul couplé</div><div class="kpi-v" id="k-poly-cpl">— <span class="kpi-u">×</span></div><div class="kpi-s">avec couplages</div></div>
-      <div class="kpi-sec">Surcharge</div>
-      <div class="kpi warn"><div class="kpi-l">Surcharge polycrise</div><div class="kpi-v" id="k-poly-over">— <span class="kpi-u">%</span></div><div class="kpi-s">non-additivité</div></div>
-      <div class="kpi" style="margin-top:8px;background:var(--inset);border-left:2px solid var(--st);padding:10px 12px"><div style="font-size:10px;color:var(--t2);line-height:1.5"><strong style="color:var(--st)">Note :</strong> le coût polycrise n'est <em>jamais</em> la somme des coûts isolés. Les couplages amplifient — c'est ce que ta théorie de la coûtenance formalise.</div></div>
+      <div class="kpi-sec" data-i18n="poly.sumIso">Somme isolée</div>
+      <div class="kpi"><div class="kpi-l" data-i18n="poly.cumHz">Cumul horizon</div><div class="kpi-v" id="k-poly-iso">— <span class="kpi-u">×</span></div><div class="kpi-s" data-i18n="poly.3inst">3 instances</div></div>
+      <div class="kpi-sec" data-i18n="poly.cpl">Couplée</div>
+      <div class="kpi crit"><div class="kpi-l" data-i18n="poly.cumCpl">Cumul couplé</div><div class="kpi-v" id="k-poly-cpl">— <span class="kpi-u">×</span></div><div class="kpi-s" data-i18n="poly.wCpl">avec couplages</div></div>
+      <div class="kpi-sec" data-i18n="poly.sur">Surcharge</div>
+      <div class="kpi warn"><div class="kpi-l" data-i18n="poly.surLbl">Surcharge polycrise</div><div class="kpi-v" id="k-poly-over">— <span class="kpi-u">%</span></div><div class="kpi-s" data-i18n="poly.nonAdd">non-additivité</div></div>
+      <div class="kpi" style="margin-top:8px;background:var(--inset);border-left:2px solid var(--st);padding:10px 12px"><div style="font-size:10px;color:var(--t2);line-height:1.5"><strong style="color:var(--st)" data-i18n="poly.noteStrong">Note :</strong> <span data-i18n="poly.noteText">le coût polycrise n'est <em>jamais</em> la somme des coûts isolés. Les couplages amplifient — c'est ce que ta théorie de la coûtenance formalise.</span></div></div>
     </aside>
   </div>
 </div>
@@ -725,28 +721,28 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 <!-- RÉCITS CLIMAT -->
 <div class="view" id="view-recits">
   <div class="recits-header">
-    <div class="recits-title"><span class="ic">🔭</span><div class="txt"><div class="cat">Trichotomie temporelle</div><div class="nm">Récits climat — Invertoscope</div></div></div>
+    <div class="recits-title"><span class="ic">🔭</span><div class="txt"><div class="cat" data-i18n="recits.cat">Trichotomie temporelle</div><div class="nm" data-i18n="recits.nm">Récits climat — Invertoscope</div></div></div>
     <div class="recits-tabs">
-      <div class="recit-tab active" data-r="inaction" onclick="setRecit('inaction')"><div class="num">RÉCIT 1</div><div class="lbl">Inaction</div><div class="sub">on n'agit jamais</div></div>
-      <div class="recit-tab" data-r="atemps" onclick="setRecit('atemps')"><div class="num">RÉCIT 2</div><div class="lbl">Action à temps</div><div class="sub">avant le seuil S</div></div>
-      <div class="recit-tab" data-r="tardif" onclick="setRecit('tardif')"><div class="num">RÉCIT 3</div><div class="lbl">Action tardive</div><div class="sub">après la bascule</div></div>
-      <div class="recit-tab" data-r="mal" onclick="setRecit('mal')"><div class="num">RÉCIT 4</div><div class="lbl">Mal-action</div><div class="sub">τ_eff devient négatif</div></div>
+      <div class="recit-tab active" data-r="inaction" onclick="setRecit('inaction')" data-i18n-html="recits.t1"><div class="num">RÉCIT 1</div><div class="lbl">Inaction</div><div class="sub">on n'agit jamais</div></div>
+      <div class="recit-tab" data-r="atemps" onclick="setRecit('atemps')" data-i18n-html="recits.t2"><div class="num">RÉCIT 2</div><div class="lbl">Action à temps</div><div class="sub">avant le seuil S</div></div>
+      <div class="recit-tab" data-r="tardif" onclick="setRecit('tardif')" data-i18n-html="recits.t3"><div class="num">RÉCIT 3</div><div class="lbl">Action tardive</div><div class="sub">après la bascule</div></div>
+      <div class="recit-tab" data-r="mal" onclick="setRecit('mal')" data-i18n-html="recits.t4"><div class="num">RÉCIT 4</div><div class="lbl">Mal-action</div><div class="sub">τ_eff devient négatif</div></div>
     </div>
     <div style="width:80px"></div>
   </div>
   <div class="recits-body">
     <div class="recits-thesis" id="recits-thesis">—</div>
-    <div class="recits-central-eq" id="recits-eq"><b>C(t) ≡ F[X(t)]</b> — même physique, deux mondes</div>
+    <div class="recits-central-eq" id="recits-eq" data-i18n-html="recits.eq"><b>C(t) ≡ F[X(t)]</b> — même physique, deux mondes</div>
     <div class="recits-split">
       <div class="recits-pane left">
-        <div class="side-lbl">CLIMAT</div>
-        <div class="side-nm">physique du forçage</div>
+        <div class="side-lbl" data-i18n="recits.lClim">CLIMAT</div>
+        <div class="side-nm" data-i18n="recits.lForc">physique du forçage</div>
         <div class="recits-cv"><canvas id="ch-recits-clim"></canvas></div>
       </div>
       <div class="recits-bridge"><div class="eq">≡</div></div>
       <div class="recits-pane right">
-        <div class="side-lbl">COÛT</div>
-        <div class="side-nm">physique de la coûtenance</div>
+        <div class="side-lbl" data-i18n="recits.lCost">COÛT</div>
+        <div class="side-nm" data-i18n="recits.lCout">physique de la coûtenance</div>
         <div class="recits-cv"><canvas id="ch-recits-cost"></canvas></div>
       </div>
     </div>
@@ -757,14 +753,12 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 <!-- BOUCLE D'ACTION -->
 <div class="view" id="view-boucle">
   <div class="boucle-header">
-    <div class="boucle-title"><span class="ic">⟲</span><div class="txt"><div class="cat">Fermeture causale</div><div class="nm">Boucle d'action — C(t) → Action → X(t)</div></div></div>
-    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic">Théorème étendu : l'action informée par le coût rétroagit sur le générateur</div>
+    <div class="boucle-title"><span class="ic">⟲</span><div class="txt"><div class="cat" data-i18n="boucle.cat">Fermeture causale</div><div class="nm" data-i18n="boucle.nm">Boucle d'action — C(t) → Action → X(t)</div></div></div>
+    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic" data-i18n="boucle.sub">Théorème étendu : l'action informée par le coût rétroagit sur le générateur</div>
     <div style="width:80px"></div>
   </div>
   <div class="boucle-body">
-    <div class="boucle-intro">
-      <strong>Portée politique du théorème.</strong> Lorsque le maillon terminal de la chaîne causale — la décision informée par le coût — exerce une influence en retour sur le système générateur, la filiation se ferme en <em>boucle</em>. Cette fermeture rend possible un pilotage informé <strong>si et seulement si</strong> le modèle est morpho-adapté. Un modèle dysmorphique produit une action désynchronisée qui manque son objet ou l'aggrave (mal-action).
-    </div>
+    <div class="boucle-intro" data-i18n="boucle.intro"><strong>Portée politique du théorème.</strong> Lorsque le maillon terminal de la chaîne causale — la décision informée par le coût — exerce une influence en retour sur le système générateur, la filiation se ferme en <em>boucle</em>. Cette fermeture rend possible un pilotage informé <strong>si et seulement si</strong> le modèle est morpho-adapté. Un modèle dysmorphique produit une action désynchronisée qui manque son objet ou l'aggrave (mal-action).</div>
     <div class="boucle-diagram">
       <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -774,33 +768,33 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
         </defs>
         <rect x="20" y="70" width="140" height="80" rx="8" fill="#171E27" stroke="#4A9EBD" stroke-width="2"/>
         <text x="90" y="100" text-anchor="middle" fill="#4A9EBD" font-family="Roboto Mono" font-size="11" font-weight="600">X(t)</text>
-        <text x="90" y="120" text-anchor="middle" fill="#E8E6E1" font-family="Roboto" font-size="12">Générateur</text>
-        <text x="90" y="138" text-anchor="middle" fill="#8A8B87" font-family="Roboto" font-size="10">naturel</text>
+        <text x="90" y="120" text-anchor="middle" fill="#E8E6E1" font-family="Roboto" font-size="12" data-i18n="bou.svg.gen">Générateur</text>
+        <text x="90" y="138" text-anchor="middle" fill="#8A8B87" font-family="Roboto" font-size="10" data-i18n="bou.svg.nat">naturel</text>
         <rect x="200" y="70" width="140" height="80" rx="8" fill="#171E27" stroke="#E85D3C" stroke-width="2"/>
         <text x="270" y="100" text-anchor="middle" fill="#E85D3C" font-family="Roboto Mono" font-size="11" font-weight="600">C(t) = F[X(t)]</text>
-        <text x="270" y="120" text-anchor="middle" fill="#E8E6E1" font-family="Roboto" font-size="12">Coût filial</text>
-        <text x="270" y="138" text-anchor="middle" fill="#8A8B87" font-family="Roboto" font-size="10">observable</text>
+        <text x="270" y="120" text-anchor="middle" fill="#E8E6E1" font-family="Roboto" font-size="12" data-i18n="bou.svg.cfil">Coût filial</text>
+        <text x="270" y="138" text-anchor="middle" fill="#8A8B87" font-family="Roboto" font-size="10" data-i18n="bou.svg.obs">observable</text>
         <rect x="380" y="70" width="140" height="80" rx="8" fill="#171E27" stroke="#F4B942" stroke-width="2"/>
-        <text x="450" y="100" text-anchor="middle" fill="#F4B942" font-family="Roboto Mono" font-size="11" font-weight="600">DÉCISION</text>
-        <text x="450" y="120" text-anchor="middle" fill="#E8E6E1" font-family="Roboto" font-size="12">informée</text>
-        <text x="450" y="138" text-anchor="middle" fill="#8A8B87" font-family="Roboto" font-size="10">par le coût</text>
+        <text x="450" y="100" text-anchor="middle" fill="#F4B942" font-family="Roboto Mono" font-size="11" font-weight="600" data-i18n="bou.svg.dec">DÉCISION</text>
+        <text x="450" y="120" text-anchor="middle" fill="#E8E6E1" font-family="Roboto" font-size="12" data-i18n="bou.svg.inf">informée</text>
+        <text x="450" y="138" text-anchor="middle" fill="#8A8B87" font-family="Roboto" font-size="10" data-i18n="bou.svg.bycost">par le coût</text>
         <rect x="540" y="70" width="140" height="80" rx="8" fill="#171E27" stroke="#7FB069" stroke-width="2"/>
         <text x="610" y="100" text-anchor="middle" fill="#7FB069" font-family="Roboto Mono" font-size="11" font-weight="600">ACTION</text>
-        <text x="610" y="120" text-anchor="middle" fill="#E8E6E1" font-family="Roboto" font-size="12">sur générateur</text>
-        <text x="610" y="138" text-anchor="middle" fill="#8A8B87" font-family="Roboto" font-size="10">X(t) modifié</text>
+        <text x="610" y="120" text-anchor="middle" fill="#E8E6E1" font-family="Roboto" font-size="12" data-i18n="bou.svg.ongen">sur générateur</text>
+        <text x="610" y="138" text-anchor="middle" fill="#8A8B87" font-family="Roboto" font-size="10" data-i18n="bou.svg.mod">X(t) modifié</text>
         <line x1="160" y1="110" x2="200" y2="110" stroke="#8A8B87" stroke-width="2" marker-end="url(#arrmo)"/>
         <line x1="340" y1="110" x2="380" y2="110" stroke="#8A8B87" stroke-width="2" marker-end="url(#arrmo)"/>
         <line x1="520" y1="110" x2="540" y2="110" stroke="#8A8B87" stroke-width="2" marker-end="url(#arrmo)"/>
         <path d="M610,150 Q610,190 350,190 Q90,190 90,150" stroke="#7FB069" stroke-width="2" fill="none" stroke-dasharray="6,4" marker-end="url(#arrmo)"/>
-        <text x="350" y="210" text-anchor="middle" fill="#7FB069" font-family="Roboto" font-size="11" font-style="italic">Fermeture causale — l'action rétroagit sur le générateur</text>
+        <text x="350" y="210" text-anchor="middle" fill="#7FB069" font-family="Roboto" font-size="11" font-style="italic" data-i18n="bou.svg.ferm">Fermeture causale — l'action rétroagit sur le générateur</text>
       </svg>
     </div>
     <div class="boucle-tabs">
-      <div class="boucle-tab active" data-b="chine" onclick="setBoucle('chine')"><div class="ex">EXEMPLE 1</div><div class="lbl">Chine — reboisement</div><div class="flx">Loess Plateau, Grande Muraille Verte</div></div>
-      <div class="boucle-tab" data-b="carbone" onclick="setBoucle('carbone')"><div class="ex">EXEMPLE 2</div><div class="lbl">Prix du carbone</div><div class="flx">Réglementation ETS-UE</div></div>
-      <div class="boucle-tab" data-b="assur" onclick="setBoucle('assur')"><div class="ex">EXEMPLE 3</div><div class="lbl">Retrait assurantiel</div><div class="flx">California FAIR, France CAT NAT</div></div>
-      <div class="boucle-tab" data-b="pfas" onclick="setBoucle('pfas')"><div class="ex">EXEMPLE 4</div><div class="lbl">Dépollution PFAS</div><div class="flx">Rumilly, Lyon, régulation EU</div></div>
-      <div class="boucle-tab" data-b="cyber" onclick="setBoucle('cyber')"><div class="ex">EXEMPLE 5</div><div class="lbl">Durcissement cyber-assurance</div><div class="flx">Marché US 2020-2023, LOPMI France</div></div>
+      <div class="boucle-tab active" data-b="chine" onclick="setBoucle('chine')" data-i18n-html="boucle.b1"><div class="ex">EXEMPLE 1</div><div class="lbl">Chine — reboisement</div><div class="flx">Loess Plateau, Grande Muraille Verte</div></div>
+      <div class="boucle-tab" data-b="carbone" onclick="setBoucle('carbone')" data-i18n-html="boucle.b2"><div class="ex">EXEMPLE 2</div><div class="lbl">Prix du carbone</div><div class="flx">Réglementation ETS-UE</div></div>
+      <div class="boucle-tab" data-b="assur" onclick="setBoucle('assur')" data-i18n-html="boucle.b3"><div class="ex">EXEMPLE 3</div><div class="lbl">Retrait assurantiel</div><div class="flx">California FAIR, France CAT NAT</div></div>
+      <div class="boucle-tab" data-b="pfas" onclick="setBoucle('pfas')" data-i18n-html="boucle.b4"><div class="ex">EXEMPLE 4</div><div class="lbl">Dépollution PFAS</div><div class="flx">Rumilly, Lyon, régulation EU</div></div>
+      <div class="boucle-tab" data-b="cyber" onclick="setBoucle('cyber')" data-i18n-html="boucle.b5"><div class="ex">EXEMPLE 5</div><div class="lbl">Durcissement cyber-assurance</div><div class="flx">Marché US 2020-2023, LOPMI France</div></div>
     </div>
     <div class="boucle-detail" id="boucle-detail">—</div>
   </div>
@@ -809,142 +803,112 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 <!-- RÉGIME DÉJÀ LÀ -->
 <div class="view" id="view-regime">
   <div class="regime-header">
-    <div class="regime-title"><span class="ic">⏱</span><div class="txt"><div class="cat">Diagnostic présent</div><div class="nm">Régime déjà là — dette prudentielle cachée</div></div></div>
-    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic">Même mécanisme structurel sur plusieurs substrats — décalage entre régime R2 physique observé et comptabilisation R1 institutionnelle</div>
+    <div class="regime-title"><span class="ic">⏱</span><div class="txt"><div class="cat" data-i18n="reg.cat">Diagnostic présent</div><div class="nm" data-i18n="reg.nm">Régime déjà là — dette prudentielle cachée</div></div></div>
+    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic" data-i18n="reg.sub">Même mécanisme structurel sur plusieurs substrats — décalage entre régime R2 physique observé et comptabilisation R1 institutionnelle</div>
     <div style="width:80px"></div>
   </div>
   <div class="regime-body">
-    <div class="regime-intro">
-      <strong>Le régime 2 est déjà activé sur plusieurs substrats.</strong> La physique du générateur — climat, cyber, épidémie, bioaccumulation — a franchi ses seuils localement. Les cadres institutionnels prudentiels et budgétaires continuent pourtant à comptabiliser les événements comme si nous étions en régime R1 — <em>stationnaires, gaussiens, non corrélés, réversibles</em>. L'écart constitue une <em>dette prudentielle cachée</em> qui bascule silencieusement du privé vers l'État. Le théorème de filiation naturelle formalise cette dette comme <em>conséquence structurelle</em> d'une modélisation dysmorphique — indépendamment du substrat.
-    </div>
+    <div class="regime-intro" data-i18n="reg.intro"><strong>Le régime 2 est déjà activé sur plusieurs substrats.</strong> La physique du générateur — climat, cyber, épidémie, bioaccumulation — a franchi ses seuils localement. Les cadres institutionnels prudentiels et budgétaires continuent pourtant à comptabiliser les événements comme si nous étions en régime R1 — <em>stationnaires, gaussiens, non corrélés, réversibles</em>. L'écart constitue une <em>dette prudentielle cachée</em> qui bascule silencieusement du privé vers l'État. Le théorème de filiation naturelle formalise cette dette comme <em>conséquence structurelle</em> d'une modélisation dysmorphique — indépendamment du substrat.</div>
     <div class="regime-timeline">
       <div class="lg">
-        <div class="item"><span class="dot" style="background:var(--r2)"></span>R2 observé — physique réelle</div>
-        <div class="item"><span class="dot" style="background:var(--r1)"></span>R1 comptabilisé — cadre institutionnel</div>
-        <div class="item"><span class="dot" style="background:var(--st)"></span>Dette cachée — bascule silencieuse</div>
+        <div class="item" data-i18n-html="reg.lgR2"><span class="dot" style="background:var(--r2)"></span>R2 observé — physique réelle</div>
+        <div class="item" data-i18n-html="reg.lgR1"><span class="dot" style="background:var(--r1)"></span>R1 comptabilisé — cadre institutionnel</div>
+        <div class="item" data-i18n-html="reg.lgDet"><span class="dot" style="background:var(--st)"></span>Dette cachée — bascule silencieuse</div>
       </div>
       <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:var(--r2);text-transform:uppercase;letter-spacing:.1em;margin:14px 0 8px;font-weight:500;border-bottom:1px solid var(--bord);padding-bottom:5px">🌡️ Substrat climat</div>
       <div class="regime-events" id="regime-events-climat"></div>
       <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:var(--r2);text-transform:uppercase;letter-spacing:.1em;margin:20px 0 8px;font-weight:500;border-bottom:1px solid var(--bord);padding-bottom:5px">💻 Substrat cyber</div>
       <div class="regime-events" id="regime-events-cyber"></div>
     </div>
-    <div class="regime-summary">
-      <strong>Diagnostic transversal.</strong> Le même mécanisme structurel opère sur les deux substrats : bascule R1→R2 physique documentée, comptabilisation prudentielle inchangée, dette qui migre silencieusement vers l'État. La <em>dette prudentielle cachée</em> n'est ni une fatalité climatique ni une exception cyber — c'est une <em>conséquence morphologique</em> qui traverse les substrats dès que le modèle est dysmorphique. C'est exactement ce que Caroline Hillairet nomme "corrélation extrême qui fragilise le fondement mutualisant de l'assurance" (Caisse des Dépôts, mars 2026).
-    </div>
+    <div class="regime-summary" data-i18n="reg.summ"><strong>Diagnostic transversal.</strong> Le même mécanisme structurel opère sur les deux substrats : bascule R1→R2 physique documentée, comptabilisation prudentielle inchangée, dette qui migre silencieusement vers l'État. La <em>dette prudentielle cachée</em> n'est ni une fatalité climatique ni une exception cyber — c'est une <em>conséquence morphologique</em> qui traverse les substrats dès que le modèle est dysmorphique. C'est exactement ce que Caroline Hillairet nomme "corrélation extrême qui fragilise le fondement mutualisant de l'assurance" (Caisse des Dépôts, mars 2026).</div>
   </div>
 </div>
 
 <!-- ÉCART STRUCTUREL -->
 <div class="view" id="view-ecart">
   <div class="regime-header">
-    <div class="regime-title"><span class="ic">⇅</span><div class="txt"><div class="cat">Écart structurel</div><div class="nm">Coût morpho-adapté ≈ N × Coût standard</div></div></div>
-    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic">Le facteur N déplace la décision — l'anomalie en pourcentage ne la déplace pas</div>
+    <div class="regime-title"><span class="ic">⇅</span><div class="txt"><div class="cat" data-i18n="ec.cat">Écart structurel</div><div class="nm" data-i18n="ec.nm">Coût morpho-adapté ≈ N × Coût standard</div></div></div>
+    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic" data-i18n="ec.sub">Le facteur N déplace la décision — l'anomalie en pourcentage ne la déplace pas</div>
     <div style="width:80px"></div>
   </div>
   <div class="regime-body">
-    <div class="regime-intro">
-      <strong>L'écart entre la voie standard et la voie morpho-adaptée est un <em>facteur multiplicatif</em>, pas une marge de correction.</strong> Les débats actuels sur les anomalies des modèles standards (sous-estimation de X%, biais de Y%, erreurs de calibration) supposent implicitement que si l'anomalie était corrigée, la décision changerait. C'est faux dans beaucoup de cas pratiques : une anomalie en pourcentage se dissout dans les grandes sommes. Un facteur multiplicatif, lui, <em>change la nature de la décision</em>.
-    </div>
+    <div class="regime-intro" data-i18n="ec.intro"><strong>L'écart entre la voie standard et la voie morpho-adaptée est un <em>facteur multiplicatif</em>, pas une marge de correction.</strong> Les débats actuels sur les anomalies des modèles standards (sous-estimation de X%, biais de Y%, erreurs de calibration) supposent implicitement que si l'anomalie était corrigée, la décision changerait. C'est faux dans beaucoup de cas pratiques : une anomalie en pourcentage se dissout dans les grandes sommes. Un facteur multiplicatif, lui, <em>change la nature de la décision</em>.</div>
 
     <!-- Visualisation centrale : 2 barres + ×N -->
     <div class="ecart-viz">
       <div class="ecart-bar-group">
         <div class="ecart-bar-label-top">1</div>
         <div class="ecart-bar standard"></div>
-        <div class="ecart-bar-label-bottom">C_standard</div>
-        <div class="ecart-bar-sub">voie actuarielle classique</div>
+        <div class="ecart-bar-label-bottom" data-i18n="ec.cStd">C_standard</div>
+        <div class="ecart-bar-sub" data-i18n="ec.cStdSub">voie actuarielle classique</div>
       </div>
       <div class="ecart-factor">
         <div class="ecart-factor-x">× N</div>
-        <div class="ecart-factor-sub">facteur structurel</div>
+        <div class="ecart-factor-sub" data-i18n="ec.factSub">facteur structurel</div>
       </div>
       <div class="ecart-bar-group">
         <div class="ecart-bar-label-top">N</div>
         <div class="ecart-bar filial"></div>
-        <div class="ecart-bar-label-bottom">C_filial</div>
-        <div class="ecart-bar-sub">voie morpho-adaptée</div>
+        <div class="ecart-bar-label-bottom" data-i18n="ec.cFil">C_filial</div>
+        <div class="ecart-bar-sub" data-i18n="ec.cFilSub">voie morpho-adaptée</div>
       </div>
     </div>
 
     <div class="ecart-formula">
       <div class="ecart-formula-eq">C<sub>filial</sub> ≈ N × C<sub>standard</sub></div>
-      <div class="ecart-formula-sub">N &gt; 1 structurellement — la voie standard sous-évalue systématiquement</div>
+      <div class="ecart-formula-sub" data-i18n="ec.formSub">N &gt; 1 structurellement — la voie standard sous-évalue systématiquement</div>
     </div>
 
     <!-- Grille 4 implications -->
     <div class="ecart-impl-grid">
       <div class="ecart-impl">
         <div class="ecart-impl-num">01</div>
-        <div class="ecart-impl-title">Sous-évaluation structurelle</div>
-        <div class="ecart-impl-text">Le coût réel du risque dérivé d'un système naturel est structurellement sous-évalué par la voie standard.</div>
+        <div class="ecart-impl-title" data-i18n="ec.i1t">Sous-évaluation structurelle</div>
+        <div class="ecart-impl-text" data-i18n="ec.i1d">Le coût réel du risque dérivé d'un système naturel est structurellement sous-évalué par la voie standard.</div>
       </div>
       <div class="ecart-impl">
         <div class="ecart-impl-num">02</div>
-        <div class="ecart-impl-title">Arbitrages faussés</div>
-        <div class="ecart-impl-text">Les arbitrages économiques entre action et inaction sont faussés en faveur de l'inaction.</div>
+        <div class="ecart-impl-title" data-i18n="ec.i2t">Arbitrages faussés</div>
+        <div class="ecart-impl-text" data-i18n="ec.i2d">Les arbitrages économiques entre action et inaction sont faussés en faveur de l'inaction.</div>
       </div>
       <div class="ecart-impl">
         <div class="ecart-impl-num">03</div>
-        <div class="ecart-impl-title">Capital prudentiel insuffisant</div>
-        <div class="ecart-impl-text">Le capital prudentiel mobilisé couvre une fraction du risque effectif.</div>
+        <div class="ecart-impl-title" data-i18n="ec.i3t">Capital prudentiel insuffisant</div>
+        <div class="ecart-impl-text" data-i18n="ec.i3d">Le capital prudentiel mobilisé couvre une fraction du risque effectif.</div>
       </div>
       <div class="ecart-impl">
         <div class="ecart-impl-num">04</div>
-        <div class="ecart-impl-title">Dette systémique cachée</div>
-        <div class="ecart-impl-text">La dette systémique cachée s'accumule au rythme du régime installé, jusqu'à devenir brutalement visible.</div>
+        <div class="ecart-impl-title" data-i18n="ec.i4t">Dette systémique cachée</div>
+        <div class="ecart-impl-text" data-i18n="ec.i4d">La dette systémique cachée s'accumule au rythme du régime installé, jusqu'à devenir brutalement visible.</div>
       </div>
     </div>
 
     <!-- Trois sources d'amplification — exemple climat -->
     <div class="ecart-sources">
-      <div class="ecart-sources-title">Les trois sources d'amplification — exemple climat</div>
-      <div class="ecart-sources-sub">D'où vient structurellement le facteur N ? Trois propriétés mathématiquement distinctes, qui convergent toutes dans le sens d'une amplification.</div>
+      <div class="ecart-sources-title" data-i18n="ec.srcT">Les trois sources d'amplification — exemple climat</div>
+      <div class="ecart-sources-sub" data-i18n="ec.srcSub">D'où vient structurellement le facteur N ? Trois propriétés mathématiquement distinctes, qui convergent toutes dans le sens d'une amplification.</div>
       <div class="ecart-sources-grid">
         <div class="ecart-src">
-          <div class="ecart-src-name">Non-linéarité</div>
-          <div class="ecart-src-def">Les équations de la dynamique ne respectent pas l'additivité : la réponse n'est pas proportionnelle à la cause.</div>
-          <ul class="ecart-src-list">
-            <li>Équations climat couplées atmosphère-océan-cryosphère</li>
-            <li>Sensibilité climatique dépendante du régime</li>
-            <li>Rétroactions albédo, vapeur d'eau, nuages, carbone</li>
-            <li>Fonctions de dommage non proportionnelles à l'intensité</li>
-            <li>Dépendances de queue non réductibles aux corrélations ordinaires</li>
-          </ul>
+          <div class="ecart-src-name" data-i18n="ec.nlT">Non-linéarité</div>
+          <div class="ecart-src-def" data-i18n="ec.nlD">Les équations de la dynamique ne respectent pas l'additivité : la réponse n'est pas proportionnelle à la cause.</div>
+          <ul class="ecart-src-list" data-i18n-html="ec.nlList"><li>Équations climat couplées atmosphère-océan-cryosphère</li><li>Sensibilité climatique dépendante du régime</li><li>Rétroactions albédo, vapeur d'eau, nuages, carbone</li><li>Fonctions de dommage non proportionnelles à l'intensité</li><li>Dépendances de queue non réductibles aux corrélations ordinaires</li></ul>
         </div>
         <div class="ecart-src">
-          <div class="ecart-src-name">Non-stationnarité</div>
-          <div class="ecart-src-def">Les propriétés statistiques du processus dépendent du temps : moyenne, variance, extrêmes dérivent.</div>
-          <ul class="ecart-src-list">
-            <li>Moyenne mondiale de température qui dérive</li>
-            <li>Fréquence des ouragans de catégorie 4-5 qui augmente</li>
-            <li>Canicules dépassant plus souvent les records</li>
-            <li>Échantillon 1961-1990 non représentatif du présent</li>
-            <li>Notion de "période de retour" qui perd son sens</li>
-          </ul>
+          <div class="ecart-src-name" data-i18n="ec.nsT">Non-stationnarité</div>
+          <div class="ecart-src-def" data-i18n="ec.nsD">Les propriétés statistiques du processus dépendent du temps : moyenne, variance, extrêmes dérivent.</div>
+          <ul class="ecart-src-list" data-i18n-html="ec.nsList"><li>Moyenne mondiale de température qui dérive</li><li>Fréquence des ouragans de catégorie 4-5 qui augmente</li><li>Canicules dépassant plus souvent les records</li><li>Échantillon 1961-1990 non représentatif du présent</li><li>Notion de "période de retour" qui perd son sens</li></ul>
         </div>
         <div class="ecart-src">
-          <div class="ecart-src-name">Instabilité</div>
-          <div class="ecart-src-def">Des équilibres ou trajectoires ne résistent pas aux petites perturbations : bifurcations, bascules, hystérèse.</div>
-          <ul class="ecart-src-list">
-            <li>Tipping points (AMOC, Amazonie, permafrost, Groenland)</li>
-            <li>Hystérèse marquée, irréversibilité à échelle humaine</li>
-            <li>Bassins d'attraction multiples (Hothouse Earth)</li>
-            <li>Retrait assurantiel brutal (Californie, Gironde, Var)</li>
-            <li>Effondrement possible de branches d'assurance</li>
-          </ul>
+          <div class="ecart-src-name" data-i18n="ec.insT">Instabilité</div>
+          <div class="ecart-src-def" data-i18n="ec.insD">Des équilibres ou trajectoires ne résistent pas aux petites perturbations : bifurcations, bascules, hystérèse.</div>
+          <ul class="ecart-src-list" data-i18n-html="ec.insList"><li>Tipping points (AMOC, Amazonie, permafrost, Groenland)</li><li>Hystérèse marquée, irréversibilité à échelle humaine</li><li>Bassins d'attraction multiples (Hothouse Earth)</li><li>Retrait assurantiel brutal (Californie, Gironde, Var)</li><li>Effondrement possible de branches d'assurance</li></ul>
         </div>
       </div>
-      <div class="ecart-sources-conv">
-        Les trois propriétés sont <strong>analytiquement distinctes</strong> mais convergent toutes dans le même sens — <strong>amplification</strong>. Chacune ajoute au facteur N ; leur combinaison compose les amplifications. Un modèle qui en manque une rate une source d'amplification ; un modèle qui les manque toutes trois rate tout.
-      </div>
-      <div class="ecart-sources-synth">
-        Dans un modèle de coût financier du risque physique climatique, la <strong>non-linéarité</strong> porte sur la dynamique climatique et la relation aléa-dommage, la <strong>non-stationnarité</strong> porte sur le processus aléa-exposition et ses structures de dépendance dans le temps, et l'<strong>instabilité</strong> porte sur la trajectoire du système financier exposé.
-      </div>
+      <div class="ecart-sources-conv" data-i18n="ec.conv">Les trois propriétés sont <strong>analytiquement distinctes</strong> mais convergent toutes dans le même sens — <strong>amplification</strong>. Chacune ajoute au facteur N ; leur combinaison compose les amplifications. Un modèle qui en manque une rate une source d'amplification ; un modèle qui les manque toutes trois rate tout.</div>
+      <div class="ecart-sources-synth" data-i18n="ec.synth">Dans un modèle de coût financier du risque physique climatique, la <strong>non-linéarité</strong> porte sur la dynamique climatique et la relation aléa-dommage, la <strong>non-stationnarité</strong> porte sur le processus aléa-exposition et ses structures de dépendance dans le temps, et l'<strong>instabilité</strong> porte sur la trajectoire du système financier exposé.</div>
     </div>
 
-    <div class="regime-summary">
-      <strong>L'écart n'est pas une marge d'incertitude — c'est un décalage d'objet.</strong> Un modèle qui ne préserve pas les propriétés du générateur ne modélise pas ce générateur ; il modélise un autre objet qu'il appelle du même nom. Ce décalage ne se résorbe pas par calibration fine — il exige un changement de cadre. <em>On ne peut pas être responsable de ce qu'on ne mesure pas.</em>
-    </div>
+    <div class="regime-summary" data-i18n="ec.summ"><strong>L'écart n'est pas une marge d'incertitude — c'est un décalage d'objet.</strong> Un modèle qui ne préserve pas les propriétés du générateur ne modélise pas ce générateur ; il modélise un autre objet qu'il appelle du même nom. Ce décalage ne se résorbe pas par calibration fine — il exige un changement de cadre. <em>On ne peut pas être responsable de ce qu'on ne mesure pas.</em></div>
   </div>
 </div>
 
@@ -954,97 +918,55 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 <div class="view" id="view-principe">
   <div class="ps-wrap">
 
-    <div class="ps-eyebrow">Principe de méthode · complément au théorème</div>
-    <h2 class="ps-title">Principe de sincérité de coûtenance</h2>
-    <p class="ps-lede">
-      Le Théorème de Filiation Naturelle dit <em>ce qui doit être représenté</em>.
+    <div class="ps-eyebrow" data-i18n="ps.eyebrow">Principe de méthode · complément au théorème</div>
+    <h2 class="ps-title" data-i18n="ps.title">Principe de sincérité de coûtenance</h2>
+    <p class="ps-lede" data-i18n="ps.lede">Le Théorème de Filiation Naturelle dit <em>ce qui doit être représenté</em>.
       Le Principe de sincérité dit <em>ce qui doit être déclaré</em> pour qu'un
-      chiffre de coût de risque soit recevable comme sincère.
-    </p>
+      chiffre de coût de risque soit recevable comme sincère.</p>
 
-    <div class="ps-enonce">
-      <strong>Énoncé.</strong> Le principe de sincérité de coûtenance définit la
+    <div class="ps-enonce" data-i18n="ps.enonce"><strong>Énoncé.</strong> Le principe de sincérité de coûtenance définit la
       sincérité d'un chiffre de coût de risque par deux conditions :
       <span class="ps-accent">ne pas sous-estimer les coûts attendus</span>, et
       <span class="ps-accent">ne pas surestimer les couvertures disponibles</span>
       pour les absorber. L'application de bonne foi d'une méthode statistique n'est
       pas suffisante : la méthode doit être adaptée au système qui produit le coût,
-      et ses limites doivent être déclarées.
-    </div>
+      et ses limites doivent être déclarées.</div>
 
     <div class="ps-formes">
-      <article class="ps-forme">
-        <h3>Sous-estimation du coût</h3>
-        <p>
-          Survient quand le modèle traite comme stationnaire un système en dérive,
+      <article class="ps-forme"><h3 data-i18n="ps.forme1.t">Sous-estimation du coût</h3><p data-i18n="ps.forme1.d">Survient quand le modèle traite comme stationnaire un système en dérive,
           écarte des covariables disponibles, ou néglige des mécanismes connus
           d'amplification. <em>Un modèle qui projette quelques jours de canicule pour
           2026 alors que l'observation en donne 53</em> relève de cette insincérité —
-          non par malhonnêteté, mais par choix de méthode.
-        </p>
-      </article>
-      <article class="ps-forme">
-        <h3>Surestimation des couvertures</h3>
-        <p>
-          Survient quand le chiffre affiché implique, explicitement ou par silence,
+          non par malhonnêteté, mais par choix de méthode.</p></article>
+      <article class="ps-forme"><h3 data-i18n="ps.forme2.t">Surestimation des couvertures</h3><p data-i18n="ps.forme2.d">Survient quand le chiffre affiché implique, explicitement ou par silence,
           une protection plus large que la réalité : force majeure présumée tenir
           alors qu'elle s'érode juridiquement, assurance présumée rembourser au-delà
           de ses plafonds, aides publiques intégrées comme acquises alors qu'elles
-          sont discrétionnaires, résilience interne supposée invariante alors qu'elle s'use.
-        </p>
-      </article>
+          sont discrétionnaires, résilience interne supposée invariante alors qu'elle s'use.</p></article>
     </div>
 
-    <div class="ps-subtitle">Six déclarations conditionnent la <span>sincérité</span></div>
+    <div class="ps-subtitle"><span data-i18n="ps.sub.pre">Six déclarations conditionnent la </span><span data-i18n="ps.sub.mid">sincérité</span></div>
 
     <ol class="ps-grid">
-      <li>
-        <span class="ps-num">01</span>
-        <h4>Système générateur présupposé</h4>
-        <p>Stationnaire, à régime constant, ou en dérive ? Cette déclaration est première, pas dérivée.</p>
-      </li>
-      <li>
-        <span class="ps-num">02</span>
-        <h4>Hypothèses de stationnarité</h4>
-        <p>Si posée, justifiée. Si écartée, la non-stationnarité est nommée : loi, covariables, plage de validité.</p>
-      </li>
-      <li>
-        <span class="ps-num">03</span>
-        <h4>Covariables intégrées ou écartées</h4>
-        <p>Quelles projections ont été prises en entrée ? Celles disponibles mais écartées le sont avec la raison.</p>
-      </li>
-      <li>
-        <span class="ps-num">04</span>
-        <h4>Périmètre déjà retranché</h4>
-        <p>Brut, net ou cible ? Si net : net de résilience, d'assurance, d'aides publiques, de protections juridiques ?</p>
-      </li>
-      <li>
-        <span class="ps-num">05</span>
-        <h4>Angles morts assumés</h4>
-        <p>Quels mécanismes connus sont laissés hors du modèle ? Usure cumulée, couplages, effets de seuil, rétroactions ?</p>
-      </li>
-      <li>
-        <span class="ps-num">06</span>
-        <h4>Scénario de référence</h4>
-        <p>Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050 ? Un chiffre n'a de sens que rapporté à son scénario.</p>
-      </li>
+      <li><span class="ps-num">01</span><h4 data-i18n="ps.d1.t">Système générateur présupposé</h4><p data-i18n="ps.d1.d">Stationnaire, à régime constant, ou en dérive ? Cette déclaration est première, pas dérivée.</p></li>
+      <li><span class="ps-num">02</span><h4 data-i18n="ps.d2.t">Hypothèses de stationnarité</h4><p data-i18n="ps.d2.d">Si posée, justifiée. Si écartée, la non-stationnarité est nommée : loi, covariables, plage de validité.</p></li>
+      <li><span class="ps-num">03</span><h4 data-i18n="ps.d3.t">Covariables intégrées ou écartées</h4><p data-i18n="ps.d3.d">Quelles projections ont été prises en entrée ? Celles disponibles mais écartées le sont avec la raison.</p></li>
+      <li><span class="ps-num">04</span><h4 data-i18n="ps.d4.t">Périmètre déjà retranché</h4><p data-i18n="ps.d4.d">Brut, net ou cible ? Si net : net de résilience, d'assurance, d'aides publiques, de protections juridiques ?</p></li>
+      <li><span class="ps-num">05</span><h4 data-i18n="ps.d5.t">Angles morts assumés</h4><p data-i18n="ps.d5.d">Quels mécanismes connus sont laissés hors du modèle ? Usure cumulée, couplages, effets de seuil, rétroactions ?</p></li>
+      <li><span class="ps-num">06</span><h4 data-i18n="ps.d6.t">Scénario de référence</h4><p data-i18n="ps.d6.d">Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050 ? Un chiffre n'a de sens que rapporté à son scénario.</p></li>
     </ol>
 
-    <div class="ps-articulation">
-      <strong>Articulation avec le théorème.</strong> Le Théorème de Filiation Naturelle est <em>ontologique</em> :
+    <div class="ps-articulation" data-i18n="ps.art"><strong>Articulation avec le théorème.</strong> Le Théorème de Filiation Naturelle est <em>ontologique</em> :
       il dit que le coût hérite de la forme du système générateur. Le Principe de sincérité de coûtenance est
       <em>épistémique</em> : il dit que toute publication d'un coût doit déclarer la généalogie méthodologique
       qui l'a produite. Les deux ensemble forment une discipline de coûtenance : ce qui doit être représenté,
-      et ce qui doit être déclaré de ce que l'on représente.
-    </div>
+      et ce qui doit être déclaré de ce que l'on représente.</div>
 
-    <div class="ps-note">
-      Une déclaration manquante parmi les six suffit à placer le chiffre hors du cadre de sincérité
+    <div class="ps-note" data-i18n="ps.note">Une déclaration manquante parmi les six suffit à placer le chiffre hors du cadre de sincérité
       ici défini, indépendamment de la rigueur statistique du calcul qui l'a produit. Un chiffre sans
       généalogie méthodologique reste évaluable, mais pas tenu pour sincère au sens de la coûtenance :
       l'écart entre ce que le chiffre présente et ce que sa méthode voit effectivement reste à la
-      charge de celui qui le publie.
-    </div>
+      charge de celui qui le publie.</div>
 
   </div>
 </div>
@@ -1052,50 +974,50 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 </main>
 
 <footer>
-  <div class="discl"><strong>Vérification visuelle du théorème.</strong> Distributions statistiques calibrées sur références documentées (voir Sources). Aucune projection monétaire.</div>
+  <div class="discl" data-i18n="foot.discl"><strong>Vérification visuelle du théorème.</strong> Distributions statistiques calibrées sur références documentées (voir Sources). Aucune projection monétaire.</div>
   <div><span style="color:var(--r1)">◆</span> <span style="color:var(--mo)">◆</span> <span style="color:var(--th)">◆</span> <span style="color:var(--st)">◆</span></div>
   <div class="sig">Thibault Njeckil · 2026 · v1.0</div>
 </footer>
 
-<div class="demo-badge" id="demo-badge"><span class="rec"></span><span id="demo-text">Démo en cours</span><button class="stopbtn" onclick="toggleDemo()" title="Arrêter la démo">⏹ STOP</button></div>
+<div class="demo-badge" id="demo-badge"><span class="rec"></span><span id="demo-text" data-i18n="badge.text">Démo en cours</span><button class="stopbtn" onclick="toggleDemo()" title="Stop demo" data-i18n="badge.stop">⏹ STOP</button></div>
 
 <!-- SOURCES MODAL -->
 <div class="modal-o" id="m-sources" onclick="if(event.target===this)closeModal('m-sources')">
   <div class="modal">
-    <div class="modal-h"><div><h2>Sources &amp; distributions statistiques</h2><div class="s">Ancrage bibliographique des paramètres par défaut</div></div><button class="mclose" onclick="closeModal('m-sources')">×</button></div>
+    <div class="modal-h"><div><h2 data-i18n="src.title">Sources &amp; distributions statistiques</h2><div class="s" data-i18n="src.sub">Ancrage bibliographique des paramètres par défaut</div></div><button class="mclose" onclick="closeModal('m-sources')">×</button></div>
     <div class="modal-b">
-      <h3>Instance Climat</h3>
-      <div class="ref-item"><div class="k">Distribution des sinistres</div><div class="v">Pareto généralisée (GPD), ξ ≈ 0.45, σ ≈ 0.30</div><div class="src">Munich Re NatCatSERVICE 2020-2024 · Cebrián, Denuit, Lambert (2003) · Chavez-Demoulin, Embrechts, Sardy (2014)</div></div>
-      <div class="ref-item"><div class="k">Mémoire fractionnaire α</div><div class="v">α ≈ 0.70 (mémoire longue modérée)</div><div class="src">Cycle du carbone (Joos et al., 2013) · Inertie océanique (IPCC AR6 WG1, ch.7)</div></div>
-      <div class="ref-item"><div class="k">Seuils / tipping points</div><div class="v">Fonction à seuil, S ≈ 1.75 °C</div><div class="src">Armstrong McKay et al. (2022) Science · Lenton et al. (2019) Nature · IPCC AR6 SPM</div></div>
-      <div class="ref-item"><div class="k">Hystérèse</div><div class="v">Boucle irréversible (calottes, permafrost, AMOC)</div><div class="src">Boers &amp; Rypdal (2021) PNAS · Cai et al. (2016) Nature Clim. Change</div></div>
+      <h3 data-i18n="src.h.climat">Instance Climat</h3>
+      <div class="ref-item"><div class="k" data-i18n="src.cl1.k">Distribution des sinistres</div><div class="v" data-i18n="src.cl1.v">Pareto généralisée (GPD), ξ ≈ 0.45, σ ≈ 0.30</div><div class="src">Munich Re NatCatSERVICE 2020-2024 · Cebrián, Denuit, Lambert (2003) · Chavez-Demoulin, Embrechts, Sardy (2014)</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.cl2.k">Mémoire fractionnaire α</div><div class="v" data-i18n="src.cl2.v">α ≈ 0.70 (mémoire longue modérée)</div><div class="src">Cycle du carbone (Joos et al., 2013) · Inertie océanique (IPCC AR6 WG1, ch.7)</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.cl3.k">Seuils / tipping points</div><div class="v" data-i18n="src.cl3.v">Fonction à seuil, S ≈ 1.75 °C</div><div class="src">Armstrong McKay et al. (2022) Science · Lenton et al. (2019) Nature · IPCC AR6 SPM</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.cl4.k">Hystérèse</div><div class="v" data-i18n="src.cl4.v">Boucle irréversible (calottes, permafrost, AMOC)</div><div class="src">Boers &amp; Rypdal (2021) PNAS · Cai et al. (2016) Nature Clim. Change</div></div>
 
-      <h3>Instance Épidémie virale</h3>
-      <div class="ref-item"><div class="k">Distribution des tailles d'épidémies</div><div class="v">Loi de puissance, γ ≈ 2.3</div><div class="src">Barabási &amp; Albert (1999) Science · Farrington &amp; Andrews (2003) · OMS BSTC data</div></div>
-      <div class="ref-item"><div class="k">Contagion en réseau</div><div class="v">Réseau scale-free, P(k) ∝ k^(-γ)</div><div class="src">Pastor-Satorras &amp; Vespignani (2001) PRL · Nishiura et al. (2020) IJID</div></div>
-      <div class="ref-item"><div class="k">Seuil R = 1</div><div class="v">Bifurcation transcritique, exposant critique ≈ 1</div><div class="src">Kermack-McKendrick (1927) · Diekmann &amp; Heesterbeek (2000)</div></div>
+      <h3 data-i18n="src.h.epidemie">Instance Épidémie virale</h3>
+      <div class="ref-item"><div class="k" data-i18n="src.ep1.k">Distribution des tailles d'épidémies</div><div class="v" data-i18n="src.ep1.v">Loi de puissance, γ ≈ 2.3</div><div class="src">Barabási &amp; Albert (1999) Science · Farrington &amp; Andrews (2003) · OMS BSTC data</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.ep2.k">Contagion en réseau</div><div class="v" data-i18n="src.ep2.v">Réseau scale-free, P(k) ∝ k^(-γ)</div><div class="src">Pastor-Satorras &amp; Vespignani (2001) PRL · Nishiura et al. (2020) IJID</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.ep3.k">Seuil R = 1</div><div class="v" data-i18n="src.ep3.v">Bifurcation transcritique, exposant critique ≈ 1</div><div class="src">Kermack-McKendrick (1927) · Diekmann &amp; Heesterbeek (2000)</div></div>
 
-      <h3>Instance Bioaccumulation</h3>
-      <div class="ref-item"><div class="k">Distribution d'exposition</div><div class="v">Log-normale, σ ≈ 0.9</div><div class="src">Ott (1990) J. Air Waste Manage. Assoc. · Limpert et al. (2001) BioScience</div></div>
-      <div class="ref-item"><div class="k">Persistance temporelle</div><div class="v">Demi-vie ≈ 60 ans (PFAS sériques humains)</div><div class="src">ANSES (2019) rapport PFAS · Xu et al. (2020) Environ. Sci. Technol.</div></div>
-      <div class="ref-item"><div class="k">Bioaccumulation trophique</div><div class="v">Amplification exponentielle, base ≈ 3 par niveau</div><div class="src">Kelly et al. (2007) Science · Fisk et al. (2001) ES&amp;T</div></div>
-      <div class="ref-item"><div class="k">Dose-réponse toxicologique</div><div class="v">Fonction à seuil (NOAEL / LOAEL)</div><div class="src">US EPA IRIS · EFSA scientific opinions</div></div>
+      <h3 data-i18n="src.h.bio">Instance Bioaccumulation</h3>
+      <div class="ref-item"><div class="k" data-i18n="src.bi1.k">Distribution d'exposition</div><div class="v" data-i18n="src.bi1.v">Log-normale, σ ≈ 0.9</div><div class="src">Ott (1990) J. Air Waste Manage. Assoc. · Limpert et al. (2001) BioScience</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.bi2.k">Persistance temporelle</div><div class="v" data-i18n="src.bi2.v">Demi-vie ≈ 60 ans (PFAS sériques humains)</div><div class="src">ANSES (2019) rapport PFAS · Xu et al. (2020) Environ. Sci. Technol.</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.bi3.k">Bioaccumulation trophique</div><div class="v" data-i18n="src.bi3.v">Amplification exponentielle, base ≈ 3 par niveau</div><div class="src">Kelly et al. (2007) Science · Fisk et al. (2001) ES&amp;T</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.bi4.k">Dose-réponse toxicologique</div><div class="v" data-i18n="src.bi4.v">Fonction à seuil (NOAEL / LOAEL)</div><div class="src">US EPA IRIS · EFSA scientific opinions</div></div>
 
-      <h3>Instance Cyber</h3>
-      <div class="ref-item"><div class="k">Distribution des pertes cyber</div><div class="v">Loi de puissance, γ ≈ 1.9 (queue très lourde)</div><div class="src">Verizon DBIR (annuel) · Advisen loss database · Eling &amp; Wirfs (2019) EJOR</div></div>
-      <div class="ref-item"><div class="k">Volumétrie et dynamique</div><div class="v">+61% sinistres cyber Europe 2024, +43% France, ×4 ingénierie sociale 2024-2025</div><div class="src">Marsh, The Evolution of Cyber Claims in Europe (2025) · France Assureurs cartographie 2024 · ENISA Threat Landscape 2025</div></div>
-      <div class="ref-item"><div class="k">Corrélation extrême / points de défaillance uniques</div><div class="v">Fragilise mutualisation — "pandémie cyber"</div><div class="src">Hillairet, "Risque cyber : un défi pour l'assurabilité et la stabilité financière", Caisse des Dépôts (mars 2026)</div></div>
-      <div class="ref-item"><div class="k">Propagation sur graphe scale-free</div><div class="v">P(k) ∝ k^(-2.1), diffusion par chaîne d'approvisionnement</div><div class="src">Albert &amp; Barabási (2002) Rev. Mod. Phys. · Böhme et al. (2019) J. Risk Insur.</div></div>
-      <div class="ref-item"><div class="k">Cadre réglementaire</div><div class="v">LOPMI France 2023 (dépôt de plainte 72h) · Directive NIS2 UE</div><div class="src">Loi n° 2023-22 du 24 janvier 2023 · Directive (UE) 2022/2555</div></div>
+      <h3 data-i18n="src.h.cyber">Instance Cyber</h3>
+      <div class="ref-item"><div class="k" data-i18n="src.cy1.k">Distribution des pertes cyber</div><div class="v" data-i18n="src.cy1.v">Loi de puissance, γ ≈ 1.9 (queue très lourde)</div><div class="src">Verizon DBIR (annuel) · Advisen loss database · Eling &amp; Wirfs (2019) EJOR</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.cy2.k">Volumétrie et dynamique</div><div class="v" data-i18n="src.cy2.v">+61% sinistres cyber Europe 2024, +43% France, ×4 ingénierie sociale 2024-2025</div><div class="src">Marsh, The Evolution of Cyber Claims in Europe (2025) · France Assureurs cartographie 2024 · ENISA Threat Landscape 2025</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.cy3.k">Corrélation extrême / points de défaillance uniques</div><div class="v" data-i18n="src.cy3.v">Fragilise mutualisation — "pandémie cyber"</div><div class="src">Hillairet, "Risque cyber : un défi pour l'assurabilité et la stabilité financière", Caisse des Dépôts (mars 2026)</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.cy4.k">Propagation sur graphe scale-free</div><div class="v" data-i18n="src.cy4.v">P(k) ∝ k^(-2.1), diffusion par chaîne d'approvisionnement</div><div class="src">Albert &amp; Barabási (2002) Rev. Mod. Phys. · Böhme et al. (2019) J. Risk Insur.</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.cy5.k">Cadre réglementaire</div><div class="v" data-i18n="src.cy5.v">LOPMI France 2023 (dépôt de plainte 72h) · Directive NIS2 UE</div><div class="src">Loi n° 2023-22 du 24 janvier 2023 · Directive (UE) 2022/2555</div></div>
 
-      <h3>Couplages polycrise</h3>
-      <div class="ref-item"><div class="k">Climat → Zoonoses</div><div class="v">+15-40% risque émergence par °C</div><div class="src">Carlson et al. (2022) Nature · Mora et al. (2022) Nat. Clim. Change</div></div>
-      <div class="ref-item"><div class="k">Mégafeux → PFAS</div><div class="v">Libération documentée par incendies extrêmes</div><div class="src">Wang et al. (2023) Environ. Int. · rapports post-Camp Fire California 2018</div></div>
-      <div class="ref-item"><div class="k">Cyber → Infrastructures énergétiques</div><div class="v">Amplification vulnérabilité climatique par défaillance réseau</div><div class="src">ENISA, Threat Landscape for Energy Sector (2024) · Rapport ACER 2024</div></div>
-      <div class="ref-item"><div class="k">Cyber → Systèmes de santé</div><div class="v">Fragilisation réponse épidémique (Corbeil-Essonnes 2022, Rennes 2023, cascades hospitalières)</div><div class="src">CERT Santé (ANS) bilans annuels · ENISA Threat Landscape 2024 (secteur santé)</div></div>
+      <h3 data-i18n="src.h.poly">Couplages polycrise</h3>
+      <div class="ref-item"><div class="k" data-i18n="src.po1.k">Climat → Zoonoses</div><div class="v" data-i18n="src.po1.v">+15-40% risque émergence par °C</div><div class="src">Carlson et al. (2022) Nature · Mora et al. (2022) Nat. Clim. Change</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.po2.k">Mégafeux → PFAS</div><div class="v" data-i18n="src.po2.v">Libération documentée par incendies extrêmes</div><div class="src">Wang et al. (2023) Environ. Int. · rapports post-Camp Fire California 2018</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.po3.k">Cyber → Infrastructures énergétiques</div><div class="v" data-i18n="src.po3.v">Amplification vulnérabilité climatique par défaillance réseau</div><div class="src">ENISA, Threat Landscape for Energy Sector (2024) · Rapport ACER 2024</div></div>
+      <div class="ref-item"><div class="k" data-i18n="src.po4.k">Cyber → Systèmes de santé</div><div class="v" data-i18n="src.po4.v">Fragilisation réponse épidémique (Corbeil-Essonnes 2022, Rennes 2023, cascades hospitalières)</div><div class="src">CERT Santé (ANS) bilans annuels · ENISA Threat Landscape 2024 (secteur santé)</div></div>
 
-      <h3>Statut du moteur</h3>
-      <p>Les distributions ci-dessus sont utilisées pour <strong>calibrer les formes visualisées</strong>. Le simulateur reproduit qualitativement le comportement structurel prédit par les références — il n'est pas un outil de prévision opérationnelle. Un moteur de production nécessiterait calibration Monte Carlo sur données locales.</p>
+      <h3 data-i18n="src.h.statut">Statut du moteur</h3>
+      <p data-i18n-html="src.status">Les distributions ci-dessus sont utilisées pour <strong>calibrer les formes visualisées</strong>. Le simulateur reproduit qualitativement le comportement structurel prédit par les références — il n'est pas un outil de prévision opérationnelle. Un moteur de production nécessiterait calibration Monte Carlo sur données locales.</p>
     </div>
   </div>
 </div>
@@ -1432,8 +1354,10 @@ let charts = {};
 let dimCharts = [];
 let polyCharts = {};
 
-Chart.defaults.font.family = "'Roboto', sans-serif";
-Chart.defaults.font.size = 10;
+if (typeof Chart !== 'undefined') {
+  Chart.defaults.font.family = "'Roboto', sans-serif";
+  Chart.defaults.font.size = 10;
+}
 
 function cv(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 
@@ -2330,9 +2254,9 @@ async function runDemo() {
   });
   try {
     goHome();
-    text.textContent = 'Théorème de Filiation Naturelle : C(t) = F[X(t)]';
+    text.textContent = t('demo.d1');
     await sleep(5000);
-    text.textContent = 'Trois substrats naturels — une seule loi mathématique';
+    text.textContent = t('demo.d2');
     await sleep(4000);
     const seq = [
       { id: 'climat', label: 'Instance Climat — Physique' },
@@ -2343,13 +2267,13 @@ async function runDemo() {
     for (const s of seq) {
       openInstance(s.id);
       switchTab('tab-forme');
-      text.textContent = s.label + ' — modèle dysmorphique standard';
+      text.textContent = s.label + t('demo.dysm');
       currentMorpho = 0.05; state.morphoComp = 0.05;
       document.getElementById('morpho-slider').value = 0.05;
       document.getElementById('morpho-val').textContent = '0.05';
       updateAll();
       await sleep(5000);
-      text.textContent = s.label + ' — le modèle s\'adapte à la forme du générateur…';
+      text.textContent = s.label + t('demo.adapt');
       for (let m = 0.05; m <= 0.95; m += 0.02) {
         currentMorpho = m; state.morphoComp = m;
         document.getElementById('morpho-slider').value = m;
@@ -2357,38 +2281,38 @@ async function runDemo() {
         updateForme();
         await sleep(140);
       }
-      text.textContent = s.label + ' — les six dimensions du Corollaire 2 sont respectées';
+      text.textContent = s.label + t('demo.six');
       await sleep(4000);
     }
     openPolycrise();
-    text.textContent = 'Polycrise — les instances sont couplées causalement dans la réalité';
+    text.textContent = t('demo.poly1');
     await sleep(5500);
-    text.textContent = 'Le coût couplé dépasse la somme des coûts isolés — non-additivité';
+    text.textContent = t('demo.poly2');
     await sleep(4500);
     openRecits();
-    text.textContent = 'Récits climat — quatre destins, une seule physique isomorphique';
+    text.textContent = t('demo.rec1');
     await sleep(5000);
     for (const rec of ['inaction', 'atemps', 'tardif', 'mal']) {
       setRecit(rec);
-      text.textContent = 'Récit ' + RECITS[rec].thesis.replace(/<[^>]+>/g, '').split('.')[0];
+      text.textContent = t('demo.recPrefix') + RECITS[rec].thesis.replace(/<[^>]+>/g, '').split('.')[0];
       await sleep(4500);
     }
     openBoucle();
-    text.textContent = "Boucle d'action — l'action informée par le coût rétroagit sur le générateur";
+    text.textContent = t('demo.bou1');
     await sleep(5000);
     for (const b of ['chine', 'carbone', 'assur', 'cyber']) {
       setBoucle(b);
-      text.textContent = 'Exemple : ' + BOUCLES[b].title.split('—')[0];
+      text.textContent = t('demo.exPrefix') + BOUCLES[b].title.split('—')[0];
       await sleep(4500);
     }
     openRegime();
-    text.textContent = 'Régime déjà là — la dette prudentielle cachée est empirique, sur climat et cyber';
+    text.textContent = t('demo.reg');
     await sleep(6500);
     openEcart();
-    text.textContent = 'Écart structurel — le coût morpho-adapté est de l\'ordre de N fois le coût standard';
+    text.textContent = t('demo.ec');
     await sleep(6000);
     goHome();
-    text.textContent = 'Théorème de Filiation Naturelle — vérifié sur toutes ses conséquences';
+    text.textContent = t('demo.final');
     await sleep(4500);
   } catch(e) {
     // interruption utilisateur
@@ -2400,6 +2324,695 @@ async function runDemo() {
     goHome();
   }
 }
+
+
+// ======== I18N : toggle EN/FR ========
+// Termes-signature préservés en français dans la version EN (Dasein-style).
+const I18N = {
+  fr: {
+    // Header
+    'nav.theoreme': 'Théorème ▸',
+    'nav.sources': '☾ Sources',
+    'btn.demo': 'Démo',
+    // Hero
+    'hero.kicker': 'Vérification visuelle du théorème — v1.0',
+    'hero.title': 'Le coût financier hérite de la forme du système qui le produit',
+    'theorem.label': 'Énoncé',
+    'theorem.desc': "Le coût financier <strong>C(t)</strong> est <em>filial</em> de la trajectoire <strong>X(t)</strong> du système naturel qui le génère. L'opérateur <strong>F</strong> préserve les propriétés structurelles du générateur.",
+    // Corollaires
+    'corol.1.t': 'Démarcation',
+    'corol.1.d': 'Un modèle statistique non-filial n\'est pas un modèle du système — il modélise un autre objet qu\'il appelle du même nom.',
+    'corol.2.t': 'Audit morpho-compatibilité',
+    'corol.2.d': 'La validité d\'un modèle s\'audite sur six dimensions : support, mémoire, bascules, hystérèse, queues, couplages.',
+    'corol.3.t': 'Synchronie ontologique',
+    'corol.3.d': 'Un même théorème s\'applique à des substrats hétérogènes. Les instances diffèrent, la loi tient.',
+    'instances.title.pre': 'Sélectionnez un ',
+    'instances.title.mid': 'système générateur',
+    'instances.title.post': ' pour vérifier le théorème',
+    // Cards (catégorie et nom laissés tels quels — noms techniques; desc traduites)
+    'card.climat.n': 'Climat',
+    'card.epidemie.n': 'Épidémie virale',
+    'card.bio.n': 'Bioaccumulation',
+    'card.cyber.n': 'Cyber',
+    'card.climat.cat': 'Physique',
+    'card.climat.d': 'Bascule à seuils. Mémoire longue, hystérèse, queues lourdes.',
+    'card.epidemie.cat': 'Biologie',
+    'card.epidemie.d': 'Bascule à R=1. Explosion exponentielle, réseau scale-free.',
+    'card.bio.cat': 'Chimie',
+    'card.bio.d': 'Persistance ultra-longue. Seuils toxicologiques.',
+    'card.cyber.cat': 'Socio-technique',
+    'card.cyber.d': 'Corrélation extrême, adversarialité, propagation scale-free. 1<sup>re</sup> place France Assureurs 9 ans consécutifs.',
+    'card.polycrise.cat': 'Polycrise',
+    'card.polycrise.n': 'Couplage',
+    'card.polycrise.d': 'Les quatre substrats couplés avec leurs interdépendances causales.',
+    'card.recits.cat': 'Trichotomie',
+    'card.recits.n': 'Récits climat',
+    'card.recits.d': 'Split-screen isomorphique. Quatre récits : inaction, à temps, tardive, mal-action.',
+    'card.boucle.cat': 'Fermeture causale',
+    'card.boucle.n': "Boucle d'action",
+    'card.boucle.d': "L'action informée par le coût rétroagit sur le générateur. Cinq exemples empiriques.",
+    'card.regime.cat': 'Diagnostic présent',
+    'card.regime.n': 'Régime déjà là',
+    'card.regime.d': 'Dette prudentielle cachée — même mécanisme sur climat et cyber.',
+    'card.ecart.cat': 'Écart structurel',
+    'card.ecart.n': 'Facteur N',
+    'card.ecart.d': "Le coût morpho-adapté est de l'ordre de N fois le coût standard. Pas une marge, un facteur.",
+    'card.principe.cat': 'Principe de méthode',
+    'card.principe.n': 'Sincérité de coûtenance',
+    'card.principe.d': "Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Six déclarations conditionnent la sincérité.",
+    'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit) et cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème.',
+    // Demo prompt
+    'prompt.text': '<b>Démo guidée</b> — parcourt les 10 vues en ~2 minutes. Démarrage automatique dans <span id="demo-countdown">10</span>s, ou explorez librement ci-dessous.',
+    'prompt.cancel': 'Annuler',
+    'prompt.start': '▶ Lancer maintenant',
+    'badge.text': 'Démo en cours',
+    'badge.stop': '⏹ STOP',
+
+    // === Full translation additions (FR) ===
+    'h1': 'Théorème de <span class="a">Filiation Naturelle',
+    'sub': 'Vérification visuelle du théorème — v1.0',
+    'crumb.home': 'Théorème',
+    'hero.kicker2': 'Loi mathématique constitutive du coût du risque',
+    'tab.forme': 'Forme',
+    'tab.dyn': 'Dynamique',
+    'tab.audit': 'Audit',
+    'forme.explain': '<strong>Vérification du théorème.',
+    'forme.morphoLbl': 'Morpho-adaptation du modèle',
+    'forme.ends': '<span>DYSMORPHIQUE',
+    'forme.legGen': '<span class="dot" style="background:var(--r2)">',
+    'forme.legMod': '<span class="dot" style="background:var(--r1)">',
+    'forme.score': 'Score par dim = recouvrement L¹. Score global = moyenne.',
+    'forme.sixDims': 'Six dimensions du Corollaire 2',
+    'forme.dimList': 'Ontologique · Causale · Dynamique · Temporelle · Spatiale · Épistémique',
+    'forme.globOv': 'Recouvrement global',
+    'forme.verdict': 'Filiation trahie',
+    'forme.diag': '<strong>Diagnostic :',
+    'dyn.gen': 'Générateur',
+    'dyn.fil': 'Filiation',
+    'dyn.opF': 'Opérateur F',
+    'dyn.mod': 'Modèle',
+    'dyn.morph': 'Morpho-compatibilité',
+    'dyn.diagLbl': 'Diagnostic dynamique',
+    'dyn.ctT': 'Coût C(t) — unités relatives',
+    'dyn.ctS': 'Espéré, P95, P99 (rapportés à R1)',
+    'dyn.legCap': '<span class="dot" style="background:var(--th)">',
+    'dyn.legTr': '<span class="dot" style="background:var(--st)">',
+    'dyn.trajT': 'Trajectoire X(t)',
+    'dyn.cumT': 'Cumul relatif',
+    'dyn.cumS': 'Morpho vs dysmorphique',
+    'kpi.now': 'État présent',
+    'kpi.coutRel': 'Coût relatif',
+    'kpi.vsR1': 'rapporté à R1',
+    'kpi.p99': 'P99 relatif',
+    'kpi.extr': 'extrême',
+    'kpi.hz': 'Horizon',
+    'kpi.cum': 'Cumul',
+    'kpi.unitR1': 'unités R1·an',
+    'kpi.tr': 'Transféré',
+    'kpi.gtCap': '> capacité',
+    'kpi.mod': 'Modèle',
+    'kpi.morph': 'Morpho-compat.',
+    'kpi.auditScore': 'score audit',
+    'kpi.gapDysm': 'Écart au dysmo.',
+    'kpi.under': 'sous-estim.',
+    'audit.k': 'Corollaire 2 — Audit de morpho-compatibilité',
+    'audit.h': 'Grille des six dimensions',
+    'audit.p': 'Chaque dimension est évaluée à partir du paramétrage actuel de l\'instance et des recouvrements observés dans l\'onglet Forme.',
+    'audit.synth': 'Synthèse',
+    'poly.cat': 'Théorème étendu',
+    'poly.nm': 'Polycrise couplée',
+    'poly.sub': 'Extension multi-générateurs : C(t) = G[X_climat, X_épid, X_bio, couplages]',
+    'poly.explain': '<strong>Filiation multi-générateurs.',
+    'poly.c1h': 'Climat → Épidémie',
+    'poly.c1s': 'Réchauffement libère nouveaux vecteurs (zoonoses, arboviroses)',
+    'poly.c2h': 'Climat → Bioaccumulation',
+    'poly.c2s': 'Mégafeux et inondations libèrent polluants piégés (PFAS, dioxines)',
+    'poly.c3h': 'Épidémie → Climat',
+    'poly.c3s': 'Saturation sanitaire réduit capacité d\'action climatique (attention publique, budget)',
+    'poly.c4h': 'Bio → Épidémie',
+    'poly.c4s': 'Bioaccumulation réduit résistance immunitaire, aggrave sévérité épidémique',
+    'poly.c5h': 'Cyber → Climat',
+    'poly.c5s': 'Cyberattaques sur infrastructures énergétiques amplifient vulnérabilité climatique (réseau électrique, adaptation)',
+    'poly.c6h': 'Cyber → Épidémie',
+    'poly.c6s': 'Cyberattaques hospitalières fragilisent la réponse sanitaire (Corbeil-Essonnes 2022, Rennes 2023, cascades)',
+    'poly.diag': 'Diagnostic polycrise',
+    'poly.chT': 'Coût total polycrise vs somme des coûts isolés',
+    'poly.chS': 'L\'écart mesure la surcharge polycrise — non-additivité des risques couplés',
+    'poly.legCpl': '<span class="dot" style="background:var(--st)">',
+    'poly.legIso': '<span class="dot" style="background:var(--t2)">',
+    'poly.legSur': '<span class="dot" style="background:var(--dy)">',
+    'poly.climT': 'Climat',
+    'poly.wWo': 'avec/sans couplages',
+    'poly.epiT': 'Épidémie',
+    'poly.wWo2': 'avec/sans couplages',
+    'poly.bioT': 'Bioaccumulation',
+    'poly.wWo3': 'avec/sans couplages',
+    'poly.sumIso': 'Somme isolée',
+    'poly.cumHz': 'Cumul horizon',
+    'poly.3inst': '3 instances',
+    'poly.cpl': 'Couplée',
+    'poly.cumCpl': 'Cumul couplé',
+    'poly.wCpl': 'avec couplages',
+    'poly.sur': 'Surcharge',
+    'poly.surLbl': 'Surcharge polycrise',
+    'poly.nonAdd': 'non-additivité',
+    'poly.noteStrong': 'Note :',
+    'poly.noteText': 'le coût polycrise n\'est <em>jamais</em> la somme des coûts isolés. Les couplages amplifient — c\'est ce que ta théorie de la coûtenance formalise.',
+    'recits.cat': 'Trichotomie temporelle',
+    'recits.nm': 'Récits climat — Invertoscope',
+    'recits.t1': '<div class="num">RÉCIT 1',
+    'recits.t2': '<div class="num">RÉCIT 2',
+    'recits.t3': '<div class="num">RÉCIT 3',
+    'recits.t4': '<div class="num">RÉCIT 4',
+    'recits.eq': '<b>C(t) ≡ F[X(t)]</b> — même physique, deux mondes',
+    'recits.lClim': 'CLIMAT',
+    'recits.lForc': 'physique du forçage',
+    'recits.lCost': 'COÛT',
+    'recits.lCout': 'physique de la coûtenance',
+    'boucle.cat': 'Fermeture causale',
+    'boucle.nm': 'Boucle d\'action — C(t) → Action → X(t)',
+    'boucle.sub': 'Théorème étendu : l\'action informée par le coût rétroagit sur le générateur',
+    'boucle.intro': '<strong>Portée politique du théorème.',
+    'boucle.b1': '<div class="ex">EXEMPLE 1',
+    'boucle.b2': '<div class="ex">EXEMPLE 2',
+    'boucle.b3': '<div class="ex">EXEMPLE 3',
+    'boucle.b4': '<div class="ex">EXEMPLE 4',
+    'boucle.b5': '<div class="ex">EXEMPLE 5',
+    'reg.cat': 'Diagnostic présent',
+    'reg.nm': 'Régime déjà là — dette prudentielle cachée',
+    'reg.sub': 'Même mécanisme structurel sur plusieurs substrats — décalage entre régime R2 physique observé et comptabilisation R1 institutionnelle',
+    'reg.intro': '<strong>Le régime 2 est déjà activé sur plusieurs substrats.',
+    'reg.lgR2': '<span class="dot" style="background:var(--r2)">',
+    'reg.lgR1': '<span class="dot" style="background:var(--r1)">',
+    'reg.lgDet': '<span class="dot" style="background:var(--st)">',
+    'reg.summ': '<strong>Diagnostic transversal.',
+    'ec.cat': 'Écart structurel',
+    'ec.nm': 'Coût morpho-adapté ≈ N × Coût standard',
+    'ec.sub': 'Le facteur N déplace la décision — l\'anomalie en pourcentage ne la déplace pas',
+    'ec.intro': '<strong>L\'écart entre la voie standard et la voie morpho-adaptée est un <em>facteur multiplicatif</em>, pas une marge de correction.',
+    'ec.cStd': 'C_standard',
+    'ec.cStdSub': 'voie actuarielle classique',
+    'ec.factSub': 'facteur structurel',
+    'ec.cFil': 'C_filial',
+    'ec.cFilSub': 'voie morpho-adaptée',
+    'ec.formSub': 'N &gt; 1 structurellement — la voie standard sous-évalue systématiquement',
+    'ec.i1t': 'Sous-évaluation structurelle',
+    'ec.i1d': 'Le coût réel du risque dérivé d\'un système naturel est structurellement sous-évalué par la voie standard.',
+    'ec.i2t': 'Arbitrages faussés',
+    'ec.i2d': 'Les arbitrages économiques entre action et inaction sont faussés en faveur de l\'inaction.',
+    'ec.i3t': 'Capital prudentiel insuffisant',
+    'ec.i3d': 'Le capital prudentiel mobilisé couvre une fraction du risque effectif.',
+    'ec.i4t': 'Dette systémique cachée',
+    'ec.i4d': 'La dette systémique cachée s\'accumule au rythme du régime installé, jusqu\'à devenir brutalement visible.',
+    'ec.srcT': 'Les trois sources d\'amplification — exemple climat',
+    'ec.srcSub': 'D\'où vient structurellement le facteur N ? Trois propriétés mathématiquement distinctes, qui convergent toutes dans le sens d\'une amplification.',
+    'ec.nlT': 'Non-linéarité',
+    'ec.nlD': 'Les équations de la dynamique ne respectent pas l\'additivité : la réponse n\'est pas proportionnelle à la cause.',
+    'ec.nsT': 'Non-stationnarité',
+    'ec.nsD': 'Les propriétés statistiques du processus dépendent du temps : moyenne, variance, extrêmes dérivent.',
+    'ec.insT': 'Instabilité',
+    'ec.insD': 'Des équilibres ou trajectoires ne résistent pas aux petites perturbations : bifurcations, bascules, hystérèse.',
+    'ec.conv': 'Les trois propriétés sont <strong>analytiquement distinctes',
+    'ec.synth': 'Dans un modèle de coût financier du risque physique climatique, la <strong>non-linéarité',
+    'ec.summ': '<strong>L\'écart n\'est pas une marge d\'incertitude — c\'est un décalage d\'objet.',
+    'foot.discl': '<strong>Vérification visuelle du théorème.',
+    // === Démo narration (FR) ===
+    'demo.d1': 'Théorème de Filiation Naturelle : C(t) = F[X(t)]',
+    'demo.d2': 'Trois substrats naturels — une seule loi mathématique',
+    'demo.dysm': ' — modèle dysmorphique standard',
+    'demo.adapt': ' — le modèle s\'adapte à la forme du générateur…',
+    'demo.six': ' — les six dimensions du Corollaire 2 sont respectées',
+    'demo.poly1': 'Polycrise — les instances sont couplées causalement dans la réalité',
+    'demo.poly2': 'Le coût couplé dépasse la somme des coûts isolés — non-additivité',
+    'demo.rec1': 'Récits climat — quatre destins, une seule physique isomorphique',
+    'demo.recPrefix': 'Récit ',
+    'demo.bou1': "Boucle d'action — l'action informée par le coût rétroagit sur le générateur",
+    'demo.exPrefix': 'Exemple : ',
+    'demo.reg': 'Régime déjà là — la dette prudentielle cachée est empirique, sur climat et cyber',
+    'demo.ec': 'Écart structurel — le coût morpho-adapté est de l\'ordre de N fois le coût standard',
+    'demo.final': 'Théorème de Filiation Naturelle — vérifié sur toutes ses conséquences',
+    // Principe
+    'ps.eyebrow': 'Principe de méthode · complément au théorème',
+    'ps.title': 'Principe de sincérité de coûtenance',
+    'ps.lede': 'Le <strong>Théorème de Filiation Naturelle</strong> dit <em>ce qui doit être représenté</em>. Le <strong>Principe de sincérité</strong> dit <em>ce qui doit être déclaré</em> pour qu\'un chiffre de coût de risque soit recevable comme sincère.',
+    'ps.enonce': '<strong>Énoncé.</strong> Le <strong>Principe de sincérité de coûtenance</strong> définit la sincérité d\'un chiffre de coût de risque par deux conditions : <span class="ps-accent">ne pas sous-estimer les coûts attendus</span>, et <span class="ps-accent">ne pas surestimer les couvertures disponibles</span> pour les absorber. L\'application de bonne foi d\'une méthode statistique n\'est pas suffisante : la méthode doit être adaptée au système qui produit le coût, et ses limites doivent être déclarées.',
+    'ps.forme1.t': 'Sous-estimation du coût',
+    'ps.forme1.d': "Survient quand le modèle traite comme stationnaire un système en dérive, écarte des covariables disponibles, ou néglige des mécanismes connus d'amplification. <em>Un modèle qui projette quelques jours de canicule pour 2026 alors que l'observation en donne 53</em> relève de cette insincérité — non par malhonnêteté, mais par choix de méthode.",
+    'ps.forme2.t': 'Surestimation des couvertures',
+    'ps.forme2.d': "Survient quand le chiffre affiché implique, explicitement ou par silence, une protection plus large que la réalité : force majeure présumée tenir alors qu'elle s'érode juridiquement, assurance présumée rembourser au-delà de ses plafonds, aides publiques intégrées comme acquises alors qu'elles sont discrétionnaires, résilience interne supposée invariante alors qu'elle s'use.",
+    'ps.sub.pre': 'Six déclarations conditionnent la ',
+    'ps.sub.mid': 'sincérité',
+    'ps.d1.t': 'Système générateur présupposé',
+    'ps.d1.d': 'Stationnaire, à régime constant, ou en dérive ? Cette déclaration est première, pas dérivée.',
+    'ps.d2.t': 'Hypothèses de stationnarité',
+    'ps.d2.d': 'Si posée, justifiée. Si écartée, la non-stationnarité est nommée : loi, covariables, plage de validité.',
+    'ps.d3.t': 'Covariables intégrées ou écartées',
+    'ps.d3.d': 'Quelles projections ont été prises en entrée ? Celles disponibles mais écartées le sont avec la raison.',
+    'ps.d4.t': 'Périmètre déjà retranché',
+    'ps.d4.d': "Brut, net ou cible ? Si net : net de résilience, d'assurance, d'aides publiques, de protections juridiques ?",
+    'ps.d5.t': 'Angles morts assumés',
+    'ps.d5.d': 'Quels mécanismes connus sont laissés hors du modèle ? Usure cumulée, couplages, effets de seuil, rétroactions ?',
+    'ps.d6.t': 'Scénario de référence',
+    'ps.d6.d': "Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050 ? Un chiffre n'a de sens que rapporté à son scénario.",
+    'ps.art': "<strong>Articulation avec le théorème.</strong> Le <strong>Théorème de Filiation Naturelle</strong> est <em>ontologique</em> : il dit que le coût hérite de la forme du système générateur. Le <strong>Principe de sincérité de coûtenance</strong> est <em>épistémique</em> : il dit que toute publication d'un coût doit déclarer la généalogie méthodologique qui l'a produite. Les deux ensemble forment une discipline de <strong>coûtenance</strong> : ce qui doit être représenté, et ce qui doit être déclaré de ce que l'on représente.",
+    'ps.note': "Une déclaration manquante parmi les six suffit à placer le chiffre hors du cadre de sincérité ici défini, indépendamment de la rigueur statistique du calcul qui l'a produit. Un chiffre sans généalogie méthodologique reste évaluable, mais pas tenu pour sincère au sens de la <strong>coûtenance</strong> : l'écart entre ce que le chiffre présente et ce que sa méthode voit effectivement reste à la charge de celui qui le publie.",
+    // === New additions (FR) ===
+    'hero.lead': 'Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés structurelles pertinentes du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur trois substrats naturels — et sur leur couplage polycrise.',
+    'theorem.desc': 'où <strong>F</strong> est un opérateur de filiation dont la forme est <em>morpho-adaptée</em> au générateur X(t) — c\'est-à-dire dont la morphologie mathématique préserve <strong>l\'ensemble</strong> des propriétés dynamiques du système naturel producteur. Un modèle qui trahit cette filiation sur une ou plusieurs propriétés est <strong style="color:var(--dy)">dysmorphique</strong>.',
+    'corol.1.n': 'COROLLAIRE 1',
+    'corol.2.n': 'COROLLAIRE 2',
+    'corol.3.n': 'COROLLAIRE 3',
+    'corol.2.d': 'Six dimensions : ontologique, causale, dynamique, temporelle, spatiale, épistémique.',
+    'corol.3.d': 'Un modèle morpho-adapté est synchrone avec son générateur par construction, non par méthode.',
+    'card.climat.p': 'Pareto généralisée<br>ξ ≈ 0.45',
+    'card.epidemie.p': 'Loi puissance<br>γ ≈ 2.3',
+    'card.bio.p': 'Log-normale<br>σ ≈ 0.9',
+    'card.cyber.p': 'Loi de puissance<br>γ ≈ 1.9 (Verizon)',
+    'card.polycrise.p': 'Théorème étendu<br>multi-générateurs',
+    'card.recits.p': 'Triplet<br>montant × timing × espace',
+    'card.boucle.p': 'C(t) → Action → X(t)<br>théorème étendu',
+    'card.regime.p': 'Dette cachée<br>cas documentés',
+    'card.ecart.p': 'C_filial ≈ N × C_standard<br>N &gt; 1 structurellement',
+    'card.principe.p': 'Ni sous-estimer<br>ni surestimer',
+    'bou.svg.gen': 'Générateur',
+    'bou.svg.nat': 'naturel',
+    'bou.svg.cfil': 'Coût filial',
+    'bou.svg.obs': 'observable',
+    'bou.svg.dec': 'DÉCISION',
+    'bou.svg.inf': 'informée',
+    'bou.svg.bycost': 'par le coût',
+    'bou.svg.ongen': 'sur générateur',
+    'bou.svg.mod': 'X(t) modifié',
+    'bou.svg.ferm': 'Fermeture causale — l\'action rétroagit sur le générateur',
+    'ec.nlList': '<li>Équations climat couplées atmosphère-océan-cryosphère</li><li>Sensibilité climatique dépendante du régime</li><li>Rétroactions albédo, vapeur d\'eau, nuages, carbone</li><li>Fonctions de dommage non proportionnelles à l\'intensité</li><li>Dépendances de queue non réductibles aux corrélations ordinaires</li>',
+    'ec.nsList': '<li>Moyenne mondiale de température qui dérive</li><li>Fréquence des ouragans de catégorie 4-5 qui augmente</li><li>Canicules dépassant plus souvent les records</li><li>Échantillon 1961-1990 non représentatif du présent</li><li>Notion de "période de retour" qui perd son sens</li>',
+    'ec.insList': '<li>Tipping points (AMOC, Amazonie, permafrost, Groenland)</li><li>Hystérèse marquée, irréversibilité à échelle humaine</li><li>Bassins d\'attraction multiples (Hothouse Earth)</li><li>Retrait assurantiel brutal (Californie, Gironde, Var)</li><li>Effondrement possible de branches d\'assurance</li>',
+    // === Sources modal (FR) ===
+    'src.title': 'Sources & distributions statistiques',
+    'src.sub': 'Ancrage bibliographique des paramètres par défaut',
+    'src.h.climat': 'Instance Climat',
+    'src.h.epidemie': 'Instance Épidémie virale',
+    'src.h.bio': 'Instance Bioaccumulation',
+    'src.h.cyber': 'Instance Cyber',
+    'src.h.poly': 'Couplages polycrise',
+    'src.h.statut': 'Statut du moteur',
+    'src.cl1.k': 'Distribution des sinistres',
+    'src.cl1.v': 'Pareto généralisée (GPD), ξ ≈ 0.45, σ ≈ 0.30',
+    'src.cl2.k': 'Mémoire fractionnaire α',
+    'src.cl2.v': 'α ≈ 0.70 (mémoire longue modérée)',
+    'src.cl3.k': 'Seuils / tipping points',
+    'src.cl3.v': 'Fonction à seuil, S ≈ 1.75 °C',
+    'src.cl4.k': 'Hystérèse',
+    'src.cl4.v': 'Boucle irréversible (calottes, permafrost, AMOC)',
+    'src.ep1.k': 'Distribution des tailles d\'épidémies',
+    'src.ep1.v': 'Loi de puissance, γ ≈ 2.3',
+    'src.ep2.k': 'Contagion en réseau',
+    'src.ep2.v': 'Réseau scale-free, P(k) ∝ k^(-γ)',
+    'src.ep3.k': 'Seuil R = 1',
+    'src.ep3.v': 'Bifurcation transcritique, exposant critique ≈ 1',
+    'src.bi1.k': 'Distribution d\'exposition',
+    'src.bi1.v': 'Log-normale, σ ≈ 0.9',
+    'src.bi2.k': 'Persistance temporelle',
+    'src.bi2.v': 'Demi-vie ≈ 60 ans (PFAS sériques humains)',
+    'src.bi3.k': 'Bioaccumulation trophique',
+    'src.bi3.v': 'Amplification exponentielle, base ≈ 3 par niveau',
+    'src.bi4.k': 'Dose-réponse toxicologique',
+    'src.bi4.v': 'Fonction à seuil (NOAEL / LOAEL)',
+    'src.cy1.k': 'Distribution des pertes cyber',
+    'src.cy1.v': 'Loi de puissance, γ ≈ 1.9 (queue très lourde)',
+    'src.cy2.k': 'Volumétrie et dynamique',
+    'src.cy2.v': '+61% sinistres cyber Europe 2024, +43% France, ×4 ingénierie sociale 2024-2025',
+    'src.cy3.k': 'Corrélation extrême / points de défaillance uniques',
+    'src.cy3.v': 'Fragilise mutualisation — "pandémie cyber"',
+    'src.cy4.k': 'Propagation sur graphe scale-free',
+    'src.cy4.v': 'P(k) ∝ k^(-2.1), diffusion par chaîne d\'approvisionnement',
+    'src.cy5.k': 'Cadre réglementaire',
+    'src.cy5.v': 'LOPMI France 2023 (dépôt de plainte 72h) · Directive NIS2 UE',
+    'src.po1.k': 'Climat → Zoonoses',
+    'src.po1.v': '+15-40% risque émergence par °C',
+    'src.po2.k': 'Mégafeux → PFAS',
+    'src.po2.v': 'Libération documentée par incendies extrêmes',
+    'src.po3.k': 'Cyber → Infrastructures énergétiques',
+    'src.po3.v': 'Amplification vulnérabilité climatique par défaillance réseau',
+    'src.po4.k': 'Cyber → Systèmes de santé',
+    'src.po4.v': 'Fragilisation réponse épidémique (Corbeil-Essonnes 2022, Rennes 2023, cascades hospitalières)',
+    'src.status': 'Les distributions ci-dessus sont utilisées pour <strong>calibrer les formes visualisées</strong>. Le simulateur reproduit qualitativement le comportement structurel prédit par les références — il n\'est pas un outil de prévision opérationnelle. Un moteur de production nécessiterait calibration Monte Carlo sur données locales.',
+  },
+  en: {
+    // Header
+    'nav.theoreme': 'Theorem ▸',
+    'nav.sources': '☾ Sources',
+    'btn.demo': 'Demo',
+    // Hero
+    'hero.kicker': 'Visual verification of the theorem — v1.0',
+    'hero.title': 'Financial cost inherits the form of the system that generates it',
+    'theorem.label': 'Statement',
+    'theorem.desc': "The financial cost <strong>C(t)</strong> is <em>filial</em> to the trajectory <strong>X(t)</strong> of the natural system that generates it. The operator <strong>F</strong> preserves the structural properties of the generator.",
+    // Corollaires
+    'corol.1.t': 'Demarcation',
+    'corol.1.d': "A non-filial statistical model is not a model of the system — it models a different object under the same name.",
+    'corol.2.t': 'Morpho-compatibility audit',
+    'corol.2.d': "A model's validity is audited on six dimensions: support, memory, tipping points, hysteresis, tails, couplings.",
+    'corol.3.t': 'Ontological synchrony',
+    'corol.3.d': 'A single theorem applies to heterogeneous substrates. The instances differ, the law holds.',
+    'instances.title.pre': 'Select a ',
+    'instances.title.mid': 'generating system',
+    'instances.title.post': ' to verify the theorem',
+    // Cards
+    'card.climat.n': 'Climate',
+    'card.epidemie.n': 'Viral epidemic',
+    'card.bio.n': 'Bioaccumulation',
+    'card.cyber.n': 'Cyber',
+    'card.climat.cat': 'Physics',
+    'card.climat.d': 'Threshold tipping. Long memory, hysteresis, heavy tails.',
+    'card.epidemie.cat': 'Biology',
+    'card.epidemie.d': 'R=1 tipping point. Exponential outbreak, scale-free network.',
+    'card.bio.cat': 'Chemistry',
+    'card.bio.d': 'Ultra-long persistence. Toxicological thresholds.',
+    'card.cyber.cat': 'Socio-technical',
+    'card.cyber.d': 'Extreme correlation, adversariality, scale-free propagation. #1 in France Assureurs 9 years running.',
+    'card.polycrise.cat': 'Polycrisis',
+    'card.polycrise.n': 'Coupling',
+    'card.polycrise.d': 'Four substrates coupled with their causal interdependencies.',
+    'card.recits.cat': 'Trichotomy',
+    'card.recits.n': 'Climate narratives',
+    'card.recits.d': 'Isomorphic split-screen. Four narratives: inaction, in-time, late, misaction.',
+    'card.boucle.cat': 'Causal closure',
+    'card.boucle.n': 'Action loop',
+    'card.boucle.d': 'Action informed by cost feeds back on the generator. Five empirical examples.',
+    'card.regime.cat': 'Present diagnosis',
+    'card.regime.n': 'Regime already here',
+    'card.regime.d': 'Hidden prudential debt — same mechanism on climate and cyber.',
+    'card.ecart.cat': 'Structural gap',
+    'card.ecart.n': 'N-factor',
+    'card.ecart.d': 'The morpho-adapted cost is on the order of N times the standard cost. Not a margin, a factor.',
+    'card.principe.cat': 'Principle of method',
+    'card.principe.n': 'Costenance Sincerity',
+    'card.principe.d': 'A figure is sincere if it neither understates costs nor overstates coverages. Six declarations condition sincerity.',
+    'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit) and five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach.',
+    // Demo prompt
+    'prompt.text': '<b>Guided demo</b> — walks through the 10 views in ~2 minutes. Auto-starts in <span id="demo-countdown">10</span>s, or explore freely below.',
+    'prompt.cancel': 'Cancel',
+    'prompt.start': '▶ Start now',
+    'badge.text': 'Demo running',
+    'badge.stop': '⏹ STOP',
+
+    // === Full translation additions ===
+    'h1': 'Natural Filiation <span class="a">Theorem</span>',
+    'sub': 'Visual verification of the theorem — v1.0',
+    'crumb.home': 'Theorem',
+    'hero.kicker2': 'Constitutive mathematical law of cost of risk',
+    // Instance tabs
+    'tab.forme': 'Form',
+    'tab.dyn': 'Dynamics',
+    'tab.audit': 'Audit',
+    'forme.explain': '<strong>Verification of the theorem.</strong> The six dimensions of <em>Corollary 2</em> are instantiated for this generator. For each, two curves: the <em>true</em> form of the system (orange) and that of the statistical model (blue). A <em>morpho-adapted</em> model makes them coincide on <strong>all</strong> dimensions.',
+    'forme.morphoLbl': 'Morpho-adaptation of the model',
+    'forme.ends': '<span>DYSMORPHIC</span><span>MORPHO-ADAPTED</span>',
+    'forme.legGen': '<span class="dot" style="background:var(--r2)"></span>Generator — natural form',
+    'forme.legMod': '<span class="dot" style="background:var(--r1)"></span>Model — statistical representation',
+    'forme.score': 'Per-dim score = L¹ overlap. Global score = mean.',
+    'forme.sixDims': 'Six dimensions of Corollary 2',
+    'forme.dimList': 'Ontological · Causal · Dynamical · Temporal · Spatial · Epistemic',
+    'forme.globOv': 'Global overlap',
+    'forme.verdict': 'Filiation betrayed',
+    'forme.diag': '<strong>Diagnosis:</strong> the current model betrays filiation.',
+    'dyn.gen': 'Generator',
+    'dyn.fil': 'Filiation',
+    'dyn.opF': 'Operator F',
+    'dyn.mod': 'Model',
+    'dyn.morph': 'Morpho-compatibility',
+    'dyn.diagLbl': 'Dynamic diagnosis',
+    'dyn.ctT': 'Cost C(t) — relative units',
+    'dyn.ctS': 'Expected, P95, P99 (referenced to R1)',
+    'dyn.legCap': '<span class="dot" style="background:var(--th)"></span>Capacity',
+    'dyn.legTr': '<span class="dot" style="background:var(--st)"></span>Transferred',
+    'dyn.trajT': 'Trajectory X(t)',
+    'dyn.cumT': 'Relative cumulative',
+    'dyn.cumS': 'Morpho vs dysmorphic',
+    'kpi.now': 'Current state',
+    'kpi.coutRel': 'Relative cost',
+    'kpi.vsR1': 'referenced to R1',
+    'kpi.p99': 'Relative P99',
+    'kpi.extr': 'extreme',
+    'kpi.hz': 'Horizon',
+    'kpi.cum': 'Cumulative',
+    'kpi.unitR1': 'R1·yr units',
+    'kpi.tr': 'Transferred',
+    'kpi.gtCap': '> capacity',
+    'kpi.mod': 'Model',
+    'kpi.morph': 'Morpho-compat.',
+    'kpi.auditScore': 'audit score',
+    'kpi.gapDysm': 'Gap vs dysm.',
+    'kpi.under': 'understatement',
+    'audit.k': 'Corollary 2 — Morpho-compatibility audit',
+    'audit.h': 'Six-dimension grid',
+    'audit.p': "Each dimension is assessed from the current instance parameterization and from the overlaps observed in the Form tab.",
+    'audit.synth': 'Synthesis',
+    // Polycrisis
+    'poly.cat': 'Extended theorem',
+    'poly.nm': 'Polycrisis couplée',
+    'poly.sub': 'Multi-generator extension: C(t) = G[X_climate, X_epid, X_bio, couplings]',
+    'poly.explain': "<strong>Multi-generator filiation.</strong> The extended theorem posits that, under polycrisis, the total cost depends not only on the individual generators but on their <em>causal couplings</em>. Adjust the intensity of each coupling to see the gap between coupled cost and the sum of isolated costs.",
+    'poly.c1h': 'Climate → Epidemic', 'poly.c1s': 'Warming releases new vectors (zoonoses, arboviroses)',
+    'poly.c2h': 'Climate → Bioaccumulation', 'poly.c2s': 'Megafires and floods release trapped pollutants (PFAS, dioxins)',
+    'poly.c3h': 'Epidemic → Climate', 'poly.c3s': 'Health-system saturation reduces climate-action capacity (public attention, budget)',
+    'poly.c4h': 'Bio → Epidemic', 'poly.c4s': 'Bioaccumulation lowers immune resistance, worsens epidemic severity',
+    'poly.c5h': 'Cyber → Climate', 'poly.c5s': 'Cyberattacks on energy infrastructure amplify climate vulnerability (power grid, adaptation)',
+    'poly.c6h': 'Cyber → Epidemic', 'poly.c6s': 'Hospital cyberattacks weaken the health response (Corbeil-Essonnes 2022, Rennes 2023, cascades)',
+    'poly.diag': 'Polycrisis diagnosis',
+    'poly.chT': 'Total polycrisis cost vs sum of isolated costs',
+    'poly.chS': "The gap measures the polycrisis overload — non-additivity of coupled risks",
+    'poly.legCpl': '<span class="dot" style="background:var(--st)"></span>Coupled cost',
+    'poly.legIso': '<span class="dot" style="background:var(--t2)"></span>Isolated sum',
+    'poly.legSur': '<span class="dot" style="background:var(--dy)"></span>Polycrisis overload',
+    'poly.climT': 'Climate', 'poly.epiT': 'Epidemic', 'poly.bioT': 'Bioaccumulation',
+    'poly.wWo': 'with/without couplings', 'poly.wWo2': 'with/without couplings', 'poly.wWo3': 'with/without couplings',
+    'poly.sumIso': 'Isolated sum',
+    'poly.cumHz': 'Horizon cumulative',
+    'poly.3inst': '3 instances',
+    'poly.cpl': 'Coupled',
+    'poly.cumCpl': 'Coupled cumulative',
+    'poly.wCpl': 'with couplings',
+    'poly.sur': 'Overload',
+    'poly.surLbl': 'Polycrisis overload',
+    'poly.nonAdd': 'non-additivity',
+    'poly.noteStrong': 'Note:',
+    'poly.noteText': 'the polycrisis cost is <em>never</em> the sum of isolated costs. Couplings amplify — that is exactly what your theory of <strong>costenance</strong> formalizes.',
+    // Narratives
+    'recits.cat': 'Temporal trichotomy',
+    'recits.nm': 'Climate narratives — Invertoscope',
+    'recits.t1': '<div class="num">NARRATIVE 1</div><div class="lbl">Inaction</div><div class="sub">we never act</div>',
+    'recits.t2': '<div class="num">NARRATIVE 2</div><div class="lbl">In-time action</div><div class="sub">before threshold S</div>',
+    'recits.t3': '<div class="num">NARRATIVE 3</div><div class="lbl">Late action</div><div class="sub">after the tipping</div>',
+    'recits.t4': '<div class="num">NARRATIVE 4</div><div class="lbl">Mis-action</div><div class="sub">τ_eff becomes negative</div>',
+    'recits.eq': '<b>C(t) ≡ F[X(t)]</b> — same physics, two worlds',
+    'recits.lClim': 'CLIMATE',
+    'recits.lForc': 'physics of forcing',
+    'recits.lCost': 'COST',
+    'recits.lCout': 'physics of costenance',
+    // Boucle
+    'boucle.cat': 'Causal closure',
+    'boucle.nm': "Action loop — C(t) → Action → X(t)",
+    'boucle.sub': 'Extended theorem: the action informed by cost feeds back on the generator',
+    'boucle.intro': "<strong>Political reach of the theorem.</strong> When the terminal link of the causal chain — the decision informed by cost — exerts a return influence on the generating system, filiation closes into a <em>loop</em>. This closure makes informed steering possible <strong>if and only if</strong> the model is morpho-adapted. A dysmorphic model produces a desynchronized action that misses its object or worsens it (mis-action).",
+    'boucle.b1': '<div class="ex">EXAMPLE 1</div><div class="lbl">China — reforestation</div><div class="flx">Loess Plateau, Great Green Wall</div>',
+    'boucle.b2': '<div class="ex">EXAMPLE 2</div><div class="lbl">Carbon price</div><div class="flx">EU-ETS regulation</div>',
+    'boucle.b3': '<div class="ex">EXAMPLE 3</div><div class="lbl">Insurance withdrawal</div><div class="flx">California FAIR, France CAT NAT</div>',
+    'boucle.b4': '<div class="ex">EXAMPLE 4</div><div class="lbl">PFAS depollution</div><div class="flx">Rumilly, Lyon, EU regulation</div>',
+    'boucle.b5': '<div class="ex">EXAMPLE 5</div><div class="lbl">Cyber-insurance tightening</div><div class="flx">US market 2020-2023, LOPMI France</div>',
+    // Régime
+    'reg.cat': 'Present diagnosis',
+    'reg.nm': 'Regime already here — hidden prudential debt',
+    'reg.sub': 'Same structural mechanism on several substrates — gap between observed R2 physical regime and R1 institutional accounting',
+    'reg.intro': "<strong>Regime 2 is already active on several substrates.</strong> The generator's physics — climate, cyber, epidemic, bioaccumulation — has locally crossed its thresholds. Prudential and budgetary institutional frameworks nevertheless continue to account for events as if we were in R1 regime — <em>stationary, Gaussian, uncorrelated, reversible</em>. The gap constitutes a <em>hidden prudential debt</em> that silently shifts from private to State. The <strong>Natural Filiation Theorem</strong> formalizes this debt as a <em>structural consequence</em> of a dysmorphic modeling — independently of the substrate.",
+    'reg.lgR2': '<span class="dot" style="background:var(--r2)"></span>R2 observed — actual physics',
+    'reg.lgR1': '<span class="dot" style="background:var(--r1)"></span>R1 accounted — institutional framework',
+    'reg.lgDet': '<span class="dot" style="background:var(--st)"></span>Hidden debt — silent shift',
+    'reg.summ': "<strong>Transversal diagnosis.</strong> The same structural mechanism operates on both substrates: documented R1→R2 physical tipping, unchanged prudential accounting, debt silently migrating to the State. The <em>hidden prudential debt</em> is neither a climate fatality nor a cyber exception — it is a <em>morphological consequence</em> that cuts across substrates whenever the model is dysmorphic. This is exactly what Caroline Hillairet names \"extreme correlation that weakens the mutualising foundation of insurance\" (Caisse des Dépôts, March 2026).",
+    // Écart
+    'ec.cat': 'Structural gap',
+    'ec.nm': 'Morpho-adapted cost ≈ N × Standard cost',
+    'ec.sub': "The N factor shifts the decision — a percentage anomaly does not shift it",
+    'ec.intro': "<strong>The gap between the standard path and the morpho-adapted path is a <em>multiplicative factor</em>, not a correction margin.</strong> Current debates on anomalies in standard models (X% understatement, Y% bias, calibration errors) implicitly assume that if the anomaly were corrected, the decision would change. This is false in many practical cases: a percentage anomaly dissolves in large aggregates. A multiplicative factor, however, <em>changes the nature of the decision</em>.",
+    'ec.cStd': 'C_standard', 'ec.cStdSub': 'classical actuarial path',
+    'ec.factSub': 'structural factor',
+    'ec.cFil': 'C_filial', 'ec.cFilSub': 'morpho-adapted path',
+    'ec.formSub': 'N &gt; 1 structurally — the standard path systematically underestimates',
+    'ec.i1t': 'Structural underestimation', 'ec.i1d': 'The real cost of risk derived from a natural system is structurally underestimated by the standard path.',
+    'ec.i2t': 'Distorted trade-offs', 'ec.i2d': 'Economic trade-offs between action and inaction are distorted in favor of inaction.',
+    'ec.i3t': 'Insufficient prudential capital', 'ec.i3d': 'The prudential capital mobilized covers only a fraction of the effective risk.',
+    'ec.i4t': 'Hidden systemic debt', 'ec.i4d': 'Hidden systemic debt accumulates at the pace of the installed regime, until it suddenly becomes visible.',
+    'ec.srcT': 'The three sources of amplification — climate example',
+    'ec.srcSub': "Where does the N factor structurally come from? Three mathematically distinct properties, all converging toward amplification.",
+    'ec.nlT': 'Non-linearity', 'ec.nlD': "Dynamical equations do not respect additivity: response is not proportional to cause.",
+    'ec.nsT': 'Non-stationarity', 'ec.nsD': 'Statistical properties of the process depend on time: mean, variance, extremes drift.',
+    'ec.insT': 'Instability', 'ec.insD': 'Equilibria or trajectories do not resist small perturbations: bifurcations, tippings, hysteresis.',
+    'ec.conv': "The three properties are <strong>analytically distinct</strong> but all converge in the same direction — <strong>amplification</strong>. Each adds to the N factor; their combination composes the amplifications. A model that misses one misses a source of amplification; a model that misses all three misses everything.",
+    'ec.synth': "In a financial-cost model of physical climate risk, <strong>non-linearity</strong> concerns climate dynamics and the hazard-damage relation, <strong>non-stationarity</strong> concerns the hazard-exposure process and its dependence structures over time, and <strong>instability</strong> concerns the trajectory of the exposed financial system.",
+    'ec.summ': "<strong>The gap is not a margin of uncertainty — it is a mismatch of object.</strong> A model that does not preserve the properties of the generator does not model that generator; it models a different object under the same name. This mismatch does not resolve through fine calibration — it demands a change of frame. <em>One cannot be responsible for what one does not measure.</em>",
+    // Footer
+    'foot.discl': '<strong>Visual verification of the theorem.</strong> Statistical distributions calibrated on documented references (see Sources). No monetary projection.',
+
+    // === Demo narration (EN) ===
+    'demo.d1': 'Natural Filiation Theorem: C(t) = F[X(t)]',
+    'demo.d2': 'Three natural substrates — one mathematical law',
+    'demo.dysm': ' — standard dysmorphic model',
+    'demo.adapt': " — the model adapts to the generator's form…",
+    'demo.six': ' — the six dimensions of Corollary 2 are satisfied',
+    'demo.poly1': 'Polycrisis — instances are causally coupled in reality',
+    'demo.poly2': 'The coupled cost exceeds the sum of isolated costs — non-additivity',
+    'demo.rec1': 'Climate narratives — four fates, one isomorphic physics',
+    'demo.recPrefix': 'Narrative: ',
+    'demo.bou1': "Action loop — action informed by cost feeds back on the generator",
+    'demo.exPrefix': 'Example: ',
+    'demo.reg': 'Regime already here — the hidden prudential debt is empirical, on climate and cyber',
+    'demo.ec': 'Structural gap — the morpho-adapted cost is on the order of N times the standard cost',
+    'demo.final': 'Natural Filiation Theorem — verified across all its consequences',
+    // Principe
+    'ps.eyebrow': 'Principle of method · complement to the theorem',
+    'ps.title': 'Costenance Sincerity Principle',
+    'ps.lede': 'The <strong>Natural Filiation Theorem</strong> states <em>what must be represented</em>. The <strong>Principe de sincérité</strong> states <em>what must be declared</em> for a risk-cost figure to be received as sincere.',
+    'ps.enonce': "<strong>Statement.</strong> The <strong>Costenance Sincerity Principle</strong> defines the sincerity of a risk-cost figure by two conditions: <span class='ps-accent'>not to understate expected costs</span>, and <span class='ps-accent'>not to overstate available coverages</span> designed to absorb them. Applying a statistical method in good faith is not sufficient: the method must be adapted to the system that produces the cost, and its limits must be declared.",
+    'ps.forme1.t': 'Cost understatement',
+    'ps.forme1.d': "Occurs when the model treats a drifting system as stationary, discards available covariates, or neglects known amplification mechanisms. <em>A model that projects a few heatwave days for 2026 when observation yields 53</em> falls under this insincerity — not by dishonesty, but by methodological choice.",
+    'ps.forme2.t': 'Coverage overstatement',
+    'ps.forme2.d': 'Occurs when the figure, explicitly or by silence, implies broader protection than reality: force majeure assumed to hold while its legal ground erodes, insurance assumed to indemnify beyond its caps, public aids integrated as acquired when they are discretionary, internal resilience assumed invariant when it wears.',
+    'ps.sub.pre': 'Six declarations condition ',
+    'ps.sub.mid': 'sincerity',
+    'ps.d1.t': 'Presupposed generator system',
+    'ps.d1.d': 'Stationary, constant-regime, or drifting? This declaration is primary, not derived.',
+    'ps.d2.t': 'Stationarity assumptions',
+    'ps.d2.d': 'If posited, justified. If discarded, non-stationarity is named: law, covariates, range of validity.',
+    'ps.d3.t': 'Integrated or excluded covariates',
+    'ps.d3.d': 'Which projections were taken as input? Those available but excluded are so with reason.',
+    'ps.d4.t': 'Already-deducted perimeter',
+    'ps.d4.d': 'Gross, net, or target? If net: net of resilience, insurance, public aids, legal protections?',
+    'ps.d5.t': 'Acknowledged blind spots',
+    'ps.d5.d': 'Which known mechanisms are left outside the model? Cumulative wear, couplings, threshold effects, feedbacks?',
+    'ps.d6.t': 'Reference scenario',
+    'ps.d6.d': 'Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050? A figure has meaning only relative to its scenario.',
+    'ps.art': "<strong>Articulation with the theorem.</strong> The <strong>Natural Filiation Theorem</strong> is <em>ontological</em>: it states that cost inherits the form of the generating system. The <strong>Costenance Sincerity Principle</strong> is <em>epistemic</em>: it states that any publication of a cost must declare the methodological lineage that produced it. Together they form a discipline of <strong>costenance</strong>: what must be represented, and what must be declared about what is represented.",
+    'ps.note': "A single missing declaration among the six is enough to place the figure outside the sincerity framework defined here, independently of the statistical rigor of the calculation that produced it. A figure without methodological lineage remains evaluable, but is not held as sincere in the sense of <strong>costenance</strong>: the gap between what the figure presents and what its method actually sees remains the responsibility of the one who publishes it.",
+    // === New additions (EN) ===
+    'hero.lead': 'The Natural Filiation Theorem posits that the mathematical representation of cost C(t) must preserve the relevant structural properties of the natural generator X(t). This simulator visually verifies the theorem on three natural substrates — and on their polycrisis coupling.',
+    'theorem.desc': 'where <strong>F</strong> is a filiation operator whose form is <em>morpho-adapted</em> to the generator X(t) — i.e. whose mathematical morphology preserves <strong>every</strong> dynamic property of the producing natural system. A model that betrays this filiation on one or more properties is <strong style="color:var(--dy)">dysmorphic</strong>.',
+    'corol.1.n': 'COROLLARY 1',
+    'corol.2.n': 'COROLLARY 2',
+    'corol.3.n': 'COROLLARY 3',
+    'corol.2.d': 'Six dimensions: ontological, causal, dynamical, temporal, spatial, epistemic.',
+    'corol.3.d': 'A morpho-adapted model is synchronous with its generator by construction, not by method.',
+    'card.climat.p': 'Generalized Pareto<br>ξ ≈ 0.45',
+    'card.epidemie.p': 'Power law<br>γ ≈ 2.3',
+    'card.bio.p': 'Log-normal<br>σ ≈ 0.9',
+    'card.cyber.p': 'Power law<br>γ ≈ 1.9 (Verizon)',
+    'card.polycrise.p': 'Extended theorem<br>multi-generator',
+    'card.recits.p': 'Triplet<br>amount × timing × space',
+    'card.boucle.p': 'C(t) → Action → X(t)<br>extended theorem',
+    'card.regime.p': 'Hidden debt<br>documented cases',
+    'card.ecart.p': 'C_filial ≈ N × C_standard<br>N &gt; 1 structurally',
+    'card.principe.p': 'Neither understate<br>nor overstate',
+    'bou.svg.gen': 'Generator',
+    'bou.svg.nat': 'natural',
+    'bou.svg.cfil': 'Filial cost',
+    'bou.svg.obs': 'observable',
+    'bou.svg.dec': 'DECISION',
+    'bou.svg.inf': 'informed',
+    'bou.svg.bycost': 'by the cost',
+    'bou.svg.ongen': 'on generator',
+    'bou.svg.mod': 'X(t) modified',
+    'bou.svg.ferm': 'Causal closure — action feeds back on the generator',
+    'ec.nlList': '<li>Coupled atmosphere-ocean-cryosphere climate equations</li><li>Regime-dependent climate sensitivity</li><li>Albedo, water-vapor, cloud, carbon feedbacks</li><li>Damage functions not proportional to intensity</li><li>Tail dependencies irreducible to ordinary correlations</li>',
+    'ec.nsList': '<li>Drifting global mean temperature</li><li>Rising frequency of category 4-5 hurricanes</li><li>Heatwaves exceeding records more often</li><li>1961-1990 sample unrepresentative of the present</li><li>"Return period" losing its meaning</li>',
+    'ec.insList': '<li>Tipping points (AMOC, Amazon, permafrost, Greenland)</li><li>Marked hysteresis, irreversibility on human scale</li><li>Multiple attraction basins (Hothouse Earth)</li><li>Sudden insurance withdrawal (California, Gironde, Var)</li><li>Possible collapse of insurance branches</li>',
+    // === Sources modal (EN) ===
+    'src.title': 'Sources & statistical distributions',
+    'src.sub': 'Bibliographic grounding for default parameters',
+    'src.h.climat': 'Climate instance',
+    'src.h.epidemie': 'Viral epidemic instance',
+    'src.h.bio': 'Bioaccumulation instance',
+    'src.h.cyber': 'Cyber instance',
+    'src.h.poly': 'Polycrisis couplings',
+    'src.h.statut': 'Engine status',
+    'src.cl1.k': 'Claims distribution',
+    'src.cl1.v': 'Generalized Pareto (GPD), ξ ≈ 0.45, σ ≈ 0.30',
+    'src.cl2.k': 'Fractional memory α',
+    'src.cl2.v': 'α ≈ 0.70 (moderate long memory)',
+    'src.cl3.k': 'Thresholds / tipping points',
+    'src.cl3.v': 'Threshold function, S ≈ 1.75 °C',
+    'src.cl4.k': 'Hysteresis',
+    'src.cl4.v': 'Irreversible loop (ice sheets, permafrost, AMOC)',
+    'src.ep1.k': 'Epidemic size distribution',
+    'src.ep1.v': 'Power law, γ ≈ 2.3',
+    'src.ep2.k': 'Network contagion',
+    'src.ep2.v': 'Scale-free network, P(k) ∝ k^(-γ)',
+    'src.ep3.k': 'R = 1 threshold',
+    'src.ep3.v': 'Transcritical bifurcation, critical exponent ≈ 1',
+    'src.bi1.k': 'Exposure distribution',
+    'src.bi1.v': 'Log-normal, σ ≈ 0.9',
+    'src.bi2.k': 'Temporal persistence',
+    'src.bi2.v': 'Half-life ≈ 60 years (human serum PFAS)',
+    'src.bi3.k': 'Trophic bioaccumulation',
+    'src.bi3.v': 'Exponential amplification, base ≈ 3 per level',
+    'src.bi4.k': 'Toxicological dose-response',
+    'src.bi4.v': 'Threshold function (NOAEL / LOAEL)',
+    'src.cy1.k': 'Cyber loss distribution',
+    'src.cy1.v': 'Power law, γ ≈ 1.9 (very heavy tail)',
+    'src.cy2.k': 'Volume and dynamics',
+    'src.cy2.v': '+61% cyber claims Europe 2024, +43% France, ×4 social engineering 2024-2025',
+    'src.cy3.k': 'Extreme correlation / single points of failure',
+    'src.cy3.v': 'Weakens risk pooling — "cyber pandemic"',
+    'src.cy4.k': 'Scale-free graph propagation',
+    'src.cy4.v': 'P(k) ∝ k^(-2.1), supply-chain diffusion',
+    'src.cy5.k': 'Regulatory framework',
+    'src.cy5.v': 'LOPMI France 2023 (72h complaint filing) · EU NIS2 Directive',
+    'src.po1.k': 'Climate → Zoonoses',
+    'src.po1.v': '+15-40% emergence risk per °C',
+    'src.po2.k': 'Megafires → PFAS',
+    'src.po2.v': 'Documented release by extreme fires',
+    'src.po3.k': 'Cyber → Energy infrastructure',
+    'src.po3.v': 'Amplifies climate vulnerability via grid failure',
+    'src.po4.k': 'Cyber → Health systems',
+    'src.po4.v': 'Weakens epidemic response (Corbeil-Essonnes 2022, Rennes 2023, hospital cascades)',
+    'src.status': 'The distributions above are used to <strong>calibrate the visualized forms</strong>. The simulator qualitatively reproduces the structural behavior predicted by the references — it is not an operational forecasting tool. A production engine would require Monte Carlo calibration on local data.',
+  }
+};
+
+let CURRENT_LANG = 'fr';
+
+function t(key) { return (I18N[CURRENT_LANG] && I18N[CURRENT_LANG][key]) || (I18N.fr[key] || key); }
+
+
+function setLang(lang) {
+  if (!I18N[lang]) return;
+  CURRENT_LANG = lang;
+  document.documentElement.setAttribute('lang', lang);
+  try { localStorage.setItem('crisonomics.lang', lang); } catch(e){}
+  document.getElementById('lang-fr').classList.toggle('on', lang === 'fr');
+  document.getElementById('lang-en').classList.toggle('on', lang === 'en');
+  applyLang();
+}
+
+function applyLang() {
+  const dict = I18N[CURRENT_LANG];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+}
+
+// Charge la langue mémorisée au boot (avant DOMContentLoaded)
+(function(){
+  try {
+    const saved = localStorage.getItem('crisonomics.lang');
+    if (saved === 'en' || saved === 'fr') CURRENT_LANG = saved;
+  } catch(e){}
+})();
+
 
 // ======== Démo : auto-start différé avec annulation visible ========
 let autoDemoTimer = null;
@@ -2439,6 +3052,7 @@ function startNow() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  setLang(CURRENT_LANG);
   setTimeout(scheduleAutoDemo, 400);
   // Annulation si l'utilisateur ouvre une vue manuellement avant la fin du compte à rebours
   document.querySelectorAll('.inst-card').forEach(c => {
