@@ -496,8 +496,52 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 .lang-toggle button:not(.on):hover{color:var(--t1);background:var(--panel)}
 
 </style>
+<style>
+#crisopw-ovl{position:fixed;inset:0;background:#0d1117;z-index:99999;display:flex;align-items:center;justify-content:center;font-family:'Roboto',sans-serif;color:#E8E6E1}
+#crisopw-ovl.hidden{display:none}
+.crisopw-box{text-align:center;max-width:380px;padding:40px;border:1px solid #2a2f37;border-left:3px solid #E85D3C;background:#171E27;border-radius:3px}
+.crisopw-title{font-size:16px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#E85D3C;margin-bottom:10px}
+.crisopw-sub{font-size:12px;color:#8A8B87;margin-bottom:24px;line-height:1.5}
+.crisopw-in{width:100%;background:#0d1117;border:1px solid #2a2f37;color:#E8E6E1;padding:10px 12px;font-family:'Roboto Mono',monospace;font-size:14px;letter-spacing:.3em;text-align:center;border-radius:3px;outline:none}
+.crisopw-in:focus{border-color:#E85D3C}
+.crisopw-btn{margin-top:12px;width:100%;background:#E85D3C;border:none;color:#fff;padding:10px;font-family:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:3px}
+.crisopw-btn:hover{background:#d14a2c}
+.crisopw-err{color:#E85D3C;font-size:11px;margin-top:10px;min-height:14px;visibility:hidden}
+.crisopw-err.show{visibility:visible}
+</style>
 </head>
 <body>
+<div id="crisopw-ovl">
+  <div class="crisopw-box">
+    <div class="crisopw-title">CRISOnomics</div>
+    <div class="crisopw-sub">Accès restreint — version en cours de préparation.</div>
+    <input type="password" id="crisopw-in" class="crisopw-in" autocomplete="off" autofocus>
+    <button class="crisopw-btn" id="crisopw-btn">Entrer</button>
+    <div class="crisopw-err" id="crisopw-err">Code incorrect</div>
+  </div>
+</div>
+<script>
+(function(){
+  var PW = '2604';
+  var ovl = document.getElementById('crisopw-ovl');
+  var inp = document.getElementById('crisopw-in');
+  var btn = document.getElementById('crisopw-btn');
+  var err = document.getElementById('crisopw-err');
+  try { if (sessionStorage.getItem('crisopw.ok') === '1') { ovl.classList.add('hidden'); return; } } catch(e){}
+  function unlock(){
+    if (inp.value === PW) {
+      try { sessionStorage.setItem('crisopw.ok', '1'); } catch(e){}
+      ovl.classList.add('hidden');
+    } else {
+      err.classList.add('show');
+      inp.value = '';
+      inp.focus();
+    }
+  }
+  btn.addEventListener('click', unlock);
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') unlock(); });
+})();
+</script>
 
 <header>
   <div class="brand">
@@ -528,7 +572,7 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
       <p class="lead" data-i18n-html="hero.lead">Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés structurelles pertinentes du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur trois substrats naturels — et sur leur couplage polycrise.</p>
     </div>
     <div class="theorem-box">
-      <div class="label" data-i18n="theorem.label">Énoncé — Théorème</div>
+      <div class="label" data-i18n="theorem.label">Énoncé — Théorème de filiation causale et naturelle</div>
       <div class="formula">C(t) = F[X(t)]</div>
       <p class="desc" data-i18n-html="theorem.desc">où <strong>F</strong> est un opérateur de filiation dont la forme est <em>morpho-adaptée</em> au générateur X(t) — c'est-à-dire dont la morphologie mathématique préserve <strong>l'ensemble</strong> des propriétés dynamiques du système naturel producteur. Un modèle qui trahit cette filiation sur une ou plusieurs propriétés est <strong style="color:var(--dy)">dysmorphique</strong>.</p>
     </div>
@@ -2337,7 +2381,7 @@ const I18N = {
     // Hero
     'hero.kicker': 'Vérification visuelle du théorème — v1.0',
     'hero.title': 'Le coût financier hérite de la forme du système qui le produit',
-    'theorem.label': 'Énoncé',
+    'theorem.label': 'Énoncé — Théorème de filiation causale et naturelle',
     'theorem.desc': "Le coût financier <strong>C(t)</strong> est <em>filial</em> de la trajectoire <strong>X(t)</strong> du système naturel qui le génère. L'opérateur <strong>F</strong> préserve les propriétés structurelles du générateur.",
     // Corollaires
     'corol.1.t': 'Démarcation',
@@ -2666,7 +2710,7 @@ const I18N = {
     // Hero
     'hero.kicker': 'Visual verification of the theorem — v1.0',
     'hero.title': 'Financial cost inherits the form of the system that generates it',
-    'theorem.label': 'Statement',
+    'theorem.label': 'Statement — Causal and Natural Filiation Theorem',
     'theorem.desc': "The financial cost <strong>C(t)</strong> is <em>filial</em> to the trajectory <strong>X(t)</strong> of the natural system that generates it. The operator <strong>F</strong> preserves the structural properties of the generator.",
     // Corollaires
     'corol.1.t': 'Demarcation',
