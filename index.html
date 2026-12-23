@@ -495,6 +495,13 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 .lang-toggle button.on{background:var(--r2);color:#fff}
 .lang-toggle button:not(.on):hover{color:var(--t1);background:var(--panel)}
 
+
+/* Video section (démo vidéo home) */
+.video-section{max-width:880px;margin:24px auto 20px;padding:0 8px}
+.video-label{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--r2);text-transform:uppercase;font-weight:500;margin-bottom:10px}
+.video-section video{width:100%;height:auto;display:block;border:1px solid var(--bord);border-left:3px solid var(--r2);border-radius:3px;background:#000;box-shadow:0 2px 20px rgba(232,93,60,0.08)}
+.video-caption{text-align:center;font-size:10.5px;color:var(--t2);margin-top:8px;font-style:italic;letter-spacing:.03em}
+@media(max-width:820px){.video-section{margin:18px auto}}
 </style>
 
 <style>
@@ -615,6 +622,13 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
       <div class="label" data-i18n="theorem.label">Énoncé — Théorème de filiation causale et naturelle</div>
       <div class="formula">C(t) = F[X(t)]</div>
       <p class="desc" data-i18n-html="theorem.desc">où <strong>F</strong> est un opérateur de filiation dont la forme est <em>morpho-adaptée</em> au générateur X(t) — c'est-à-dire dont la morphologie mathématique préserve <strong>l'ensemble</strong> des propriétés dynamiques du système naturel producteur. Un modèle qui trahit cette filiation sur une ou plusieurs propriétés est <strong style="color:var(--dy)">dysmorphique</strong>.</p>
+    </div>
+    <div class="video-section">
+      <div class="video-label" data-i18n="video.label">La loi en 80 secondes</div>
+      <video id="demo-video" controls autoplay muted loop playsinline preload="metadata">
+        <source id="demo-video-src" src="crisonomics_tfn_demo.mp4" type="video/mp4">
+      </video>
+      <div class="video-caption" data-i18n="video.caption">Démo CRISOnomics · activez le son pour la narration musicale</div>
     </div>
     <div class="corollaries">
       <div class="corol"><div class="n" data-i18n="corol.1.n">COROLLAIRE 1</div><div class="t" data-i18n="corol.1.t">Démarcation</div><div class="d" data-i18n="corol.1.d">La filiation cesse dès qu'un maillon devient conventionnel (contrat, plafond) — introduisant un point de bascule.</div></div>
@@ -2837,6 +2851,9 @@ const I18N = {
     'gr.meta': '<strong>Note.</strong> Cette taxonomie standard ne couvre pas trois objets propres à CRISOnomics : le <strong>Facteur N</strong> (résultante quantifiée), les <strong>PCI / ACA</strong> (double comptabilité symétrique passif d\'inaction / actif d\'action), et la <strong>dette d\'adaptation</strong> (érosion de la capacité de mitigation).',
     'gr.dl.xlsx': 'Taxonomie — xlsx',
     'gr.dl.docx': 'Taxonomie — docx',
+    // === Video (FR) ===
+    'video.label': 'La loi en 80 secondes',
+    'video.caption': 'Démo CRISOnomics · activez le son pour la narration musicale',
   },
   en: {
     // Header
@@ -3195,6 +3212,9 @@ const I18N = {
     'gr.meta': '<strong>Note.</strong> This standard taxonomy does not cover three objects proper to CRISOnomics: the <strong>N-factor</strong> (quantified result), the <strong>PCI / ACA</strong> (symmetric double accounting of inaction liability / action asset), and the <strong>adaptation debt</strong> (erosion of mitigation capacity).',
     'gr.dl.xlsx': 'Taxonomy — xlsx',
     'gr.dl.docx': 'Taxonomy — docx',
+    // === Video (EN) ===
+    'video.label': 'The law in 80 seconds',
+    'video.caption': 'CRISOnomics demo · enable sound for the musical narration',
   }
 };
 
@@ -3211,6 +3231,24 @@ function setLang(lang) {
   document.getElementById('lang-fr').classList.toggle('on', lang === 'fr');
   document.getElementById('lang-en').classList.toggle('on', lang === 'en');
   applyLang();
+  updateVideoSrc(lang);
+}
+
+function updateVideoSrc(lang) {
+  var video = document.getElementById('demo-video');
+  var src = document.getElementById('demo-video-src');
+  if (!video || !src) return;
+  var newSrc = (lang === 'en') ? 'crisonomics_tfn_demo_en.mp4' : 'crisonomics_tfn_demo.mp4';
+  if (src.getAttribute('src') !== newSrc) {
+    var wasPlaying = !video.paused;
+    var wasMuted = video.muted;
+    src.setAttribute('src', newSrc);
+    video.load();
+    if (wasPlaying) {
+      video.muted = wasMuted;
+      video.play().catch(function(){});
+    }
+  }
 }
 
 function applyLang() {
