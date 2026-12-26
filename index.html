@@ -708,6 +708,16 @@ details.cx-calcd[open] summary::before{content:"▾ "}
 .cx-ct td:first-child,.cx-ct th:first-child{text-align:left}
 .cx-calc-f{font-size:12px;color:var(--t2);margin-bottom:10px;line-height:1.7}
 .cx-calc-f code{font-family:'Roboto Mono',monospace;color:var(--t1)}
+.cx-row.cx-rh span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--t2)}
+.cx-row.cx-rt{border-top:1px solid var(--bord2);border-bottom:none;margin-top:3px;padding-top:6px}
+.cx-row.cx-rt span{color:var(--r2)!important;font-weight:500}
+.cx-kpi.disp .v{color:var(--th);font-size:20px}
+.cx-np{margin-top:26px;background:var(--panel);border:1px solid var(--bord);border-left:3px solid var(--t3);border-radius:3px;padding:16px 20px}
+.cx-np h3{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--t2);font-weight:500;margin-bottom:4px}
+.cx-np p{font-size:11.5px;color:var(--t3);margin-bottom:10px}
+.cx-np ul{list-style:none;display:grid;gap:6px;font-size:12px;color:var(--t2)}
+.cx-np li strong{color:var(--t1);font-weight:500}
+.cx-op .cx-hint b{font-family:'Roboto Mono',monospace;color:var(--t1);font-weight:500}
 .cx-ibtn{font-family:inherit;font-size:11px;background:transparent;color:var(--mo);border:1px solid var(--mo);border-radius:3px;padding:6px 12px;cursor:pointer;white-space:nowrap}
 .cx-ibtn:hover{background:var(--mo);color:#fff}
 @media (max-width:900px){.cx-base,.cx-res,.cx-ops{grid-template-columns:1fr}.cx-title{font-size:22px}.cx-wrap{padding:20px 14px 48px}}
@@ -812,7 +822,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div class="inst-card" onclick="openEcart()" style="border-color:var(--dy)"><span class="ico">⇅</span><div class="cat" data-i18n="card.ecart.cat">Écart structurel</div><div class="n" data-i18n="card.ecart.n">Facteur N</div><div class="desc" data-i18n="card.ecart.d">Le coût morpho-adapté est de l'ordre de N fois le coût standard. Pas une marge, un facteur.</div><div class="props" data-i18n-html="card.ecart.p">C_filial ≈ N × C_standard<br>N &gt; 1 structurellement</div></div>
       <div class="inst-card" onclick="openPrincipe()" style="border-color:var(--r2)"><span class="ico">⚖</span><div class="cat" data-i18n="card.principe.cat">Principe de méthode</div><div class="n" data-i18n="card.principe.n">Sincérité de coûtenance</div><div class="desc" data-i18n="card.principe.d">Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Six déclarations conditionnent la sincérité.</div><div class="props" data-i18n-html="card.principe.p">Ni sous-estimer<br>ni surestimer</div></div>
       <div class="inst-card" onclick="openMatrices()" style="border-color:var(--mo)"><span class="ico">▦</span><div class="cat" data-i18n="card.matrices.cat">Outillage du théorème</div><div class="n" data-i18n="card.matrices.n">Matrices de morpho-adaptation</div><div class="desc" data-i18n="card.matrices.d">Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.</div><div class="props" data-i18n-html="card.matrices.p">8 matrices · 55 propriétés<br>morpho-adapté ↔ dysmorphique</div></div>
-      <div class="inst-card" onclick="openCalc()" style="border-color:var(--r2)"><span class="ico">⚖︎</span><div class="cat" data-i18n="card.calc.cat">Démonstrateur</div><div class="n" data-i18n="card.calc.n">Calculateur du Facteur N</div><div class="desc" data-i18n="card.calc.d">Du coût standard au coût morpho-adapté, opérateur par opérateur, pour chacun des quatre systèmes.</div><div class="props" data-i18n-html="card.calc.p">4 systèmes · 5 opérateurs<br>formules visibles</div></div>
+      <div class="inst-card" onclick="openCalc()" style="border-color:var(--r2)"><span class="ico">⚖︎</span><div class="cat" data-i18n="card.calc.cat">Démonstrateur</div><div class="n" data-i18n="card.calc.n">Calculateur du Facteur N</div><div class="desc" data-i18n="card.calc.d">Du coût standard au coût morpho-adapté, opérateur par opérateur, pour chacun des quatre systèmes.</div><div class="props" data-i18n-html="card.calc.p">4 systèmes · propriétés propres à chacun<br>formules visibles</div></div>
     </div>
     <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, et deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), et un <strong>calculateur</strong> du Facteur N.</div>
   </div>
@@ -1325,7 +1335,8 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div class="cx-kpis">
         <div class="cx-kpi std"><div class="l" id="cx-l-std"></div><div class="v" id="cx-k-std"></div><div class="s" id="cx-k-std-s"></div></div>
         <div class="cx-kpi mor"><div class="l" id="cx-l-mor"></div><div class="v" id="cx-k-mor"></div><div class="s" id="cx-k-mor-s"></div></div>
-        <div class="cx-kpi n"><div class="l" id="cx-l-n"></div><div class="v" id="cx-k-n"></div><div class="s">C<sub>morpho</sub> / C<sub>standard</sub></div></div>
+        <div class="cx-kpi n"><div class="l" id="cx-l-n"></div><div class="v" id="cx-k-n"></div><div class="s" id="cx-n-sub"></div></div>
+        <div class="cx-kpi disp"><div class="l" id="cx-l-d"></div><div class="v" id="cx-k-d"></div><div class="s" id="cx-d-sub"></div></div>
         <div class="cx-contrib" id="cx-contrib"></div>
       </div>
       <div class="cx-chart"><div class="cx-chart-t" id="cx-chart-t"></div><svg id="cx-main" viewBox="0 0 720 300" style="width:100%;height:auto;display:block"></svg></div>
@@ -1333,6 +1344,10 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     <div class="cx-sec" id="cx-ops-h"></div>
     <div class="cx-secq" id="cx-ops-q"></div>
     <div class="cx-ops" id="cx-ops"></div>
+    <div class="cx-sec" id="cx-dops-h" style="margin-top:26px"></div>
+    <div class="cx-secq" id="cx-dops-q"></div>
+    <div class="cx-ops" id="cx-dops"></div>
+    <div class="cx-np"><h3 id="cx-np-h"></h3><p id="cx-np-q"></p><ul id="cx-np"></ul></div>
     <div class="cx-decl"><h3 id="cx-decl-h"></h3><ul id="cx-decl"></ul></div>
     <details class="cx-calcd"><summary id="cx-calc-s"></summary><div id="cx-calc"></div></details>
   </div></div>
@@ -2978,7 +2993,7 @@ const I18N = {
     'card.calc.cat': 'Démonstrateur',
     'card.calc.n': 'Calculateur du Facteur N',
     'card.calc.d': 'Du coût standard au coût morpho-adapté, opérateur par opérateur, pour chacun des quatre systèmes.',
-    'card.calc.p': '4 systèmes · 5 opérateurs<br>formules visibles',
+    'card.calc.p': '4 systèmes · propriétés propres à chacun<br>formules visibles',
     'btn.calc': 'Calculateur du Facteur N →',
     // === New additions (FR) ===
     'hero.lead': 'Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés structurelles pertinentes du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur trois substrats naturels — et sur leur couplage polycrise.',
@@ -3359,7 +3374,7 @@ const I18N = {
     'card.calc.cat': 'Demonstrator',
     'card.calc.n': 'Factor N calculator',
     'card.calc.d': 'From standard cost to morpho-adapted cost, operator by operator, for each of the four systems.',
-    'card.calc.p': '4 systems · 5 operators<br>visible formulas',
+    'card.calc.p': '4 systems · each with its own properties<br>visible formulas',
     'btn.calc': 'Factor N calculator →',
     // === New additions (EN) ===
     'hero.lead': 'The Natural Filiation Theorem posits that the mathematical representation of cost C(t) must preserve the relevant structural properties of the natural generator X(t). This simulator visually verifies the theorem on three natural substrates — and on their polycrisis coupling.',
@@ -3730,380 +3745,547 @@ function mxJump(n) {
 document.addEventListener('DOMContentLoaded', function(){ try { renderMatrices(); renderMxMap(); } catch(e){} });
 (function(){ const _tt = window.toggleTheme; if (typeof _tt === 'function') { window.toggleTheme = function(){ _tt.apply(this, arguments); try { cxRefresh(); } catch(e){} }; } })();
 
-// ======== Calculateur TFN — Facteur N par système ========
-const CX_FMT = {
-  pct1: v => (v*100).toFixed(1) + ' %',
-  pct0: v => Math.round(v*100) + ' %',
-  dec2: v => (+v).toFixed(2),
-  dec1: v => (+v).toFixed(1),
-  int:  v => String(Math.round(v)),
-  meur: v => Math.round(v) + ' M€'
-};
-const CX_RANGE = {
-  g:{min:0,max:0.1,st:0.005,f:'pct1'}, xi:{min:0.05,max:0.85,st:0.01,f:'dec2'}, s:{min:0.1,max:0.8,st:0.05,f:'pct0'},
-  lam:{min:0,max:1,st:0.05,f:'dec2'}, p:{min:0.05,max:0.5,st:0.01,f:'dec2'}, K:{min:0,max:150,st:5,f:'meur'},
-  kap:{min:0,max:0.1,st:0.005,f:'pct1'}, al:{min:0.1,max:1.5,st:0.05,f:'dec2'}, r:{min:0,max:3,st:0.1,f:'dec1'},
-  rho:{min:0,max:0.3,st:0.01,f:'dec2'}, n:{min:50,max:5000,st:50,f:'int'}
-};
-const CX_KEYS = { growth:['g'], tail:['xi','s'], compound:['lam','p','K'], memory:['kap','al','r'], dependence:['rho','n'] };
+// ======== Calculateur TFN — Facteur N par système (v2, conforme à la loi) ========
+// Modèle annuel. Pour t = 0..H−1 :
+//   I(t+1) = I(t) + d·(1 + β·(I(t) − I₀))          forçage non stationnaire, rétroaction β
+//   p(τ)   = 1 / (1 + e^(−k·(I(τ) − S)))             probabilité d'être au-delà du seuil
+//   w(t)   = w(t−1)·(1−ε) + (1 − w(t−1))·p(t)        hystérèse (chaîne de Markov) ; sinon w = p
+//   M(t)   = (1+g)^((I(t)−I₀)/d) · (1 + γ·w(t)) · (1 + η·(1 − p(t)))   l'aléa suit le forçage
+//   V(t)   = 1 + κ·Σ_{j=1..t} r·j^(−a)                usure du récepteur
+//   C(t)   = (B₀·q + K·ΔP) · M(t)/M_ref · V(t)        M_ref = M(−L) si délai, M(0) sinon
+//   q      = (1 − s) + s·R,  R = E[X | loi du générateur] / E[X | exponentielle], même médiane, tronquées à c × médiane
+//   ΔP     = (1−λ)·p² + λ·p − p²                       copule de Fréchet, dépendance de queue λ
+// Facteur N = Σ C(t) / (B₀·H). Opérateurs de dispersion (hors N) : √(1 + (n−1)·ρ) et H^(Hu − ½).
 
-// Libellés génériques des paramètres (surchargés par système si besoin)
+// ---------- lois de probabilité (médiane normalisée à 1) ----------
+function cxPhi(x){ // fonction de répartition normale
+  const t = 1/(1+0.2316419*Math.abs(x)), y = t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+  const n = 1 - Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*y; return x >= 0 ? n : 1 - n;
+}
+function cxPhiInv(p){ // Acklam
+  const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
+        b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],
+        c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],
+        d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  const pl=0.02425; let q, r;
+  if (p < pl){ q=Math.sqrt(-2*Math.log(p)); return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if (p > 1-pl){ q=Math.sqrt(-2*Math.log(1-p)); return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  q=p-0.5; r=q*q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+const CX_LAW = {
+  exp:   { Q:(u)=>-Math.log(1-u)/Math.LN2,                                F:(x)=>1-Math.exp(-x*Math.LN2) },
+  gpd:   { Q:(u,z)=>(Math.pow(1-u,-z)-1)/(Math.pow(2,z)-1),               F:(x,z)=>1-Math.pow(1+x*(Math.pow(2,z)-1),-1/z) },
+  pareto:{ Q:(u,g)=>Math.pow(2*(1-u),-1/(g-1)),                            F:(x,g)=>{ const a=g-1, xm=Math.pow(2,-1/a); return x<=xm?0:1-0.5*Math.pow(x,-a); } },
+  logn:  { Q:(u,s)=>Math.exp(s*cxPhiInv(u)),                               F:(x,s)=>x<=0?0:cxPhi(Math.log(x)/s) }
+};
+function cxTruncMean(law, par, c){ // E[X | X ≤ c] par intégration de la fonction quantile
+  const L = CX_LAW[law], U = L.F(c, par), N = 6000; let s = 0;
+  for (let i = 0; i < N; i++){ const v=(i+0.5)/N, u=U*(1-Math.pow(1-v,3)), du=3*U*Math.pow(1-v,2)/N; s += Math.min(L.Q(u,par), c)*du; }
+  return s / U;
+}
+const CX_RC = {};
+const cxTailR = (law, par, c) => { const key = law+'|'+par+'|'+c; if (!(key in CX_RC)) CX_RC[key] = cxTruncMean(law, par, c) / cxTruncMean('exp', 0, c); return CX_RC[key]; };
+
+// ---------- modèle ----------
+function cxRun(sys, on, p, b){
+  const has = k => sys.ops.includes(k) && !!on[k];
+  const H = b.H, B0 = b.B0, L = has('delay') ? Math.round(p.L) : 0;
+  const g = has('nonstat') ? p.g : 0, d = has('nonstat') ? p.d : 0, beta = has('feedback') ? p.beta : 0;
+  const logit = I => 1/(1+Math.exp(-p.k*(I - p.S)));
+  const I = [p.I0]; for (let t = 1; t < H; t++) I.push(I[t-1] + d*(1 + beta*(I[t-1] - p.I0)));
+  const P = I.map(logit), W = [];
+  const hyst = has('hyst') && has('seuil');
+  for (let t = 0; t < H; t++) W.push(t === 0 || !hyst ? P[t] : W[t-1]*(1-p.eps) + (1-W[t-1])*P[t]);
+  const regF = w => has('seuil') ? 1 + p.gam*w : 1;
+  const hormF = pp => has('horm') ? 1 + p.eta*(1-pp) : 1;
+  const tau = t => d > 0 ? (I[t] - p.I0)/d : t;   // temps effectif : l'aléa suit le forçage
+  const M = t => Math.pow(1+g, tau(t)) * regF(W[t]) * hormF(P[t]);
+  const Iref = p.I0 - d*L, Pref = logit(Iref);
+  const Mref = L > 0 ? Math.pow(1+g, -L) * regF(Pref) * hormF(Pref) : M(0);
+  const lawPar = sys.law === 'gpd' ? p.xi : sys.law === 'pareto' ? p.gpl : p.sig;
+  const R = has('tail') ? cxTailR(sys.law, lawPar, p.c) : 1;
+  const q = has('tail') ? (1 - p.s) + p.s*R : 1;
+  const pInd = p.p*p.p, pDep = (1-p.lam)*p.p*p.p + p.lam*p.p;
+  const comp = has('comp') ? p.K*(pDep - pInd) : 0;
+  const rows = []; let cum = 0, ws = 0;
+  for (let t = 0; t < H; t++){
+    if (t > 0) ws += p.r*Math.pow(t, -p.ak);
+    const v = has('wear') ? 1 + p.kap*ws : 1, m = M(t)/Mref, c = (B0*q + comp)*m*v;
+    cum += c; rows.push({t, I:I[t], w:W[t], a:Math.pow(1+g,tau(t)), m, v, c, cum});
+  }
+  const disp = (has('spatial') ? Math.sqrt(1 + (p.n-1)*p.rho) : 1) * (has('lmem') ? Math.pow(H, p.Hu - 0.5) : 1);
+  return {rows, total:cum, std:B0*H, N:cum/(B0*H), R, q, comp, pInd, pDep, Mref, L, disp};
+}
+
+// ---------- paramètres ----------
+const CX_FMT = { pct1:v=>(v*100).toFixed(1)+' %', pct0:v=>Math.round(v*100)+' %', d2:v=>(+v).toFixed(2), d3:v=>(+v).toFixed(3), d1:v=>(+v).toFixed(1), i:v=>String(Math.round(v)), me:v=>Math.round(v)+' M€', yr:v=>Math.round(v)+' a', x:v=>'×'+Math.round(v) };
+const CX_PRM = {
+  g:{min:0,max:0.1,st:0.005,f:'pct1'}, d:{min:0,max:0.5,st:0.01,f:'d2'},
+  I0:{min:0,max:10,st:0.05,f:'d2'}, S:{min:0,max:10,st:0.05,f:'d2'}, k:{min:0.5,max:25,st:0.5,f:'d1'}, gam:{min:0,max:5,st:0.1,f:'d1'},
+  eps:{min:0,max:0.5,st:0.01,f:'d2'},
+  xi:{min:0.05,max:0.9,st:0.01,f:'d2'}, gpl:{min:1.5,max:3.5,st:0.05,f:'d2'}, sig:{min:0.2,max:2,st:0.05,f:'d2'},
+  s:{min:0.1,max:0.8,st:0.05,f:'pct0'}, c:{min:10,max:10000,st:10,f:'x'},
+  lam:{min:0,max:1,st:0.05,f:'d2'}, p:{min:0.05,max:0.5,st:0.01,f:'d2'}, K:{min:0,max:150,st:5,f:'me'},
+  kap:{min:0,max:0.1,st:0.005,f:'pct1'}, ak:{min:0.1,max:1.5,st:0.05,f:'d2'}, r:{min:0,max:3,st:0.1,f:'d1'},
+  beta:{min:-3,max:3,st:0.05,f:'d2'}, eta:{min:-0.5,max:0.5,st:0.01,f:'d2'}, L:{min:0,max:30,st:1,f:'yr'},
+  Hu:{min:0.5,max:0.99,st:0.01,f:'d2'}, rho:{min:0,max:0.3,st:0.01,f:'d2'}, n:{min:50,max:5000,st:50,f:'i'}
+};
+const CX_OPK = { nonstat:['g','d'], seuil:['I0','S','k','gam'], hyst:['eps'], tail:['LAW','s','c'], comp:['lam','p','K'],
+                 wear:['kap','ak','r'], feedback:['beta'], horm:['eta'], delay:['L'], lmem:['Hu'], spatial:['rho','n'] };
+const CX_DISP = ['lmem','spatial'];
 const CX_PL = {
-  fr:{ g:'Accélération annuelle g', xi:'Indice de queue ξ', s:'Part de B₀ due aux gros événements', lam:'Dépendance λ',
-       p:'Probabilité annuelle de chaque aléa p', K:'Surcoût d\u2019un épisode composé K', kap:'Aggravation par choc mémorisé κ',
-       al:'Décroissance de la mémoire α', r:'Chocs majeurs par an r', rho:'Corrélation entre sites ρ', n:'Nombre de sites n' },
-  en:{ g:'Annual acceleration g', xi:'Tail index ξ', s:'Share of B₀ due to large events', lam:'Dependence λ',
-       p:'Annual probability of each hazard p', K:'Extra cost of a compound episode K', kap:'Aggravation per remembered shock κ',
-       al:'Memory decay α', r:'Major shocks per year r', rho:'Correlation between sites ρ', n:'Number of sites n' }
+  fr:{ g:'Tendance de l\u2019aléa g (par an)', d:'Dérive annuelle de l\u2019indice d', I0:'Indice aujourd\u2019hui I₀', S:'Seuil S', k:'Raideur de la bascule k', gam:'Surcoût en régime 2 γ',
+       eps:'Probabilité annuelle de retour ε', xi:'Indice de queue ξ', gpl:'Exposant de densité γ (α = γ − 1)', sig:'Paramètre σ', s:'Part de B₀ due aux gros événements', c:'Troncature : perte maximale (× médiane)',
+       lam:'Dépendance de queue λ', p:'Probabilité annuelle de chaque aléa p', K:'Surcoût d\u2019un épisode composé K',
+       kap:'Aggravation par choc mémorisé κ', ak:'Décroissance du noyau a', r:'Chocs majeurs par an r', beta:'Gain de rétroaction β', eta:'Écart à faible dose η',
+       L:'Délai L', Hu:'Exposant de Hurst', rho:'Corrélation entre sites ρ', n:'Nombre de sites n' },
+  en:{ g:'Hazard trend g (per year)', d:'Annual index drift d', I0:'Index today I₀', S:'Threshold S', k:'Tipping steepness k', gam:'Regime-2 extra cost γ',
+       eps:'Annual return probability ε', xi:'Tail index ξ', gpl:'Density exponent γ (α = γ − 1)', sig:'Parameter σ', s:'Share of B₀ due to large events', c:'Truncation: maximum loss (× median)',
+       lam:'Tail dependence λ', p:'Annual probability of each hazard p', K:'Extra cost of a compound episode K',
+       kap:'Aggravation per remembered shock κ', ak:'Kernel decay a', r:'Major shocks per year r', beta:'Feedback gain β', eta:'Low-dose deviation η',
+       L:'Delay L', Hu:'Hurst exponent', rho:'Correlation between sites ρ', n:'Number of sites n' }
+};
+const CX_LAWN = { fr:{gpd:'Pareto généralisée', pareto:'loi de puissance', logn:'log-normale'}, en:{gpd:'generalized Pareto', pareto:'power law', logn:'log-normal'} };
+
+// ---------- opérateurs : formules et libellés génériques ----------
+const CX_OP = {
+  nonstat:{ fd:'I(t) = I₀ ;  a(t) = 1', fm:'I(t+1) = I(t) + d ;  a(t) = (1 + g)^((I(t) − I₀)/d)',
+    fr:{ref:'M1 · Non-stationnarité', ad:'générateur figé : le passé représente le futur', am:'l\u2019indice dérive et l\u2019aléa croît'},
+    en:{ref:'M1 · Non-stationarity', ad:'frozen generator: the past represents the future', am:'the index drifts and the hazard grows'} },
+  seuil:{ fd:'C(t) = C₀ · a(t)', fm:'C(t) = C₀ · a(t) · (1 + γ·w(t)) ;  p = 1 / (1 + e^(−k(I − S)))',
+    fr:{ref:'M1 · Seuils et bifurcations', ad:'pas de régime : réponse continue au forçage', am:'bascule sigmoïde vers un régime 2 plus coûteux'},
+    en:{ref:'M1 · Thresholds and bifurcations', ad:'no regime: continuous response to forcing', am:'sigmoid tipping into a costlier regime 2'} },
+  hyst:{ fd:'w(t) = p(t)', fm:'w(t) = w(t−1)·(1 − ε) + (1 − w(t−1))·p(t)',
+    fr:{ref:'M1 · Hystérèse et irréversibilité', ad:'régime retiré chaque année, sans mémoire', am:'chaîne de Markov : une fois franchi, le seuil reste franchi (retour ε)'},
+    en:{ref:'M1 · Hysteresis and irreversibility', ad:'regime redrawn each year, memoryless', am:'Markov chain: once crossed, the threshold stays crossed (return ε)'} },
+  tail:{ fd:'X ~ exponentielle (queue légère), même médiane', fm:'X ~ LOI, même médiane, tronquée à c × médiane ;  q = (1 − s) + s·R',
+    fr:{ref:'M1 · Queues lourdes', ad:'queue légère', am:'loi propre au générateur ; R = rapport des espérances'},
+    en:{ref:'M1 · Heavy tails', ad:'light tail', am:'the generator\u2019s own law; R = ratio of expectations'} },
+  comp:{ fd:'P(A∩B) = p_A · p_B', fm:'C = (1 − λ)·Π + λ·M  ⇒  P(A∩B) = (1−λ)·p_A·p_B + λ·min(p_A, p_B)',
+    fr:{ref:'M1 · Risque composé', ad:'copule d\u2019indépendance Π', am:'copule de Fréchet, dépendance de queue λ_U = λ'},
+    en:{ref:'M1 · Compound risk', ad:'independence copula Π', am:'Fréchet copula, upper tail dependence λ_U = λ'} },
+  wear:{ fd:'V(t) = 1', fm:'V(t) = 1 + κ · Σⱼ r · j^(−a)',
+    fr:{ref:'M2 · Dépendance à l\u2019état du récepteur', ad:'vulnérabilité sans mémoire', am:'noyau en loi de puissance : les chocs passés aggravent les suivants'},
+    en:{ref:'M2 · Dependence on receptor state', ad:'memoryless vulnerability', am:'power-law kernel: past shocks worsen later ones'} },
+  feedback:{ fd:'I(t+1) = I(t) + d', fm:'I(t+1) = I(t) + d · (1 + β·(I(t) − I₀))',
+    fr:{ref:'M1 · Rétroactions', ad:'forçage indépendant de l\u2019état atteint', am:'β > 0 amplifie, β < 0 freine'},
+    en:{ref:'M1 · Feedbacks', ad:'forcing independent of the state reached', am:'β > 0 amplifies, β < 0 damps'} },
+  horm:{ fd:'réponse linéaire sans seuil, calée sur les faibles doses actuelles', fm:'h(t) = 1 + η·(1 − p(I(t)))',
+    fr:{ref:'M2 · Hormèse, réponse non monotone', ad:'proportionnalité supposée à toutes les doses', am:'η > 0 : excès à faible dose ; η < 0 : hormèse'},
+    en:{ref:'M2 · Hormesis, non-monotonic response', ad:'proportionality assumed at all doses', am:'η > 0: low-dose excess; η < 0: hormesis'} },
+  delay:{ fd:'B₀ reflète l\u2019état actuel', fm:'C_engagé(t) = B₀ · M(t) / M(−L)',
+    fr:{ref:'M1 · Délais de propagation', ad:'effets instantanés', am:'B₀ reflète l\u2019état d\u2019il y a L ans : le coût engagé est plus élevé'},
+    en:{ref:'M1 · Propagation delays', ad:'instantaneous effects', am:'B₀ reflects the state L years ago: the committed cost is higher'} },
+  lmem:{ fd:'σ_cum = σ · √H', fm:'σ_cum = σ · H^Hu',
+    fr:{ref:'M1 · Mémoire longue', ad:'années indépendantes', am:'persistance des anomalies (exposant de Hurst)'},
+    en:{ref:'M1 · Long memory', ad:'independent years', am:'persistence of anomalies (Hurst exponent)'} },
+  spatial:{ fd:'σ_P = σ · √n', fm:'σ_P = σ · √( n · (1 + (n − 1)·ρ) )',
+    fr:{ref:'M8 · Dépendance spatiale', ad:'sites indépendants', am:'corrélation ρ entre sites (empreinte commune)'},
+    en:{ref:'M8 · Spatial dependence', ad:'independent sites', am:'correlation ρ between sites (common footprint)'} }
 };
 
-// Formules génériques par type d'opérateur
-const CX_FX = {
-  growth:{ d:'λ(t) = λ₀', m:'λ(t) = λ₀ · (1 + g)ᵗ',
-    fr:{ad:'aléa constant : le passé représente le futur', am:'aléa qui croît de g par an'},
-    en:{ad:'constant hazard: the past represents the future', am:'hazard growing by g per year'} },
-  tail:{ d:'P(X>u+y | X>u) = e^(−y/σ)', m:'P(X>u+y | X>u) = (1 + ξy/σ)^(−1/ξ)',
-    fr:{ad:'queue légère — excès moyen au-delà du seuil : σ', am:'Pareto généralisée — excès moyen : σ / (1 − ξ)'},
-    en:{ad:'light tail — mean excess over threshold: σ', am:'generalized Pareto — mean excess: σ / (1 − ξ)'} },
-  compound:{ d:'P(A∩B) = p_A · p_B', m:'C = (1 − λ)·Π + λ·M  ⇒  P(A∩B) = (1−λ)·p_A·p_B + λ·min(p_A, p_B)',
-    fr:{ad:'copule d\u2019indépendance Π', am:'copule de Fréchet : mélange indépendance / comonotonie, poids λ'},
-    en:{ad:'independence copula Π', am:'Fréchet copula: mix of independence / comonotonicity, weight λ'} },
-  memory:{ d:'V(t) = V₀', m:'V(t) = V₀ · (1 + κ · Σₖ r · k^(−α))',
-    fr:{ad:'vulnérabilité sans mémoire', am:'noyau en loi de puissance (mémoire longue, type fractionnaire)'},
-    en:{ad:'memoryless vulnerability', am:'power-law kernel (long memory, fractional type)'} },
-  dependence:{ d:'σ_P = σ · √n', m:'σ_P = σ · √( n · (1 + (n − 1)·ρ) )',
-    fr:{ad:'sites indépendants', am:'corrélation ρ entre sites (empreinte commune)'},
-    en:{ad:'independent sites', am:'correlation ρ between sites (common footprint)'} }
-};
-
+// ---------- systèmes ----------
 const CX_SYS = [
- { id:'climat', icon:'🌡️', b0:30, prm:{g:0.03, xi:0.45, s:0.40, lam:0.50, p:0.20, K:40, kap:0.02, al:0.5, r:1.0, rho:0.05, n:1000},
-   fr:{ name:'Climat', eyebrow:'Système physique · Climat', obj:'le coût climatique physique (dommages, remise en état, interruptions)',
-        out:'seuils et bascules (AMOC, permafrost), rétroactions, délais de propagation, polycrise',
-        cards:{
-          growth:{ref:'M1 · Non-stationnarité', nm:'Accélération de l\u2019aléa', why:'Le climat n\u2019est pas stationnaire : fréquence et intensité des événements coûteux augmentent avec le réchauffement.'},
-          tail:{ref:'M1 · Queues lourdes', nm:'Queue des gros événements', why:'Les pertes extrêmes suivent une queue lourde : au-delà d\u2019un seuil, l\u2019excès moyen dépasse ce que prévoit une loi à queue légère.'},
-          compound:{ref:'M1 · Risque composé', nm:'Concomitance canicule × sécheresse', why:'Canicule et sécheresse surviennent ensemble bien plus souvent que le produit de leurs probabilités.'},
-          memory:{ref:'M1 · Mémoire longue', nm:'Usure cumulée du bâti', why:'Un bâti fragilisé subit plus de dommages au choc suivant ; la mémoire des chocs s\u2019efface lentement.'},
-          dependence:{ref:'M8 · Dépendance spatiale', nm:'Sites frappés ensemble', why:'Une même tempête touche de nombreux sites à la fois. Le coût moyen ne change pas, la perte d\u2019une mauvaise année s\u2019élargit.'} } },
-   en:{ name:'Climate', eyebrow:'Physical system · Climate', obj:'the physical climate cost (damage, repair, interruptions)',
-        out:'thresholds and tipping (AMOC, permafrost), feedbacks, propagation delays, polycrisis',
-        cards:{
-          growth:{ref:'M1 · Non-stationarity', nm:'Hazard acceleration', why:'Climate is not stationary: frequency and intensity of costly events rise with warming.'},
-          tail:{ref:'M1 · Heavy tails', nm:'Tail of large events', why:'Extreme losses follow a heavy tail: beyond a threshold, the mean excess exceeds what a light-tailed law predicts.'},
-          compound:{ref:'M1 · Compound risk', nm:'Heatwave × drought co-occurrence', why:'Heatwaves and droughts occur together far more often than the product of their probabilities.'},
-          memory:{ref:'M1 · Long memory', nm:'Cumulative wear of buildings', why:'A weakened building suffers more damage at the next shock; the memory of shocks fades slowly.'},
-          dependence:{ref:'M8 · Spatial dependence', nm:'Sites hit together', why:'One storm hits many sites at once. The mean cost does not change; the loss of a bad year widens.'} } } },
+ { id:'climat', icon:'🌡️', b0:30, law:'gpd',
+   ops:['nonstat','seuil','hyst','tail','comp','wear','feedback','delay','lmem','spatial'],
+   prm:{g:0.02, d:0.14, I0:3.5, S:5, k:5, gam:1.5, eps:0.02, xi:0.45, s:0.4, c:1000, lam:0.5, p:0.2, K:40, kap:0.02, ak:0.5, r:1, beta:0.1, eta:0, L:5, Hu:0.75, rho:0.05, n:1000},
+   fr:{ name:'Climat', eyebrow:'Système physique · Climat', obj:'le coût climatique physique (dommages, remise en état, interruptions)', I:'indice climatique',
+     t:{ nonstat:['Forçage et tendance de l\u2019aléa','Le réchauffement fait dériver l\u2019indice climatique et croître la fréquence des événements coûteux.'],
+         seuil:['Bascule de régime','Au-delà d\u2019un seuil, le système bascule vers un régime où chaque événement coûte plus cher.'],
+         hyst:['Irréversibilité de la bascule','Une bascule climatique ne se défait pas quand le forçage recule : le régime 2 persiste.'],
+         tail:['Queue des gros événements','Les pertes extrêmes suivent une Pareto généralisée (ξ ≈ 0,45) : la moyenne est tirée par les rares très gros événements.'],
+         comp:['Canicule × sécheresse','Canicule et sécheresse surviennent ensemble bien plus souvent que le produit de leurs probabilités.'],
+         wear:['Usure cumulée du bâti','Un bâti fragilisé subit plus de dommages au choc suivant ; la mémoire des chocs s\u2019efface lentement.'],
+         feedback:['Rétroactions physiques','Vapeur d\u2019eau, albédo, carbone des sols : le réchauffement accélère le réchauffement.'],
+         delay:['Inertie du système climatique','Le coût observé aujourd\u2019hui reflète un état passé ; le coût déjà engagé est plus élevé.'],
+         lmem:['Persistance des années anormales','Les anomalies climatiques persistent d\u2019une année sur l\u2019autre : les mauvaises années arrivent en série.'],
+         spatial:['Sites frappés ensemble','Une même tempête touche de nombreux sites à la fois.'] },
+     np:[['Hormèse','aucun bénéfice documenté d\u2019un faible forçage sur les actifs physiques.']] },
+   en:{ name:'Climate', eyebrow:'Physical system · Climate', obj:'the physical climate cost (damage, repair, interruptions)', I:'climate index',
+     t:{ nonstat:['Forcing and hazard trend','Warming makes the climate index drift and the frequency of costly events grow.'],
+         seuil:['Regime tipping','Beyond a threshold, the system tips into a regime where each event costs more.'],
+         hyst:['Irreversibility of tipping','A climate tipping does not undo when forcing recedes: regime 2 persists.'],
+         tail:['Tail of large events','Extreme losses follow a generalized Pareto (ξ ≈ 0.45): the mean is driven by rare very large events.'],
+         comp:['Heatwave × drought','Heatwaves and droughts occur together far more often than the product of their probabilities.'],
+         wear:['Cumulative wear of buildings','A weakened building suffers more damage at the next shock; the memory of shocks fades slowly.'],
+         feedback:['Physical feedbacks','Water vapour, albedo, soil carbon: warming accelerates warming.'],
+         delay:['Climate system inertia','The cost observed today reflects a past state; the cost already committed is higher.'],
+         lmem:['Persistence of anomalous years','Climate anomalies persist from year to year: bad years come in runs.'],
+         spatial:['Sites hit together','One storm hits many sites at once.'] },
+     np:[['Hormesis','no documented benefit of low forcing on physical assets.']] } },
 
- { id:'epidemie', icon:'🦠', b0:20, prm:{g:0.02, xi:0.60, s:0.50, lam:0.40, p:0.30, K:30, kap:0.03, al:0.6, r:1.0, rho:0.10, n:500},
-   fr:{ name:'Épidémie virale', eyebrow:'Système biologique · Épidémie virale', obj:'le coût des épidémies (absentéisme, continuité d\u2019activité, santé)',
-        out:'seuil épidémique R = 1 et dynamique explosive, hétérogénéité du réseau de contacts, mutations, polycrise',
-        cards:{
-          growth:{ref:'M1 · Non-stationnarité', nm:'Émergence croissante', why:'La fréquence d\u2019émergence (zoonoses, variants, résistances) augmente avec la pression sur les écosystèmes et la mobilité.'},
-          tail:{ref:'M1 · Queues lourdes', nm:'Taille des épidémies', why:'La taille des épidémies suit une queue lourde : une pandémie pèse plus que des décennies d\u2019épisodes saisonniers.'},
-          compound:{ref:'M1 · Risque composé', nm:'Co-circulation hivernale', why:'Plusieurs virus circulent ensemble (grippe, VRS, covid) : les pics se superposent plus souvent que par hasard.'},
-          memory:{ref:'M2 · Dépendance à l\u2019état du récepteur', nm:'Épuisement et séquelles cumulées', why:'Après chaque vague, soignants épuisés, soins reportés et séquelles rendent la vague suivante plus coûteuse.'},
-          dependence:{ref:'M8 · Dépendance spatiale', nm:'Sites touchés en même temps', why:'Une vague touche tous les sites au même moment : l\u2019absentéisme simultané élargit la queue de la perte.'} } },
-   en:{ name:'Viral epidemic', eyebrow:'Biological system · Viral epidemic', obj:'the cost of epidemics (absenteeism, business continuity, health)',
-        out:'epidemic threshold R = 1 and explosive dynamics, contact-network heterogeneity, mutations, polycrisis',
-        cards:{
-          growth:{ref:'M1 · Non-stationarity', nm:'Rising emergence', why:'Emergence frequency (zoonoses, variants, resistance) rises with pressure on ecosystems and mobility.'},
-          tail:{ref:'M1 · Heavy tails', nm:'Size of epidemics', why:'Epidemic sizes follow a heavy tail: one pandemic outweighs decades of seasonal episodes.'},
-          compound:{ref:'M1 · Compound risk', nm:'Winter co-circulation', why:'Several viruses circulate together (flu, RSV, covid): peaks overlap more often than by chance.'},
-          memory:{ref:'M2 · Dependence on receptor state', nm:'Cumulative exhaustion and after-effects', why:'After each wave, exhausted staff, postponed care and after-effects make the next wave costlier.'},
-          dependence:{ref:'M8 · Spatial dependence', nm:'Sites hit at the same time', why:'A wave hits all sites at once: simultaneous absenteeism widens the tail of the loss.'} } } },
+ { id:'epidemie', icon:'🦠', b0:20, law:'pareto',
+   ops:['nonstat','seuil','hyst','tail','comp','wear','feedback','spatial'],
+   prm:{g:0.02, d:0.01, I0:0.85, S:1, k:20, gam:3, eps:0.05, gpl:2.3, s:0.5, c:1000, lam:0.4, p:0.3, K:30, kap:0.03, ak:0.6, r:1, beta:-1.5, eta:0, L:0, Hu:0.5, rho:0.1, n:500},
+   fr:{ name:'Épidémie virale', eyebrow:'Système biologique · Épidémie virale', obj:'le coût des épidémies (absentéisme, continuité d\u2019activité, santé)', I:'nombre de reproduction effectif',
+     t:{ nonstat:['Pression d\u2019émergence','Zoonoses, mobilité et résistances font croître la transmissibilité moyenne des agents en circulation.'],
+         seuil:['Seuil épidémique R = 1','Sous R = 1 les foyers s\u2019éteignent ; au-dessus, l\u2019épidémie explose : c\u2019est une bifurcation.'],
+         hyst:['Installation endémique','Un agent qui s\u2019est installé ne disparaît pas quand R repasse sous 1 : il devient endémique.'],
+         tail:['Taille des épidémies','La taille des épidémies suit une loi de puissance (γ ≈ 2,3) : une pandémie pèse plus que des décennies d\u2019épisodes saisonniers.'],
+         comp:['Co-circulation hivernale','Grippe, VRS et covid circulent ensemble : les pics se superposent plus souvent que par hasard.'],
+         wear:['Épuisement et soins reportés','Après chaque vague, soignants épuisés et soins reportés rendent la vague suivante plus coûteuse.'],
+         feedback:['Comportements et immunité','Gestes barrières et immunité acquise freinent la transmission quand elle monte : rétroaction négative.'],
+         spatial:['Sites touchés en même temps','Une vague touche tous les sites au même moment : absentéisme simultané.'] },
+     np:[['Mémoire longue','les vagues successives sont gouvernées par l\u2019immunité et la saisonnalité, déjà portées par l\u2019hystérèse et la rétroaction.'],
+         ['Délais','l\u2019incubation se compte en jours : sans effet à un pas annuel.'],
+         ['Hormèse','pas de bénéfice d\u2019une faible circulation sur le coût.']] },
+   en:{ name:'Viral epidemic', eyebrow:'Biological system · Viral epidemic', obj:'the cost of epidemics (absenteeism, business continuity, health)', I:'effective reproduction number',
+     t:{ nonstat:['Emergence pressure','Zoonoses, mobility and resistance increase the average transmissibility of circulating agents.'],
+         seuil:['Epidemic threshold R = 1','Below R = 1 outbreaks die out; above, the epidemic explodes: it is a bifurcation.'],
+         hyst:['Endemic establishment','An agent that has settled does not vanish when R falls back below 1: it becomes endemic.'],
+         tail:['Size of epidemics','Epidemic sizes follow a power law (γ ≈ 2.3): one pandemic outweighs decades of seasonal episodes.'],
+         comp:['Winter co-circulation','Flu, RSV and covid circulate together: peaks overlap more often than by chance.'],
+         wear:['Exhaustion and postponed care','After each wave, exhausted staff and postponed care make the next wave costlier.'],
+         feedback:['Behaviour and immunity','Protective behaviour and acquired immunity slow transmission as it rises: negative feedback.'],
+         spatial:['Sites hit at the same time','A wave hits all sites at once: simultaneous absenteeism.'] },
+     np:[['Long memory','successive waves are governed by immunity and seasonality, already carried by hysteresis and feedback.'],
+         ['Delays','incubation lasts days: no effect at an annual step.'],
+         ['Hormesis','no benefit of low circulation on cost.']] } },
 
- { id:'bio', icon:'⚗️', b0:15, prm:{g:0.04, xi:0.20, s:0.50, lam:0.50, p:0.25, K:25, kap:0.03, al:0.3, r:1.0, rho:0.15, n:200},
-   fr:{ name:'Bioaccumulation', eyebrow:'Système chimique · Bioaccumulation', obj:'le coût des contaminations persistantes (dépollution, responsabilité, santé)',
-        out:'seuils toxicologiques, effets à faible dose non monotones, transferts dans la chaîne alimentaire, polycrise',
-        cards:{
-          growth:{ref:'M1 · Irréversibilité', nm:'Accumulation du stock', why:'Les substances persistantes ne se dégradent pas : le stock dans les milieux croît tant que les rejets continuent.'},
-          tail:{ref:'M1 · Queues lourdes', nm:'Contentieux sériels', why:'Quelques contentieux de masse dominent le coût total. La queue est plus légère qu\u2019en cyber (loi proche de la log-normale), mais pas négligeable.'},
-          compound:{ref:'M1 · Risque composé', nm:'Effet cocktail', why:'Deux substances présentes ensemble ont des effets qui ne se réduisent pas à la somme de leurs effets séparés.'},
-          memory:{ref:'M1 · Mémoire longue', nm:'Charge corporelle et rémanence', why:'La demi-vie très longue fait que chaque exposition s\u2019ajoute aux précédentes : la mémoire décroît très lentement (α faible).'},
-          dependence:{ref:'M8 · Dépendance spatiale', nm:'Sites d\u2019un même bassin', why:'Les sites qui partagent une nappe ou un bassin versant sont contaminés ensemble.'} } },
-   en:{ name:'Bioaccumulation', eyebrow:'Chemical system · Bioaccumulation', obj:'the cost of persistent contamination (remediation, liability, health)',
-        out:'toxicological thresholds, non-monotonic low-dose effects, food-chain transfers, polycrisis',
-        cards:{
-          growth:{ref:'M1 · Irreversibility', nm:'Stock accumulation', why:'Persistent substances do not degrade: the stock in the environment grows as long as releases continue.'},
-          tail:{ref:'M1 · Heavy tails', nm:'Serial litigation', why:'A few mass lawsuits dominate total cost. The tail is lighter than in cyber (close to log-normal), but not negligible.'},
-          compound:{ref:'M1 · Compound risk', nm:'Cocktail effect', why:'Two substances present together have effects that do not reduce to the sum of their separate effects.'},
-          memory:{ref:'M1 · Long memory', nm:'Body burden and persistence', why:'Very long half-lives mean each exposure adds to previous ones: memory decays very slowly (low α).'},
-          dependence:{ref:'M8 · Spatial dependence', nm:'Sites sharing a basin', why:'Sites sharing an aquifer or catchment are contaminated together.'} } } },
+ { id:'bio', icon:'⚗️', b0:15, law:'logn',
+   ops:['nonstat','seuil','hyst','tail','comp','horm','delay','lmem','spatial'],
+   prm:{g:0.03, d:0.02, I0:0.6, S:1, k:8, gam:2, eps:0.005, sig:0.9, s:0.5, c:1000, lam:0.5, p:0.25, K:25, kap:0, ak:0.5, r:1, beta:0, eta:0.15, L:10, Hu:0.9, rho:0.15, n:200},
+   fr:{ name:'Bioaccumulation', eyebrow:'Système chimique · Bioaccumulation', obj:'le coût des contaminations persistantes (dépollution, responsabilité, santé)', I:'charge rapportée au seuil toxicologique',
+     t:{ nonstat:['Accumulation du stock','Les substances persistantes ne se dégradent pas : la charge des milieux croît tant que les rejets continuent.'],
+         seuil:['Seuil toxicologique','Au-delà d\u2019une charge critique, les effets sanitaires et les contentieux changent d\u2019échelle.'],
+         hyst:['Persistance','Une contamination ne se résorbe pas quand les rejets cessent : retour quasi nul (ε ≈ 0).'],
+         tail:['Contentieux sériels','Les pertes suivent une log-normale (σ ≈ 0,9) : queue plus légère qu\u2019en cyber, mais au-delà de l\u2019exponentielle.'],
+         comp:['Effet cocktail','Deux substances présentes ensemble ont des effets qui ne se réduisent pas à la somme de leurs effets séparés.'],
+         horm:['Réponse non monotone à faible dose','Pour les perturbateurs endocriniens, l\u2019effet à faible dose dépasse la proportionnalité. Calé sur les faibles doses actuelles, un modèle linéaire surestime alors les fortes doses : cet opérateur peut faire baisser N.'],
+         delay:['Latence des effets','Les effets sanitaires apparaissent des années après l\u2019exposition : le coût observé reflète une charge passée.'],
+         lmem:['Rémanence','La demi-vie très longue rend la charge très persistante (Hurst élevé).'],
+         spatial:['Sites d\u2019un même bassin','Les sites qui partagent une nappe ou un bassin versant sont contaminés ensemble.'] },
+     np:[['Usure du récepteur','la charge corporelle est déjà portée par l\u2019accumulation, la persistance et la rémanence.'],
+         ['Rétroactions','pas de boucle documentée entre la contamination et son propre rythme d\u2019accumulation.']] },
+   en:{ name:'Bioaccumulation', eyebrow:'Chemical system · Bioaccumulation', obj:'the cost of persistent contamination (remediation, liability, health)', I:'burden relative to toxicological threshold',
+     t:{ nonstat:['Stock accumulation','Persistent substances do not degrade: the environmental burden grows as long as releases continue.'],
+         seuil:['Toxicological threshold','Beyond a critical burden, health effects and litigation change scale.'],
+         hyst:['Persistence','Contamination does not recede when releases stop: near-zero return (ε ≈ 0).'],
+         tail:['Serial litigation','Losses follow a log-normal (σ ≈ 0.9): lighter tail than cyber, but beyond the exponential.'],
+         comp:['Cocktail effect','Two substances present together have effects that do not reduce to the sum of their separate effects.'],
+         horm:['Non-monotonic low-dose response','For endocrine disruptors, the low-dose effect exceeds proportionality. Calibrated on today\u2019s low doses, a linear model then overestimates high doses: this operator can lower N.'],
+         delay:['Latency of effects','Health effects appear years after exposure: the observed cost reflects a past burden.'],
+         lmem:['Persistence of burden','Very long half-lives make the burden highly persistent (high Hurst).'],
+         spatial:['Sites sharing a basin','Sites sharing an aquifer or catchment are contaminated together.'] },
+     np:[['Receptor wear','body burden is already carried by accumulation, persistence and remanence.'],
+         ['Feedbacks','no documented loop between contamination and its own accumulation rate.']] } },
 
- { id:'cyber', icon:'💻', b0:25, prm:{g:0.06, xi:0.70, s:0.60, lam:0.50, p:0.25, K:50, kap:0.02, al:0.7, r:1.5, rho:0.20, n:2000},
-   fr:{ name:'Cyber', eyebrow:'Système socio-technique · Cyber', obj:'le coût des incidents cyber (interruption, remédiation, rançon, responsabilité)',
-        out:'adversarialité (l\u2019attaquant s\u2019adapte aux défenses), propagation sur réseau sans échelle, défaillances de fournisseurs communs, polycrise',
-        cards:{
-          growth:{ref:'M1 · Non-stationnarité', nm:'Intensification de la menace', why:'La surface d\u2019attaque et l\u2019industrialisation des attaques font croître la sinistralité d\u2019année en année.'},
-          tail:{ref:'M1 · Queues lourdes', nm:'Loi de puissance des pertes', why:'Les pertes cyber suivent une loi de puissance très épaisse : quand ξ approche 1, la moyenne elle-même devient instable.'},
-          compound:{ref:'M1 · Risque composé', nm:'Attaque pendant une crise', why:'Les attaquants exploitent les crises : incident majeur et crise physique ou sanitaire coïncident plus que par hasard.'},
-          memory:{ref:'M2 · Dépendance à l\u2019état du récepteur', nm:'Dette technique persistante', why:'Les vulnérabilités non corrigées s\u2019accumulent : chaque incident laisse un système plus exposé au suivant.'},
-          dependence:{ref:'M8 · Dépendance spatiale', nm:'Mode commun logiciel', why:'Un même logiciel ou fournisseur compromis touche tous les sites ensemble : corrélation extrême.'} } },
-   en:{ name:'Cyber', eyebrow:'Socio-technical system · Cyber', obj:'the cost of cyber incidents (interruption, remediation, ransom, liability)',
-        out:'adversariality (attackers adapt to defences), propagation on scale-free networks, common-supplier failures, polycrisis',
-        cards:{
-          growth:{ref:'M1 · Non-stationarity', nm:'Threat intensification', why:'Attack surface and industrialized attacks make losses grow year after year.'},
-          tail:{ref:'M1 · Heavy tails', nm:'Power law of losses', why:'Cyber losses follow a very thick power law: as ξ approaches 1, the mean itself becomes unstable.'},
-          compound:{ref:'M1 · Compound risk', nm:'Attack during a crisis', why:'Attackers exploit crises: a major incident and a physical or health crisis coincide more than by chance.'},
-          memory:{ref:'M2 · Dependence on receptor state', nm:'Persistent technical debt', why:'Unpatched vulnerabilities accumulate: each incident leaves a system more exposed to the next.'},
-          dependence:{ref:'M8 · Spatial dependence', nm:'Software common mode', why:'One compromised software or supplier hits every site together: extreme correlation.'} } } }
+ { id:'cyber', icon:'💻', b0:25, law:'pareto',
+   ops:['nonstat','seuil','tail','comp','wear','feedback','spatial'],
+   prm:{g:0.06, d:0.2, I0:4, S:6, k:2, gam:1.5, eps:1, gpl:1.9, s:0.6, c:1000, lam:0.5, p:0.25, K:50, kap:0.02, ak:0.7, r:1.5, beta:0.1, eta:0, L:0, Hu:0.5, rho:0.2, n:2000},
+   fr:{ name:'Cyber', eyebrow:'Système socio-technique · Cyber', obj:'le coût des incidents cyber (interruption, remédiation, rançon, responsabilité)', I:'indice de pression systémique',
+     t:{ nonstat:['Intensification de la menace','Surface d\u2019attaque et industrialisation des attaques font croître la sinistralité d\u2019année en année.'],
+         seuil:['Crise systémique','Au-delà d\u2019une pression critique, les incidents cessent d\u2019être isolés et deviennent systémiques.'],
+         tail:['Loi de puissance des pertes','γ ≈ 1,9 donne α = 0,9 < 1 : la moyenne non tronquée est infinie. Le chiffre dépend alors explicitement de la perte maximale retenue.'],
+         comp:['Attaque pendant une crise','Les attaquants exploitent les crises : incident majeur et crise physique ou sanitaire coïncident plus que par hasard.'],
+         wear:['Dette technique','Les vulnérabilités non corrigées s\u2019accumulent : chaque incident laisse un système plus exposé au suivant.'],
+         feedback:['Adversarialité','Les attaquants réinvestissent leurs gains et s\u2019adaptent aux défenses : rétroaction positive.'],
+         spatial:['Mode commun logiciel','Un même logiciel ou fournisseur compromis touche tous les sites ensemble.'] },
+     np:[['Hystérèse','la crise systémique retombe une fois la vulnérabilité commune corrigée.'],
+         ['Mémoire longue','la persistance passe par la dette technique, déjà modélisée.'],
+         ['Délais','la dormance des intrusions se compte en jours ou en mois : sans effet à un pas annuel.'],
+         ['Hormèse','pas de bénéfice d\u2019un faible niveau d\u2019attaque sur le coût.']] },
+   en:{ name:'Cyber', eyebrow:'Socio-technical system · Cyber', obj:'the cost of cyber incidents (interruption, remediation, ransom, liability)', I:'systemic pressure index',
+     t:{ nonstat:['Threat intensification','Attack surface and industrialized attacks make losses grow year after year.'],
+         seuil:['Systemic crisis','Beyond a critical pressure, incidents stop being isolated and become systemic.'],
+         tail:['Power law of losses','γ ≈ 1.9 gives α = 0.9 < 1: the untruncated mean is infinite. The figure then explicitly depends on the maximum loss retained.'],
+         comp:['Attack during a crisis','Attackers exploit crises: a major incident and a physical or health crisis coincide more than by chance.'],
+         wear:['Technical debt','Unpatched vulnerabilities accumulate: each incident leaves a system more exposed to the next.'],
+         feedback:['Adversariality','Attackers reinvest their gains and adapt to defences: positive feedback.'],
+         spatial:['Software common mode','One compromised software or supplier hits every site together.'] },
+     np:[['Hysteresis','the systemic crisis recedes once the common vulnerability is patched.'],
+         ['Long memory','persistence goes through technical debt, already modelled.'],
+         ['Delays','intrusion dwell time lasts days or months: no effect at an annual step.'],
+         ['Hormesis','no benefit of a low attack level on cost.']] } }
 ];
 
 const CX_UI = {
   fr:{ crumb:'Calculateur du Facteur N', title:'Du coût standard au coût morpho-adapté, opérateur par opérateur',
-       lede:'Le coût standard suppose un aléa constant, une queue légère, des aléas indépendants et un système sans mémoire. Pour chaque propriété du générateur, basculez de l\u2019<em>opérateur dysmorphique</em> à l\u2019<em>opérateur morpho-adapté</em> : la formule change, puis le coût. Le Facteur N se construit sous vos yeux.',
+       lede:'Le coût standard suppose un générateur figé, sans seuil, à queue légère, sans dépendance ni mémoire. Pour chaque propriété pertinente du générateur, basculez de l\u2019<em>opérateur dysmorphique</em> à l\u2019<em>opérateur morpho-adapté</em> : la formule change, puis le coût. Le Facteur N se construit sous vos yeux.',
        warn:'Paramètres par défaut illustratifs, non calibrés sur un portefeuille réel.',
        b0:'Coût annuel actuel B₀', b0h:'Coût observé aujourd\u2019hui, tous événements confondus, sur le périmètre étudié.',
        h:'Horizon H', hh:'Coût cumulé, non actualisé.', a:'Valeur des actifs exposés', ah:'Sert uniquement au ratio coût / actifs.',
-       yr:'M€/an', yrs:'ans', std:'Coût standard (dysmorphique)', stds:'B₀ × H, aléa constant, sans mémoire', mor:'Coût morpho-adapté', mors:'Opérateurs morpho-adaptés actifs',
-       ofA:'des actifs', nlab:'Facteur N', chart:'Coût annuel sur l\u2019horizon (M€)', lstd:'standard', lmor:'morpho-adapté', lgap:'sous-estimation', years:'années',
-       ops:'Opérateurs', opsq:'Chaque carte : la propriété, l\u2019opérateur actif et sa formule, son paramètre, sa forme, et ce qu\u2019il change au coût.',
+       yr:'M€/an', yrs:'ans', std:'Coût standard (dysmorphique)', stds:'B₀ × H', mor:'Coût morpho-adapté', mors:'Opérateurs morpho-adaptés actifs',
+       ofA:'des actifs', nlab:'Facteur N', nsub:'C<sub>morpho</sub> / C<sub>standard</sub>, sur l\u2019espérance', dlab:'Élargissement de la queue', dsub:'dispersion du coût cumulé, hors Facteur N',
+       chart:'Coût annuel sur l\u2019horizon (M€)', lstd:'standard', lmor:'morpho-adapté', lgap:'sous-estimation', years:'années',
+       ops:'Opérateurs sur l\u2019espérance', opsq:'Ils déplacent le coût moyen et construisent le Facteur N.',
+       dops:'Opérateurs sur la dispersion', dopsq:'Ils ne changent pas le coût moyen : ils élargissent la queue du coût. Ils n\u2019entrent pas dans le Facteur N.',
+       np:'Propriétés non pertinentes pour ce générateur', npq:'Écartées après examen, avec leur justification : c\u2019est ce que la loi exige.',
        dys:'Dysmorphique', mo:'Morpho-adapté', active:'Opérateur actif', instead:'au lieu de : ', ignores:'ignore : ',
-       effC:'Effet sur le coût cumulé (propriété seule)', effT:'Écart-type de la perte annuelle (coût moyen inchangé)',
-       inter:'Ajustement d\u2019interaction', interT:'Les effets ne se multiplient pas exactement : le surcoût composé s\u2019ajoute au coût de base au lieu de le multiplier.',
-       dshort:'(dysmorphique)', indep:'indépendance', dep:'dépendance λ', excess:'excès y/σ',
+       effM:'Contribution au Facteur N (Shapley)', effD:'Effet sur la dispersion du coût cumulé', needS:'sans objet tant que le seuil est ignoré',
+       inter:'Contribution de chaque propriété (Shapley)', prodN:'Produit = Facteur N', interT:'Décomposition de Shapley de ln N : chaque opérateur reçoit sa contribution moyenne sur tous les ordres d\u2019activation ; le produit redonne exactement N.',
+       dshort:'(dysmorphique)', indep:'indépendance', dep:'dépendance λ', law:'Loi', R:'R (rapport des espérances)',
        decl:'Déclaration du chiffre (Principe de sincérité)', calc:'Voir le calcul année par année',
-       dRep:'Représente :', dRepT:(H,B0,obj)=>'le coût cumulé de l\u2019inaction sur ' + H + ' ans pour ' + obj + ', à partir d\u2019un coût annuel actuel de ' + B0 + ' M€, avec les opérateurs actifs.',
+       dRep:'Représente :', dRepT:(H,B0,obj)=>'l\u2019espérance du coût cumulé de l\u2019inaction sur ' + H + ' ans pour ' + obj + ', à partir d\u2019un coût annuel actuel de ' + B0 + ' M€.',
        dDat:'Données :', dDatT:'paramètres illustratifs par défaut, non calibrés sur un portefeuille réel.',
-       dForm:'Forme :', dFormT:'coût non actualisé ; périmètre de dommages identique à celui de B₀.',
-       dOff:'Propriétés laissées dysmorphiques :', none:'aucune parmi celles du calculateur',
-       dOut:'Hors du cadre de ce calculateur :', dOutT2:', incertitude sur les paramètres eux-mêmes.',
-       dDep:'Dépendance spatiale :', dDepT:'elle élargit la queue de la perte annuelle mais n\u2019entre pas dans le Facteur N, calculé sur le coût moyen.',
-       cf1:'Pour chaque année t : ', cfq:'q = facteur de queue = ', cfk:'K · ΔP = surcoût composé annuel = ', cfa:'a(t) = accélération de l\u2019aléa · v(t) = facteur de mémoire.',
-       th:['Année t','a(t)','v(t)','Coût standard','Coût morpho-adapté','Cumul morpho-adapté'],
-       card:{cat:'Démonstrateur', n:'Calculateur du Facteur N', d:'Du coût standard au coût morpho-adapté, opérateur par opérateur, pour chacun des quatre systèmes.', p:'4 systèmes · 5 opérateurs<br>formules visibles'},
-       open:'Calculateur', tabsLbl:'Système' },
+       dForm:'Forme :', dFormT:'coût non actualisé, sans action d\u2019adaptation (c\u2019est le coût de l\u2019inaction), périmètre de dommages identique à celui de B₀.',
+       dOff:'Propriétés pertinentes laissées dysmorphiques :', none:'aucune',
+       dNp:'Propriétés jugées non pertinentes :', dDisp:'Dispersion :', dDispT:'la dépendance spatiale et la mémoire longue élargissent la queue sans changer l\u2019espérance ; elles sont rapportées à part.',
+       dTr:'Troncature :', dTrT:c=>'les pertes extrêmes sont tronquées à ' + c + ' fois la médiane ; avec une loi de puissance d\u2019indice α ≤ 1, le chiffre en dépend directement.',
+       dOut:'Hors du cadre :', dOutT:'incertitude sur les paramètres eux-mêmes ; couplages avec les autres systèmes (polycrise).',
+       th:['t','I(t)','w(t)','a(t)','M(t)/M_ref','V(t)','Coût standard','Coût morpho-adapté','Cumul'],
+       cf:'C(t) = (B₀·q + K·ΔP) · M(t)/M_ref · V(t)', open:'Calculateur' },
   en:{ crumb:'Factor N calculator', title:'From standard cost to morpho-adapted cost, operator by operator',
-       lede:'The standard cost assumes a constant hazard, a light tail, independent hazards and a memoryless system. For each property of the generator, switch from the <em>dysmorphic operator</em> to the <em>morpho-adapted operator</em>: the formula changes, then the cost. Factor N builds up before your eyes.',
+       lede:'The standard cost assumes a frozen generator, with no threshold, a light tail, no dependence and no memory. For each relevant property of the generator, switch from the <em>dysmorphic operator</em> to the <em>morpho-adapted operator</em>: the formula changes, then the cost. Factor N builds up before your eyes.',
        warn:'Illustrative default parameters, not calibrated on a real portfolio.',
        b0:'Current annual cost B₀', b0h:'Cost observed today, all events combined, over the studied perimeter.',
        h:'Horizon H', hh:'Cumulative cost, undiscounted.', a:'Value of exposed assets', ah:'Used only for the cost / assets ratio.',
-       yr:'M€/yr', yrs:'yrs', std:'Standard cost (dysmorphic)', stds:'B₀ × H, constant hazard, memoryless', mor:'Morpho-adapted cost', mors:'Active morpho-adapted operators',
-       ofA:'of assets', nlab:'Factor N', chart:'Annual cost over the horizon (M€)', lstd:'standard', lmor:'morpho-adapted', lgap:'underestimation', years:'years',
-       ops:'Operators', opsq:'Each card: the property, the active operator and its formula, its parameter, its shape, and what it changes in the cost.',
+       yr:'M€/yr', yrs:'yrs', std:'Standard cost (dysmorphic)', stds:'B₀ × H', mor:'Morpho-adapted cost', mors:'Active morpho-adapted operators',
+       ofA:'of assets', nlab:'Factor N', nsub:'C<sub>morpho</sub> / C<sub>standard</sub>, on the expectation', dlab:'Tail widening', dsub:'dispersion of cumulative cost, outside Factor N',
+       chart:'Annual cost over the horizon (M€)', lstd:'standard', lmor:'morpho-adapted', lgap:'underestimation', years:'years',
+       ops:'Operators on the expectation', opsq:'They shift the mean cost and build Factor N.',
+       dops:'Operators on dispersion', dopsq:'They do not change the mean cost: they widen the tail of the cost. They do not enter Factor N.',
+       np:'Properties not relevant to this generator', npq:'Set aside after examination, with their justification: this is what the law requires.',
        dys:'Dysmorphic', mo:'Morpho-adapted', active:'Active operator', instead:'instead of: ', ignores:'ignores: ',
-       effC:'Effect on cumulative cost (property alone)', effT:'Std. deviation of annual loss (mean cost unchanged)',
-       inter:'Interaction adjustment', interT:'Effects do not multiply exactly: the compound extra cost adds to the base cost instead of multiplying it.',
-       dshort:'(dysmorphic)', indep:'independence', dep:'dependence λ', excess:'excess y/σ',
+       effM:'Contribution to Factor N (Shapley)', effD:'Effect on dispersion of cumulative cost', needS:'not applicable while the threshold is ignored',
+       inter:'Contribution of each property (Shapley)', prodN:'Product = Factor N', interT:'Shapley decomposition of ln N: each operator receives its average contribution over all activation orders; the product gives N exactly.',
+       dshort:'(dysmorphic)', indep:'independence', dep:'dependence λ', law:'Law', R:'R (ratio of expectations)',
        decl:'Declaration of the figure (Sincerity Principle)', calc:'Show the year-by-year calculation',
-       dRep:'Represents:', dRepT:(H,B0,obj)=>'the cumulative cost of inaction over ' + H + ' years for ' + obj + ', from a current annual cost of ' + B0 + ' M€, with the active operators.',
+       dRep:'Represents:', dRepT:(H,B0,obj)=>'the expected cumulative cost of inaction over ' + H + ' years for ' + obj + ', from a current annual cost of ' + B0 + ' M€.',
        dDat:'Data:', dDatT:'illustrative default parameters, not calibrated on a real portfolio.',
-       dForm:'Form:', dFormT:'undiscounted cost; same damage perimeter as B₀.',
-       dOff:'Properties left dysmorphic:', none:'none among those in the calculator',
-       dOut:'Outside the scope of this calculator:', dOutT2:', uncertainty on the parameters themselves.',
-       dDep:'Spatial dependence:', dDepT:'it widens the tail of the annual loss but does not enter Factor N, computed on the mean cost.',
-       cf1:'For each year t: ', cfq:'q = tail factor = ', cfk:'K · ΔP = annual compound extra cost = ', cfa:'a(t) = hazard acceleration · v(t) = memory factor.',
-       th:['Year t','a(t)','v(t)','Standard cost','Morpho-adapted cost','Morpho-adapted cumulative'],
-       card:{cat:'Demonstrator', n:'Factor N calculator', d:'From standard cost to morpho-adapted cost, operator by operator, for each of the four systems.', p:'4 systems · 5 operators<br>visible formulas'},
-       open:'Calculator', tabsLbl:'System' }
+       dForm:'Form:', dFormT:'undiscounted cost, without adaptation (this is the cost of inaction), same damage perimeter as B₀.',
+       dOff:'Relevant properties left dysmorphic:', none:'none',
+       dNp:'Properties judged not relevant:', dDisp:'Dispersion:', dDispT:'spatial dependence and long memory widen the tail without changing the expectation; they are reported separately.',
+       dTr:'Truncation:', dTrT:c=>'extreme losses are truncated at ' + c + ' times the median; with a power law of index α ≤ 1, the figure depends on it directly.',
+       dOut:'Outside the scope:', dOutT:'uncertainty on the parameters themselves; couplings with other systems (polycrisis).',
+       th:['t','I(t)','w(t)','a(t)','M(t)/M_ref','V(t)','Standard cost','Morpho-adapted cost','Cumulative'],
+       cf:'C(t) = (B₀·q + K·ΔP) · M(t)/M_ref · V(t)', open:'Calculator' }
 };
-const CX_TYPES = ['growth','tail','compound','memory','dependence'];
 
 // ---------- état ----------
 const CX = { sys:'climat', st:{} };
-CX_SYS.forEach(s => {
-  const o = { base:{B0:s.b0, H:25, A:60}, on:{}, p:Object.assign({}, s.prm) };
-  CX_TYPES.forEach(t => o.on[t] = true);
-  CX.st[s.id] = o;
-});
+CX_SYS.forEach(s => { const o = {base:{B0:s.b0, H:25, A:60}, on:{}, p:Object.assign({}, s.prm)}; s.ops.forEach(k => o.on[k] = true); CX.st[s.id] = o; });
 const cxL = () => (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'en') ? 'en' : 'fr';
 const cxSys = () => CX_SYS.find(s => s.id === CX.sys);
 const cxSt = () => CX.st[CX.sys];
 const cx$ = id => document.getElementById(id);
-function cxNum(v, d){ return v.toLocaleString(cxL()==='en'?'en-GB':'fr-FR', {minimumFractionDigits:d, maximumFractionDigits:d}); }
-function cxM(v){ return v >= 1000 ? cxNum(v/1000, 2) + ' ' + (cxL()==='en' ? 'bn€' : 'Md€') : Math.round(v).toLocaleString(cxL()==='en'?'en-GB':'fr-FR') + ' M€'; }
+const cxLoc = () => cxL() === 'en' ? 'en-GB' : 'fr-FR';
+const cxNum = (v, d) => v.toLocaleString(cxLoc(), {minimumFractionDigits:d, maximumFractionDigits:d});
+const cxM = v => v >= 1000 ? cxNum(v/1000, 2) + (cxL()==='en' ? ' bn€' : ' Md€') : Math.round(v).toLocaleString(cxLoc()) + ' M€';
 const cxX = v => '× ' + cxNum(v, 2);
-
-// ---------- modèle ----------
-function cxStock(t, p){ let s = 0; for (let k = 1; k <= t; k++) s += p.r * Math.pow(k, -p.al); return s; }
-function cxCompute(on, p, b){
-  const tail = on.tail ? (1 - p.s) + p.s / (1 - p.xi) : 1;
-  const pInd = p.p * p.p, pDep = (1 - p.lam) * p.p * p.p + p.lam * p.p;
-  const comp = on.compound ? p.K * (pDep - pInd) : 0;
-  const rows = []; let cum = 0;
-  for (let t = 0; t < b.H; t++){
-    const a = on.growth ? Math.pow(1 + p.g, t) : 1;
-    const v = on.memory ? 1 + p.kap * cxStock(t, p) : 1;
-    const c = (b.B0 * tail + comp) * a * v;
-    cum += c; rows.push({t, a, v, c, cum});
+// Décomposition de Shapley de ln N : Π exp(φ_k) = N exactement
+function cxShapley(){
+  const S = cxSys(), st = cxSt(), ks = S.ops.filter(k => !CX_DISP.includes(k) && st.on[k]), n = ks.length, ln = {};
+  const fact = m => { let f = 1; for (let i = 2; i <= m; i++) f *= i; return f; };
+  for (let mask = 0; mask < (1 << n); mask++){
+    const on = {}; S.ops.forEach(k => on[k] = false); ks.forEach((k, i) => { if (mask & (1 << i)) on[k] = true; });
+    ln[mask] = Math.log(cxRun(S, on, st.p, st.base).N);
   }
-  return {rows, total:cum, std:b.B0 * b.H, tail, comp, pInd, pDep};
+  const phi = {}; S.ops.forEach(k => phi[k] = 1);
+  ks.forEach((k, i) => { let v = 0;
+    for (let mask = 0; mask < (1 << n); mask++){ if (mask & (1 << i)) continue;
+      let sz = 0; for (let j = 0; j < n; j++) if (mask & (1 << j)) sz++;
+      v += fact(sz)*fact(n-sz-1)/fact(n) * (ln[mask | (1 << i)] - ln[mask]); }
+    phi[k] = Math.exp(v); });
+  return phi;
 }
-function cxAlone(type){
-  const st = cxSt(), on = {}; CX_TYPES.forEach(t => on[t] = (t === type));
-  return cxCompute(on, st.p, st.base).total / (st.base.B0 * st.base.H);
-}
+function cxMarg(k){ const S = cxSys(), st = cxSt(); if (!st.on[k]) return 1;
+  const on2 = Object.assign({}, st.on); on2[k] = false;
+  const a = cxRun(S, st.on, st.p, st.base), b = cxRun(S, on2, st.p, st.base);
+  return CX_DISP.includes(k) ? a.disp / b.disp : a.total / b.total; }
 
 // ---------- SVG ----------
 const cxC = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const cxPath = pts => pts.map((q,i) => (i?'L':'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('');
-function cxAxes(W,H,pd,xl,yl,ymax,fy){
+function cxAxes(W,H,pd,xl,yl,ymin,ymax,fy){
   let s = '<line x1="'+pd.l+'" y1="'+(H-pd.b)+'" x2="'+(W-pd.r)+'" y2="'+(H-pd.b)+'" stroke="'+cxC('--bord2')+'"/>' +
           '<line x1="'+pd.l+'" y1="'+pd.t+'" x2="'+pd.l+'" y2="'+(H-pd.b)+'" stroke="'+cxC('--bord2')+'"/>';
   if (fy) for (let i = 0; i <= 4; i++){ const y = pd.t + (H-pd.t-pd.b)*(1-i/4);
     s += '<line x1="'+pd.l+'" y1="'+y+'" x2="'+(W-pd.r)+'" y2="'+y+'" stroke="'+cxC('--bord')+'" stroke-dasharray="2 3"/>' +
-         '<text x="'+(pd.l-6)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="'+cxC('--t3')+'">'+fy(ymax*i/4)+'</text>'; }
+         '<text x="'+(pd.l-6)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="'+cxC('--t3')+'">'+fy(ymin+(ymax-ymin)*i/4)+'</text>'; }
   if (xl) s += '<text x="'+(W-pd.r)+'" y="'+(H-4)+'" font-size="9" text-anchor="end" fill="'+cxC('--t3')+'">'+xl+'</text>';
   if (yl) s += '<text x="'+(pd.l+4)+'" y="'+(pd.t-5)+'" font-size="9" fill="'+cxC('--t3')+'">'+yl+'</text>';
   return s;
 }
+function cxLines(series, xs, ymin, ymax, xl, yl, fy, extra){
+  const W=560, H=190, pd={l:44,r:10,t:16,b:22};
+  const X = x => pd.l + (W-pd.l-pd.r)*(x - xs[0])/((xs[1]-xs[0]) || 1), Y = v => pd.t + (H-pd.t-pd.b)*(1-(v-ymin)/((ymax-ymin) || 1));
+  let s = cxAxes(W,H,pd,xl,yl,ymin,ymax,fy);
+  if (extra) s += extra(X, Y);
+  series.forEach(se => { s += '<path d="'+cxPath(se.pts.map(q => [X(q[0]), Y(Math.max(ymin, Math.min(ymax, q[1])))]))+'" stroke="'+se.col+'" stroke-width="'+se.w+'" opacity="'+se.o+'" fill="none"'+(se.dash?' stroke-dasharray="4 3"':'')+'/>'; });
+  return s;
+}
+function cxMini(k){
+  const S = cxSys(), st = cxSt(), p = st.p, on = st.on[k], U = CX_UI[cxL()], b = st.base;
+  const dC = cxC('--dy'), mC = cxC('--mo'), t3 = cxC('--t3');
+  const sD = {col:dC, w:on?1.2:2.4, o:on?.45:1}, sM = {col:mC, w:on?2.4:1.2, o:on?1:.45};
+  const HZ = b.H, ts = [...Array(HZ).keys()];
+  const onAll = Object.assign({}, st.on), offK = Object.assign({}, st.on); onAll[k] = true; offK[k] = false;
+  const rA = cxRun(S, onAll, p, b), rB = cxRun(S, offK, p, b);
+  if (k === 'nonstat' || k === 'feedback'){
+    const ys = rA.rows.map(r => r.I).concat(rB.rows.map(r => r.I), [p.S]);
+    const lo = Math.min(...ys)*0.95, hi = Math.max(...ys)*1.05;
+    return cxLines([Object.assign({pts:rB.rows.map(r => [r.t, r.I])}, sD), Object.assign({pts:rA.rows.map(r => [r.t, r.I])}, sM)], [0, HZ-1], lo, hi, 't', 'I(t)', v => v.toFixed(2),
+      (X,Y) => S.ops.includes('seuil') ? '<line x1="'+X(0)+'" y1="'+Y(p.S)+'" x2="'+X(HZ-1)+'" y2="'+Y(p.S)+'" stroke="'+cxC('--th')+'" stroke-dasharray="5 4"/><text x="'+(X(HZ-1)-2)+'" y="'+(Y(p.S)-4)+'" font-size="9" text-anchor="end" fill="'+cxC('--th')+'">S</text>' : '');
+  }
+  if (k === 'seuil'){
+    const lo = Math.min(p.I0, p.S) - 3/p.k*2, hi = Math.max(p.S + 3/p.k*2, rA.rows[HZ-1].I);
+    const xs = []; for (let i = 0; i <= 80; i++) xs.push(lo + (hi-lo)*i/80);
+    const f = I => 1 + p.gam/(1+Math.exp(-p.k*(I-p.S)));
+    return cxLines([Object.assign({pts:xs.map(x => [x, 1])}, sD), Object.assign({pts:xs.map(x => [x, f(x)])}, sM)], [lo, hi], 0.9, 1 + p.gam*1.08, 'I', '1 + γ·p(I)', v => v.toFixed(1),
+      (X,Y) => '<line x1="'+X(p.S)+'" y1="'+Y(0.9)+'" x2="'+X(p.S)+'" y2="'+Y(1+p.gam*1.08)+'" stroke="'+cxC('--th')+'" stroke-dasharray="5 4"/><circle cx="'+X(p.I0)+'" cy="'+Y(f(p.I0))+'" r="4" fill="'+mC+'"/>');
+  }
+  if (k === 'hyst'){
+    const r1 = cxRun(S, Object.assign({}, st.on, {hyst:true, seuil:true}), p, b), r0 = cxRun(S, Object.assign({}, st.on, {hyst:false, seuil:true}), p, b);
+    return cxLines([Object.assign({pts:r0.rows.map(r => [r.t, r.w])}, sD), Object.assign({pts:r1.rows.map(r => [r.t, r.w])}, sM)], [0, HZ-1], 0, 1, 't', 'w(t)', v => v.toFixed(2));
+  }
+  if (k === 'tail'){
+    const law = S.law, par = law === 'gpd' ? p.xi : law === 'pareto' ? p.gpl : p.sig, xmax = 40, lmin = -5;
+    const xs = []; for (let i = 1; i <= 100; i++) xs.push(xmax*i/100);
+    const sv = (lw, pr, x) => Math.max(lmin, Math.log10(Math.max(1e-12, 1 - CX_LAW[lw].F(x, pr))));
+    return cxLines([Object.assign({pts:xs.map(x => [x, sv('exp', 0, x)])}, sD), Object.assign({pts:xs.map(x => [x, sv(law, par, x)])}, sM)], [0, xmax], lmin, 0, 'x / médiane', 'log₁₀ P(X > x)', v => v.toFixed(0));
+  }
+  if (k === 'comp'){
+    const W=560, H=190, pd={l:44,r:10,t:16,b:22}, pi = p.p*p.p, pdp = (1-p.lam)*p.p*p.p + p.lam*p.p, ymax = Math.max(p.p, 0.05)*1.15, bw = 90;
+    const Y = v => pd.t + (H-pd.t-pd.b)*(1 - v/ymax), x1 = pd.l+110, x2 = pd.l+300;
+    return cxAxes(W,H,pd,null,'P(A∩B)',0,ymax,v => v.toFixed(2)) +
+      '<rect x="'+x1+'" y="'+Y(pi)+'" width="'+bw+'" height="'+(Y(0)-Y(pi))+'" fill="'+dC+'" opacity="'+sD.o+'"/>' +
+      '<rect x="'+x2+'" y="'+Y(pdp)+'" width="'+bw+'" height="'+(Y(0)-Y(pdp))+'" fill="'+mC+'" opacity="'+sM.o+'"/>' +
+      '<text x="'+(x1+bw/2)+'" y="'+(H-5)+'" font-size="9" text-anchor="middle" fill="'+t3+'">'+U.indep+'</text>' +
+      '<text x="'+(x2+bw/2)+'" y="'+(H-5)+'" font-size="9" text-anchor="middle" fill="'+t3+'">'+U.dep+'</text>' +
+      '<text x="'+(x1+bw/2)+'" y="'+(Y(pi)-4)+'" font-size="9" text-anchor="middle" fill="'+cxC('--t2')+'">'+pi.toFixed(3)+'</text>' +
+      '<text x="'+(x2+bw/2)+'" y="'+(Y(pdp)-4)+'" font-size="9" text-anchor="middle" fill="'+cxC('--t2')+'">'+pdp.toFixed(3)+'</text>';
+  }
+  if (k === 'wear'){
+    const vs = rA.rows.map(r => r.v); return cxLines([Object.assign({pts:ts.map(t => [t, 1])}, sD), Object.assign({pts:ts.map(t => [t, vs[t]])}, sM)], [0, HZ-1], 0.95, Math.max(...vs)*1.05, 't', 'V(t)', v => v.toFixed(2));
+  }
+  if (k === 'horm'){
+    const lo = 0, hi = Math.max(p.S*2, p.I0*1.5); const xs = []; for (let i = 0; i <= 80; i++) xs.push(lo + (hi-lo)*i/80);
+    const f = I => 1 + p.eta*(1 - 1/(1+Math.exp(-p.k*(I-p.S))));
+    const ys = xs.map(f); return cxLines([Object.assign({pts:xs.map(x => [x, 1])}, sD), Object.assign({pts:xs.map((x,i) => [x, ys[i]])}, sM)], [lo, hi], Math.min(1, ...ys)-0.05, Math.max(1, ...ys)+0.05, 'I', 'h(I)', v => v.toFixed(2),
+      (X,Y) => '<line x1="'+X(p.S)+'" y1="'+Y(Math.min(1,...ys)-0.05)+'" x2="'+X(p.S)+'" y2="'+Y(Math.max(1,...ys)+0.05)+'" stroke="'+cxC('--th')+'" stroke-dasharray="5 4"/>');
+  }
+  if (k === 'delay'){
+    const L = Math.round(p.L), g = st.on.nonstat ? p.g : 0, d = st.on.nonstat ? p.d : 0;
+    const Mf = tau => { const I = p.I0 + d*tau, pp = 1/(1+Math.exp(-p.k*(I-p.S))); return Math.pow(1+g, tau)*(st.on.seuil ? 1 + p.gam*pp : 1)*(st.on.horm ? 1 + p.eta*(1-pp) : 1); };
+    const xs = []; for (let tau = -L; tau <= 0; tau++) xs.push(tau);
+    const ys = xs.map(Mf), m0 = Mf(0);
+    return cxLines([Object.assign({pts:xs.map((x,i) => [x, ys[i]/m0])}, sM)], [-Math.max(L,1), 0], Math.min(...ys)/m0*0.95, 1.05, 'τ', 'M(τ)/M(0)', v => v.toFixed(2),
+      (X,Y) => '<circle cx="'+X(-L)+'" cy="'+Y(Mf(-L)/m0)+'" r="4" fill="'+mC+'"/><circle cx="'+X(0)+'" cy="'+Y(1)+'" r="4" fill="'+dC+'"/>');
+  }
+  if (k === 'lmem'){
+    const xs = []; for (let n = 1; n <= 50; n++) xs.push(n); const ys = xs.map(n => Math.pow(n, p.Hu-0.5));
+    return cxLines([Object.assign({pts:xs.map(n => [n, 1])}, sD), Object.assign({pts:xs.map((n,i) => [n, ys[i]])}, sM)], [1, 50], 0.9, Math.max(...ys)*1.05, 'H', 'H^(Hu−½)', v => v.toFixed(1),
+      (X,Y) => '<circle cx="'+X(HZ)+'" cy="'+Y(Math.pow(HZ, p.Hu-0.5))+'" r="4" fill="'+mC+'"/>');
+  }
+  if (k === 'spatial'){
+    const rmax = 0.3, ymax = Math.sqrt(1+(p.n-1)*rmax)*1.05, xs = []; for (let i = 0; i <= 60; i++) xs.push(rmax*i/60);
+    return cxLines([Object.assign({pts:[[0,1],[rmax,1]]}, sD), Object.assign({pts:xs.map(r => [r, Math.sqrt(1+(p.n-1)*r)])}, sM)], [0, rmax], 0, ymax, 'ρ', 'σ_P / σ_P(ρ=0)', v => v.toFixed(0),
+      (X,Y) => '<circle cx="'+X(p.rho)+'" cy="'+Y(Math.sqrt(1+(p.n-1)*p.rho))+'" r="4" fill="'+mC+'"/>');
+  }
+  return '';
+}
 function cxMain(R){
-  const W=720, H=300, pd={l:52,r:14,t:16,b:26}, st=cxSt(), B0=st.base.B0, n=R.rows.length, U=CX_UI[cxL()];
-  const ymax = Math.max(B0, ...R.rows.map(r => r.c)) * 1.1;
-  const X = t => pd.l + (W-pd.l-pd.r) * (n <= 1 ? 0 : t/(n-1)), Y = v => pd.t + (H-pd.t-pd.b) * (1 - v/ymax);
+  const W=720, H=300, pd={l:52,r:14,t:16,b:26}, B0=cxSt().base.B0, n=R.rows.length, U=CX_UI[cxL()];
+  const ymax = Math.max(B0, ...R.rows.map(r => r.c)) * 1.1, ymin = Math.min(0, ...R.rows.map(r => r.c));
+  const X = t => pd.l + (W-pd.l-pd.r) * (n <= 1 ? 0 : t/(n-1)), Y = v => pd.t + (H-pd.t-pd.b) * (1 - (v-ymin)/(ymax-ymin));
   const mor = R.rows.map(r => [X(r.t), Y(r.c)]), std = R.rows.map(r => [X(r.t), Y(B0)]);
   const area = cxPath(mor) + 'L' + std.slice().reverse().map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join('L') + 'Z';
-  let s = cxAxes(W,H,pd,U.years,null,ymax,v => Math.round(v));
+  let s = cxAxes(W,H,pd,U.years,null,ymin,ymax,v => Math.round(v));
   for (let t = 0; t < n; t += 5) s += '<text x="'+X(t)+'" y="'+(H-pd.b+13)+'" font-size="9" text-anchor="middle" fill="'+cxC('--t3')+'">'+t+'</text>';
-  s += '<path d="'+area+'" fill="'+cxC('--r2')+'" opacity=".16"/>' +
-       '<path d="'+cxPath(std)+'" stroke="'+cxC('--dy')+'" stroke-width="2.2" fill="none"/>' +
-       '<path d="'+cxPath(mor)+'" stroke="'+cxC('--mo')+'" stroke-width="2.4" fill="none"/>';
+  s += '<path d="'+area+'" fill="'+cxC('--r2')+'" opacity=".16"/><path d="'+cxPath(std)+'" stroke="'+cxC('--dy')+'" stroke-width="2.2" fill="none"/><path d="'+cxPath(mor)+'" stroke="'+cxC('--mo')+'" stroke-width="2.4" fill="none"/>';
   cx$('cx-main').innerHTML = s;
-}
-function cxMini(type){
-  const W=560, H=190, pd={l:40,r:10,t:16,b:22}, st=cxSt(), p=st.p, on=st.on[type], U=CX_UI[cxL()];
-  const d=cxC('--dy'), m=cxC('--mo'), t3=cxC('--t3');
-  const sw = isM => (isM === on) ? 2.4 : 1.2, op = isM => (isM === on) ? 1 : .45;
-  const line = (pts, isM) => '<path d="'+cxPath(pts)+'" stroke="'+(isM?m:d)+'" stroke-width="'+sw(isM)+'" opacity="'+op(isM)+'" fill="none"/>';
-  let s = '';
-  if (type === 'growth'){
-    const HZ = st.base.H, ymax = Math.pow(1+p.g, HZ-1) * 1.1;
-    const X = t => pd.l + (W-pd.l-pd.r)*t/(HZ-1), Y = v => pd.t + (H-pd.t-pd.b)*(1-v/ymax);
-    s += cxAxes(W,H,pd,'t','λ(t)/λ₀',ymax,v => v.toFixed(1));
-    const a=[], b=[]; for (let t=0;t<HZ;t++){ a.push([X(t),Y(1)]); b.push([X(t),Y(Math.pow(1+p.g,t))]); }
-    s += line(a,false) + line(b,true);
-  }
-  if (type === 'tail'){
-    const ym=8, lmin=-6, X = y => pd.l + (W-pd.l-pd.r)*y/ym, Y = lv => pd.t + (H-pd.t-pd.b)*(lv/lmin);
-    s += cxAxes(W,H,pd,U.excess,'log₁₀ P',null,null);
-    for (let i=0;i>=lmin;i-=2) s += '<text x="'+(pd.l-5)+'" y="'+(Y(i)+3)+'" font-size="9" text-anchor="end" fill="'+t3+'">'+i+'</text>';
-    const a=[], b=[]; for (let k=0;k<=80;k++){ const y=ym*k/80;
-      a.push([X(y), Y(Math.max(lmin, Math.log10(Math.exp(-y))))]);
-      b.push([X(y), Y(Math.max(lmin, Math.log10(Math.pow(1+p.xi*y, -1/p.xi))))]); }
-    s += line(a,false) + line(b,true);
-  }
-  if (type === 'compound'){
-    const pi=p.p*p.p, pdp=(1-p.lam)*p.p*p.p + p.lam*p.p, ymax=Math.max(p.p,0.05)*1.15, bw=90;
-    const Y = v => pd.t + (H-pd.t-pd.b)*(1-v/ymax), x1=pd.l+110, x2=pd.l+300;
-    s += cxAxes(W,H,pd,null,'P(A∩B)',ymax,v => v.toFixed(2));
-    s += '<rect x="'+x1+'" y="'+Y(pi)+'" width="'+bw+'" height="'+(Y(0)-Y(pi))+'" fill="'+d+'" opacity="'+op(false)+'"/>' +
-         '<rect x="'+x2+'" y="'+Y(pdp)+'" width="'+bw+'" height="'+(Y(0)-Y(pdp))+'" fill="'+m+'" opacity="'+op(true)+'"/>' +
-         '<text x="'+(x1+bw/2)+'" y="'+(H-5)+'" font-size="9" text-anchor="middle" fill="'+t3+'">'+U.indep+'</text>' +
-         '<text x="'+(x2+bw/2)+'" y="'+(H-5)+'" font-size="9" text-anchor="middle" fill="'+t3+'">'+U.dep+'</text>' +
-         '<text x="'+(x1+bw/2)+'" y="'+(Y(pi)-4)+'" font-size="9" text-anchor="middle" fill="'+cxC('--t2')+'">'+pi.toFixed(3)+'</text>' +
-         '<text x="'+(x2+bw/2)+'" y="'+(Y(pdp)-4)+'" font-size="9" text-anchor="middle" fill="'+cxC('--t2')+'">'+pdp.toFixed(3)+'</text>';
-  }
-  if (type === 'memory'){
-    const HZ = st.base.H, vals=[]; for (let t=0;t<HZ;t++) vals.push(1 + p.kap*cxStock(t,p));
-    const ymax = Math.max(...vals)*1.08, X = t => pd.l + (W-pd.l-pd.r)*t/(HZ-1), Y = v => pd.t + (H-pd.t-pd.b)*(1-v/ymax);
-    s += cxAxes(W,H,pd,'t','V(t)/V₀',ymax,v => v.toFixed(2));
-    s += line(vals.map((v,t) => [X(t),Y(1)]), false) + line(vals.map((v,t) => [X(t),Y(v)]), true);
-  }
-  if (type === 'dependence'){
-    const n=p.n, rmax=0.3, ymax=Math.sqrt(1+(n-1)*rmax)*1.08;
-    const X = r => pd.l + (W-pd.l-pd.r)*r/rmax, Y = v => pd.t + (H-pd.t-pd.b)*(1-v/ymax);
-    s += cxAxes(W,H,pd,'ρ','σ_P / σ_P(ρ=0)',ymax,v => v.toFixed(0));
-    const b=[]; for (let k=0;k<=60;k++){ const r=rmax*k/60; b.push([X(r), Y(Math.sqrt(1+(n-1)*r))]); }
-    s += line([[X(0),Y(1)],[X(rmax),Y(1)]], false) + line(b, true) +
-         '<circle cx="'+X(p.rho)+'" cy="'+Y(Math.sqrt(1+(n-1)*p.rho))+'" r="4" fill="'+m+'"/>';
-  }
-  return s;
 }
 
 // ---------- construction ----------
+function cxCard(k){
+  const L = cxL(), U = CX_UI[L], S = cxSys(), T = S[L], st = cxSt(), O = CX_OP[k], tt = T.t[k];
+  const prm = CX_OPK[k].map(key => {
+    if (key === 'LAW'){ const pk = S.law === 'gpd' ? 'xi' : S.law === 'pareto' ? 'gpl' : 'sig'; return cxSlider(pk) + '<div class="cx-hint">'+U.law+' : '+CX_LAWN[L][S.law]+' · '+U.R+' = <b id="cx-R"></b></div>'; }
+    return cxSlider(key);
+  }).join('');
+  return '<div class="cx-op'+(CX_DISP.includes(k)?' cx-tailonly':'')+'" id="cx-op-'+k+'">' +
+    '<div class="cx-hd"><div><div class="cx-ref">'+O[L].ref+'</div><div class="cx-nm">'+tt[0]+'</div></div>' +
+    '<div class="cx-sw"><button class="d" onclick="cxOn(\''+k+'\',false)">'+U.dys+'</button><button class="m" onclick="cxOn(\''+k+'\',true)">'+U.mo+'</button></div></div>' +
+    '<div class="cx-why">'+tt[1]+'</div>' +
+    '<div class="cx-fx"><span class="cx-lab">'+U.active+'</span><span id="cx-fx-'+k+'"></span><span class="cx-alt" id="cx-alt-'+k+'"></span></div>' +
+    '<div class="cx-prm">'+prm+'</div><svg class="cx-mini" id="cx-mini-'+k+'" viewBox="0 0 560 190"></svg>' +
+    '<div class="cx-eff"><span id="cx-efl-'+k+'"></span><b id="cx-eff-'+k+'"></b></div></div>';
+}
+function cxSlider(key){
+  const R = CX_PRM[key], v = cxSt().p[key];
+  return '<div><label>'+CX_PL[cxL()][key]+' <b id="cx-pv-'+key+'"></b></label><input type="range" min="'+R.min+'" max="'+R.max+'" step="'+R.st+'" value="'+v+'" oninput="cxP(\''+key+'\',this.value)"></div>';
+}
 function cxBuild(){
   const L = cxL(), U = CX_UI[L], S = cxSys(), T = S[L], st = cxSt();
   cx$('cx-tabs').innerHTML = CX_SYS.map(s => '<button class="'+(s.id===CX.sys?'on':'')+'" onclick="cxSelect(\''+s.id+'\')"><span>'+s.icon+'</span>'+s[L].name+'</button>').join('');
-  cx$('cx-eyebrow').textContent = T.eyebrow;
-  cx$('cx-title').textContent = U.title;
-  cx$('cx-lede').innerHTML = U.lede;
-  cx$('cx-warn').textContent = U.warn;
+  cx$('cx-eyebrow').textContent = T.eyebrow; cx$('cx-title').textContent = U.title; cx$('cx-lede').innerHTML = U.lede; cx$('cx-warn').textContent = U.warn;
   cx$('cx-base').innerHTML =
     '<div class="cx-field"><label>'+U.b0+' <b id="cx-vb0"></b></label><input type="range" min="5" max="150" step="1" value="'+st.base.B0+'" oninput="cxBase(\'B0\',this.value)"><div class="cx-hint">'+U.b0h+'</div></div>' +
     '<div class="cx-field"><label>'+U.h+' <b id="cx-vh"></b></label><input type="range" min="5" max="50" step="1" value="'+st.base.H+'" oninput="cxBase(\'H\',this.value)"><div class="cx-hint">'+U.hh+'</div></div>' +
     '<div class="cx-field"><label>'+U.a+' <b id="cx-va"></b></label><input type="range" min="1" max="200" step="1" value="'+st.base.A+'" oninput="cxBase(\'A\',this.value)"><div class="cx-hint">'+U.ah+'</div></div>';
-  cx$('cx-l-std').textContent = U.std; cx$('cx-l-mor').textContent = U.mor; cx$('cx-l-n').textContent = U.nlab;
+  cx$('cx-l-std').textContent = U.std; cx$('cx-l-mor').textContent = U.mor; cx$('cx-l-n').textContent = U.nlab; cx$('cx-n-sub').innerHTML = U.nsub;
+  cx$('cx-l-d').textContent = U.dlab; cx$('cx-d-sub').textContent = U.dsub;
   cx$('cx-chart-t').innerHTML = '<span>'+U.chart+'</span><span class="cx-lg"><i style="background:var(--dy)"></i>'+U.lstd+'</span><span class="cx-lg"><i style="background:var(--mo)"></i>'+U.lmor+'</span><span class="cx-lg"><i style="background:var(--r2);opacity:.35;height:10px"></i>'+U.lgap+'</span>';
   cx$('cx-ops-h').textContent = U.ops; cx$('cx-ops-q').textContent = U.opsq;
+  cx$('cx-ops').innerHTML = S.ops.filter(k => !CX_DISP.includes(k)).map(cxCard).join('');
+  const dk = S.ops.filter(k => CX_DISP.includes(k));
+  cx$('cx-dops-h').textContent = U.dops; cx$('cx-dops-q').textContent = U.dopsq; cx$('cx-dops').innerHTML = dk.map(cxCard).join('');
+  cx$('cx-np-h').textContent = U.np; cx$('cx-np-q').textContent = U.npq;
+  cx$('cx-np').innerHTML = T.np.map(x => '<li><strong>'+x[0]+'</strong> — '+x[1]+'</li>').join('');
   cx$('cx-decl-h').textContent = U.decl; cx$('cx-calc-s').textContent = U.calc;
-  cx$('cx-ops').innerHTML = CX_TYPES.map(type => {
-    const c = T.cards[type];
-    return '<div class="cx-op'+(type==='dependence'?' cx-tailonly':'')+'" id="cx-op-'+type+'">' +
-      '<div class="cx-hd"><div><div class="cx-ref">'+c.ref+'</div><div class="cx-nm">'+c.nm+'</div></div>' +
-      '<div class="cx-sw"><button class="d" onclick="cxOn(\''+type+'\',false)">'+U.dys+'</button><button class="m" onclick="cxOn(\''+type+'\',true)">'+U.mo+'</button></div></div>' +
-      '<div class="cx-why">'+c.why+'</div>' +
-      '<div class="cx-fx"><span class="cx-lab">'+U.active+'</span><span id="cx-fx-'+type+'"></span><span class="cx-alt" id="cx-alt-'+type+'"></span></div>' +
-      '<div class="cx-prm">' + CX_KEYS[type].map(k => { const R = CX_RANGE[k];
-        return '<div><label>'+CX_PL[L][k]+' <b id="cx-pv-'+k+'"></b></label><input type="range" min="'+R.min+'" max="'+R.max+'" step="'+R.st+'" value="'+st.p[k]+'" oninput="cxP(\''+k+'\',this.value)"></div>'; }).join('') + '</div>' +
-      '<svg class="cx-mini" id="cx-mini-'+type+'" viewBox="0 0 560 190"></svg>' +
-      '<div class="cx-eff"><span id="cx-efl-'+type+'"></span><b id="cx-eff-'+type+'"></b></div></div>';
-  }).join('');
   cxUpdate();
 }
 function cxSelect(id){ CX.sys = id; cxBuild(); const c = document.querySelector('#view-calc .cx-wrap'); if (c) c.scrollTop = 0;
-  if (document.getElementById('view-calc').classList.contains('active')) document.getElementById('crumb-inst').textContent = CX_UI[cxL()].crumb + ' · ' + cxSys()[cxL()].name; }
-function cxOn(type, v){ cxSt().on[type] = v; cxUpdate(); }
+  if (cx$('view-calc').classList.contains('active')) cx$('crumb-inst').textContent = CX_UI[cxL()].crumb + ' · ' + cxSys()[cxL()].name; }
+function cxOn(k, v){ cxSt().on[k] = v; cxUpdate(); }
 function cxP(k, v){ cxSt().p[k] = +v; cxUpdate(); }
 function cxBase(k, v){ cxSt().base[k] = +v; cxUpdate(); }
 
 function cxUpdate(){
   const L = cxL(), U = CX_UI[L], S = cxSys(), T = S[L], st = cxSt(), b = st.base;
   cx$('cx-vb0').textContent = b.B0 + ' ' + U.yr; cx$('cx-vh').textContent = b.H + ' ' + U.yrs; cx$('cx-va').textContent = b.A + (L==='en'?' bn€':' Md€');
-  const R = cxCompute(st.on, st.p, b), N = R.total / R.std;
+  const R = cxRun(S, st.on, st.p, b);
   const pctA = v => cxNum(v/(b.A*1000)*100, 2) + ' % ' + U.ofA;
   cx$('cx-k-std').textContent = cxM(R.std); cx$('cx-k-std-s').textContent = U.stds + ' · ' + pctA(R.std);
   cx$('cx-k-mor').textContent = cxM(R.total); cx$('cx-k-mor-s').textContent = U.mors + ' · ' + pctA(R.total);
-  cx$('cx-k-n').textContent = cxNum(N, 2);
-  const main = CX_TYPES.filter(t => t !== 'dependence');
-  let prod = 1, ch = '';
-  main.forEach(t => { const v = st.on[t] ? cxAlone(t) : 1; prod *= v;
-    ch += '<div class="cx-row'+(st.on[t]?'':' off')+'"><span>'+T.cards[t].nm+(st.on[t]?'':' '+U.dshort)+'</span><span>'+cxX(v)+'</span></div>'; });
-  ch += '<div class="cx-row" title="'+U.interT+'"><span>'+U.inter+'</span><span>'+cxX(N/prod)+'</span></div>';
+  cx$('cx-k-n').textContent = cxNum(R.N, 2); cx$('cx-k-d').textContent = cxX(R.disp);
+  const mk = S.ops.filter(k => !CX_DISP.includes(k)), PHI = cxShapley(); let prod = 1, ch = '<div class="cx-row cx-rh"><span>'+U.inter+'</span><span></span></div>';
+  mk.forEach(k => { const v = PHI[k]; prod *= v;
+    ch += '<div class="cx-row'+(st.on[k]?'':' off')+'"><span>'+T.t[k][0]+(st.on[k]?'':' '+U.dshort)+'</span><span>'+cxX(v)+'</span></div>'; });
+  ch += '<div class="cx-row cx-rt" title="'+U.interT+'"><span>'+U.prodN+'</span><span>'+cxX(prod)+'</span></div>';
   cx$('cx-contrib').innerHTML = ch;
-  CX_TYPES.forEach(type => {
-    const on = st.on[type], card = cx$('cx-op-'+type), F = CX_FX[type];
+  S.ops.forEach(k => {
+    const on = !!st.on[k], card = cx$('cx-op-'+k), O = CX_OP[k];
     card.classList.toggle('on', on); card.classList.toggle('off', !on);
     card.querySelector('.cx-sw .d').classList.toggle('act', !on); card.querySelector('.cx-sw .m').classList.toggle('act', on);
-    cx$('cx-fx-'+type).textContent = on ? F.m : F.d;
-    cx$('cx-alt-'+type).textContent = on ? (U.instead + F.d + ' — ' + F[L].ad) : (U.ignores + F.m + ' — ' + F[L].am);
-    CX_KEYS[type].forEach(k => cx$('cx-pv-'+k).textContent = CX_FMT[CX_RANGE[k].f](st.p[k]));
-    cx$('cx-mini-'+type).innerHTML = cxMini(type);
-    if (type === 'dependence'){ cx$('cx-efl-'+type).textContent = U.effT; cx$('cx-eff-'+type).textContent = on ? cxX(Math.sqrt(1 + (st.p.n-1)*st.p.rho)) : cxX(1); }
-    else { cx$('cx-efl-'+type).textContent = U.effC; cx$('cx-eff-'+type).textContent = on ? cxX(cxAlone(type)) : cxX(1); }
+    const fm = k === 'tail' ? O.fm.replace('LOI', CX_LAWN[L][S.law]) : O.fm;
+    cx$('cx-fx-'+k).textContent = on ? fm : O.fd;
+    cx$('cx-alt-'+k).textContent = on ? (U.instead + O.fd + ' — ' + O[L].ad) : (U.ignores + fm + ' — ' + O[L].am);
+    CX_OPK[k].forEach(key => { const pk = key === 'LAW' ? (S.law === 'gpd' ? 'xi' : S.law === 'pareto' ? 'gpl' : 'sig') : key; const el = cx$('cx-pv-'+pk); if (el) el.textContent = CX_FMT[CX_PRM[pk].f](st.p[pk]); });
+    cx$('cx-mini-'+k).innerHTML = cxMini(k);
+    const disp = CX_DISP.includes(k);
+    cx$('cx-efl-'+k).textContent = (k === 'hyst' && !st.on.seuil) ? U.needS : (disp ? U.effD : U.effM);
+    cx$('cx-eff-'+k).textContent = cxX(disp ? cxMarg(k) : PHI[k]);
   });
+  if (cx$('cx-R')) cx$('cx-R').textContent = cxNum(cxTailR(S.law, S.law === 'gpd' ? st.p.xi : S.law === 'pareto' ? st.p.gpl : st.p.sig, st.p.c), 3);
   cxMain(R);
-  const off = CX_TYPES.filter(t => !st.on[t]).map(t => T.cards[t].nm.toLowerCase());
-  cx$('cx-decl').innerHTML = [
-    '<strong>'+U.dRep+'</strong> ' + U.dRepT(b.H, b.B0, T.obj),
-    '<strong>'+U.dDat+'</strong> ' + U.dDatT,
-    '<strong>'+U.dForm+'</strong> ' + U.dFormT,
+  const off = S.ops.filter(k => !st.on[k]).map(k => T.t[k][0].toLowerCase());
+  const items = [
+    '<strong>'+U.dRep+'</strong> ' + U.dRepT(b.H, b.B0, T.obj), '<strong>'+U.dDat+'</strong> ' + U.dDatT, '<strong>'+U.dForm+'</strong> ' + U.dFormT,
     '<strong>'+U.dOff+'</strong> ' + (off.length ? off.join(', ') : U.none) + '.',
-    '<strong>'+U.dOut+'</strong> ' + T.out + U.dOutT2,
-    '<strong>'+U.dDep+'</strong> ' + U.dDepT
-  ].map(x => '<li>'+x+'</li>').join('');
-  let h = '<div class="cx-calc-f">'+U.cf1+'<code>C(t) = [B₀ · q + K · ΔP] · a(t) · v(t)</code><br>'+U.cfq+'<code>'+R.tail.toFixed(3)+'</code> · '+U.cfk+'<code>'+R.comp.toFixed(2)+' M€</code> (P(A∩B) : '+R.pInd.toFixed(3)+' → '+(st.on.compound?R.pDep:R.pInd).toFixed(3)+')<br>'+U.cfa+'</div>';
+    '<strong>'+U.dNp+'</strong> ' + T.np.map(x => x[0].toLowerCase()).join(', ') + '.',
+    '<strong>'+U.dDisp+'</strong> ' + U.dDispT];
+  if (st.on.tail) items.push('<strong>'+U.dTr+'</strong> ' + U.dTrT(Math.round(st.p.c)));
+  items.push('<strong>'+U.dOut+'</strong> ' + U.dOutT);
+  cx$('cx-decl').innerHTML = items.map(x => '<li>'+x+'</li>').join('');
+  let h = '<div class="cx-calc-f"><code>'+U.cf+'</code><br>q = <code>'+R.q.toFixed(4)+'</code> (R = '+R.R.toFixed(4)+') · K·ΔP = <code>'+R.comp.toFixed(3)+' M€</code> · M_ref = <code>'+R.Mref.toFixed(4)+'</code>'+(R.L ? ' (τ = −'+R.L+')' : '')+'</div>';
   h += '<table class="cx-ct"><thead><tr>'+U.th.map(x => '<th>'+x+'</th>').join('')+'</tr></thead><tbody>';
-  R.rows.forEach(r => { h += '<tr><td>'+r.t+'</td><td>'+r.a.toFixed(3)+'</td><td>'+r.v.toFixed(3)+'</td><td>'+b.B0.toFixed(1)+'</td><td>'+r.c.toFixed(1)+'</td><td>'+r.cum.toFixed(0)+'</td></tr>'; });
+  R.rows.forEach(r => { h += '<tr><td>'+r.t+'</td><td>'+r.I.toFixed(3)+'</td><td>'+r.w.toFixed(4)+'</td><td>'+r.a.toFixed(4)+'</td><td>'+r.m.toFixed(4)+'</td><td>'+r.v.toFixed(4)+'</td><td>'+b.B0.toFixed(1)+'</td><td>'+r.c.toFixed(2)+'</td><td>'+r.cum.toFixed(1)+'</td></tr>'; });
   cx$('cx-calc').innerHTML = h + '</tbody></table>';
 }
 
 function openCalc(sysId){
   if (sysId && CX.st[sysId]) CX.sys = sysId;
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-calc').classList.add('active');
-  document.getElementById('crumb-home').classList.remove('active');
-  const ci = document.getElementById('crumb-inst');
-  ci.textContent = CX_UI[cxL()].crumb + ' · ' + cxSys()[cxL()].name; ci.style.display = 'inline';
-  document.getElementById('sep-inst').style.display = 'inline';
-  cxBuild();
-  const c = document.querySelector('#view-calc .cx-wrap'); if (c) c.scrollTop = 0;
+  cx$('view-calc').classList.add('active'); cx$('crumb-home').classList.remove('active');
+  const ci = cx$('crumb-inst'); ci.textContent = CX_UI[cxL()].crumb + ' · ' + cxSys()[cxL()].name; ci.style.display = 'inline';
+  cx$('sep-inst').style.display = 'inline';
+  cxBuild(); const c = document.querySelector('#view-calc .cx-wrap'); if (c) c.scrollTop = 0;
 }
 function cxRefresh(){
-  if (!document.getElementById('cx-ops')) return;
-  cxBuild();
-  if (document.getElementById('view-calc').classList.contains('active'))
-    document.getElementById('crumb-inst').textContent = CX_UI[cxL()].crumb + ' · ' + cxSys()[cxL()].name;
+  if (!cx$('cx-ops')) return; cxBuild();
+  if (cx$('view-calc').classList.contains('active')) cx$('crumb-inst').textContent = CX_UI[cxL()].crumb + ' · ' + cxSys()[cxL()].name;
 }
 
 
