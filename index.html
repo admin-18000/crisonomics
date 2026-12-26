@@ -729,7 +729,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
 .cx-exp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
 .cx-exp button{font-family:inherit;font-size:12px;background:var(--mo);color:#fff;border:none;border-radius:3px;padding:8px 14px;cursor:pointer}
 .cx-exp button:hover{filter:brightness(1.1)}
-.cx-exp button:disabled{opacity:.6;cursor:wait}
+.cx-exp button:disabled{opacity:.45;cursor:not-allowed}
 .cx-exp span{font-size:11px;color:var(--t2)}
 .cx-kpi.disp .v{color:var(--th);font-size:20px}
 .cx-np{margin-top:26px;background:var(--panel);border:1px solid var(--bord);border-left:3px solid var(--t3);border-radius:3px;padding:16px 20px}
@@ -4050,7 +4050,7 @@ const CX_UI = {
        dOut:'Hors du cadre :', dOutT:'incertitude sur les paramètres eux-mêmes ; couplages avec les autres systèmes (polycrise).',
        th:['t','I(t)','w(t)','a(t)','M(t)/M_ref','V(t)','Coût standard','Coût morpho-adapté','Cumul'],
        cf:'C(t) = (B₀·q + K·ΔP) · M(t)/M_ref · V(t)', open:'Calculateur',
-       exp:'⬇ Exporter ma simulation en Excel', expBusy:'Préparation du fichier…', expNote:'Le classeur reprend exactement ces équations et vos réglages actuels ; il se recalcule à l\u2019ouverture.', expOk:'Fichier téléchargé. À l\u2019ouverture, Excel recalcule tous les résultats.', expErr:'Export impossible depuis cette page' },
+       exp:'⬇ Exporter ma simulation en Excel', expBusy:'Préparation du fichier…', expNote:'Le classeur reprend exactement ces équations et vos réglages actuels ; il se recalcule à l\u2019ouverture.', expOk:'Fichier téléchargé. À l\u2019ouverture, Excel recalcule tous les résultats.', expErr:'L\u2019export n\u2019a pas abouti. Réessayez dans un instant.', expNA:'Le classeur Excel de ce système n\u2019est pas encore disponible en téléchargement.' },
   en:{ crumb:'Factor N calculator', title:'From standard cost to morpho-adapted cost, operator by operator',
        lede:'The standard cost assumes a frozen generator, with no threshold, a light tail, no dependence and no memory. For each relevant property of the generator, switch from the <em>dysmorphic operator</em> to the <em>morpho-adapted operator</em>: the formula changes, then the cost. Factor N builds up before your eyes.',
        warn:'Illustrative default parameters, not calibrated on a real portfolio.',
@@ -4076,7 +4076,7 @@ const CX_UI = {
        dOut:'Outside the scope:', dOutT:'uncertainty on the parameters themselves; couplings with other systems (polycrisis).',
        th:['t','I(t)','w(t)','a(t)','M(t)/M_ref','V(t)','Standard cost','Morpho-adapted cost','Cumulative'],
        cf:'C(t) = (B₀·q + K·ΔP) · M(t)/M_ref · V(t)', open:'Calculator',
-       exp:'⬇ Export my simulation to Excel', expBusy:'Preparing the file…', expNote:'The workbook uses exactly these equations and your current settings; it recalculates on opening. Labels are in French.', expOk:'File downloaded. Excel recalculates all results on opening.', expErr:'Export not available from this page' }
+       exp:'⬇ Export my simulation to Excel', expBusy:'Preparing the file…', expNote:'The workbook uses exactly these equations and your current settings; it recalculates on opening. Labels are in French.', expOk:'File downloaded. Excel recalculates all results on opening.', expErr:'The export did not complete. Please try again in a moment.', expNA:'The Excel workbook for this system is not yet available for download.' }
 };
 
 // ---------- état ----------
@@ -4251,7 +4251,7 @@ function cxBuild(){
   cx$('cx-np-h').textContent = U.np; cx$('cx-np-q').textContent = U.npq;
   cx$('cx-np').innerHTML = T.np.map(x => '<li><strong>'+x[0]+'</strong> — '+x[1]+'</li>').join('');
   cx$('cx-decl-h').textContent = U.decl; cx$('cx-calc-s').textContent = U.calc;
-  if (cx$('cx-exp-btn')){ cx$('cx-exp-btn').textContent = U.exp; cx$('cx-exp-note').textContent = U.expNote; }
+  if (cx$('cx-exp-btn')){ cx$('cx-exp-btn').textContent = U.exp; cxExpState(); if (cx$('view-calc').classList.contains('active')) cxCheckExport(); }
   cxUpdate();
 }
 function cxSelect(id){ CX.sys = id; cxBuild(); const c = document.querySelector('#view-calc .cx-wrap'); if (c) c.scrollTop = 0;
@@ -4323,7 +4323,8 @@ async function cxExport(){
   const old = btn.textContent; btn.disabled = true; btn.textContent = U.expBusy;
   try {
     if (typeof JSZip === 'undefined') throw new Error('JSZip');
-    const res = await fetch(X.file); if (!res.ok) throw new Error('HTTP ' + res.status);
+    const res = await fetch(X.file, {cache:'no-cache'});
+    if (!res.ok){ CX_XOK[S.id] = false; console.info('[CRISOnomics] Export : ' + X.file + ' introuvable (HTTP ' + res.status + '). Déposez le fichier à la racine du site, à côté de index.html.'); cxExpState(); return; }
     const zip = await JSZip.loadAsync(await res.arrayBuffer());
     const dp = new DOMParser();
     const wbx = dp.parseFromString(await zip.file('xl/workbook.xml').async('string'), 'application/xml');
@@ -4353,8 +4354,28 @@ async function cxExport(){
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
     note.textContent = U.expOk;
   } catch (e) {
-    note.textContent = U.expErr + ' (' + e.message + ')';
-  } finally { btn.disabled = false; btn.textContent = old; }
+    console.warn('[CRISOnomics] Export : échec de la génération du classeur', e);
+    note.textContent = U.expErr;
+  } finally { btn.textContent = old; cxExpState(true); }
+}
+// Disponibilité du classeur : vérifiée une fois par système, bouton grisé s'il n'est pas en ligne
+const CX_XOK = {};
+function cxExpState(keepNote){
+  const btn = cx$('cx-exp-btn'), note = cx$('cx-exp-note'); if (!btn) return;
+  const U = CX_UI[cxL()], ok = CX_XOK[cxSys().id];
+  btn.disabled = ok === false;
+  btn.title = ok === false ? U.expNA : '';
+  if (ok === false) note.textContent = U.expNA; else if (!keepNote) note.textContent = U.expNote;
+}
+function cxCheckExport(){
+  const id = cxSys().id, X = CX_XLSX[id];
+  if (location.protocol === 'file:'){ CX_XOK[id] = false; cxExpState(); return; }
+  if (id in CX_XOK){ cxExpState(); return; }
+  fetch(X.file, {method:'HEAD', cache:'no-cache'}).then(r => {
+    CX_XOK[id] = r.ok;
+    if (!r.ok) console.info('[CRISOnomics] Export : ' + X.file + ' introuvable (HTTP ' + r.status + '). Déposez le fichier à la racine du site, à côté de index.html.');
+    if (cxSys().id === id) cxExpState();
+  }).catch(err => { CX_XOK[id] = false; console.info('[CRISOnomics] Export : vérification impossible', err); if (cxSys().id === id) cxExpState(); });
 }
 
 
