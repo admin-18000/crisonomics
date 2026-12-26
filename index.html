@@ -556,6 +556,75 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 .crisopw-err{color:#E85D3C;font-size:11px;margin-top:10px;min-height:14px;visibility:hidden}
 .crisopw-err.show{visibility:visible}
 </style>
+
+<style>
+/* ========= Matrices de morpho-adaptation ========= */
+#view-matrices{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--bg)}
+#view-matrices.active{display:grid}
+.mx-pre{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+.mx-pre div{background:var(--panel);border:1px solid var(--bord);border-radius:3px;padding:14px 16px;font-size:12px;line-height:1.6;color:var(--t2)}
+.mx-pre strong{color:var(--t1);font-weight:500}
+.mx-pre em{color:var(--r2);font-style:normal;font-weight:500}
+.mx-map{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:30px}
+.mx-map button{font-family:inherit;background:var(--elev);border:1px solid var(--bord);border-radius:3px;padding:10px 6px;cursor:pointer;color:var(--t2);font-size:10.5px;line-height:1.35;text-align:center;transition:.15s}
+.mx-map button b{display:block;font-family:'Roboto Mono',monospace;color:var(--r2);font-size:11px;margin-bottom:3px;font-weight:500}
+.mx-map button:hover{border-color:var(--r2);color:var(--t1)}
+.mx-fam{margin-bottom:26px}
+.mx-fam-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.mx-fam-n{background:var(--r2);color:#fff;min-width:26px;height:22px;padding:0 6px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-family:'Roboto Mono',monospace;font-size:10px;align-self:center}
+.mx-fam-t{font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:var(--t1);font-weight:500}
+.mx-fam-q{font-size:12px;color:var(--t2);font-style:italic}
+.mx-m{background:var(--elev);border:1px solid var(--bord);border-radius:3px;margin-bottom:6px;transition:border-color .15s}
+.mx-m[open]{border-color:var(--r2)}
+.mx-m summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:38px minmax(180px,300px) 1fr auto 14px;gap:14px;align-items:center;padding:12px 16px}
+.mx-m summary::-webkit-details-marker{display:none}
+.mx-m summary::after{content:"▸";color:var(--r2);font-size:11px;transition:transform .2s;justify-self:end}
+.mx-m[open] summary::after{transform:rotate(90deg)}
+.mx-id{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--r2);font-weight:500}
+.mx-t{font-size:13px;color:var(--t1);font-weight:500;line-height:1.3}
+.mx-q{font-size:11.5px;color:var(--t2);line-height:1.45}
+.mx-c{font-size:10px;color:var(--t2);font-family:'Roboto Mono',monospace;white-space:nowrap}
+.mx-tbl-wrap{padding:0 16px 16px;overflow-x:auto}
+.mx-tbl{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5;min-width:640px}
+.mx-tbl thead th{font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:500;color:var(--t2);text-align:left;padding:8px 10px;border-bottom:1px solid var(--bord)}
+.mx-tbl thead th.mx-hm{color:var(--mo)}
+.mx-tbl thead th.mx-hd{color:var(--dy)}
+.mx-tbl tbody th{font-weight:500;color:var(--t1);text-align:left;vertical-align:top;padding:9px 10px;width:22%;border-bottom:1px solid var(--bord)}
+.mx-tbl td{vertical-align:top;padding:9px 10px;color:var(--t2);border-bottom:1px solid var(--bord);width:39%}
+.mx-tbl td.mx-cm{border-left:2px solid var(--mo)}
+.mx-tbl td.mx-cd{border-left:2px solid var(--dy)}
+.mx-tbl tbody tr:last-child th,.mx-tbl tbody tr:last-child td{border-bottom:none}
+.mx-em{display:inline-block;margin-left:6px;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--th);border:1px solid var(--th);border-radius:2px;padding:1px 4px;font-weight:500;vertical-align:1px}
+.mx-cross{display:flex;justify-content:flex-start;margin:22px 0 4px}
+.mx-cross button{font-family:inherit;font-size:11.5px;background:transparent;color:var(--r2);border:1px solid var(--r2);border-radius:3px;padding:8px 14px;cursor:pointer;transition:.15s}
+.mx-cross button:hover{background:var(--r2);color:#fff}
+@media (max-width:960px){.mx-pre{grid-template-columns:1fr}.mx-map{grid-template-columns:repeat(4,1fr)}.mx-m summary{grid-template-columns:34px 1fr 14px}.mx-q,.mx-c{display:none}}
+</style>
+
+<style>
+/* ========= Correctifs mobile ========= */
+body{grid-template-columns:minmax(0,1fr)}
+header,main,footer{min-width:0}
+@media (max-width:760px){
+  header{grid-template-columns:1fr auto;grid-template-areas:"brand actions" "nav nav";gap:8px 10px;padding:10px 12px}
+  header .brand{grid-area:brand;min-width:0}
+  header .actions{grid-area:actions;flex-wrap:wrap;justify-content:flex-end}
+  header .nav{grid-area:nav;justify-content:flex-start;gap:8px;flex-wrap:wrap;border-top:1px solid var(--bord);padding-top:6px}
+  .brand h1{font-size:14px;line-height:1.25}
+  .brand .sub{display:none}
+  .actions .btn{padding:6px 8px}
+  footer{grid-template-columns:1fr;text-align:center;gap:4px;padding:8px 12px}
+  #view-home{padding:20px 14px}
+  .ps-wrap{padding:24px 14px 48px}
+  .ps-title{font-size:23px}
+  .instances{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .mx-map{grid-template-columns:repeat(2,1fr)}
+  .theorem-box{padding:16px 14px}
+  .theorem-box .formula{font-size:18px}
+}
+</style>
 </head>
 <body>
 <div id="crisopw-ovl">
@@ -654,8 +723,9 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
       <div class="inst-card" onclick="openRegime()" style="border-color:var(--th)"><span class="ico">⏱</span><div class="cat" data-i18n="card.regime.cat">Diagnostic présent</div><div class="n" data-i18n="card.regime.n">Régime déjà là</div><div class="desc" data-i18n="card.regime.d">Dette prudentielle cachée — même mécanisme sur climat et cyber.</div><div class="props" data-i18n-html="card.regime.p">Dette cachée<br>cas documentés</div></div>
       <div class="inst-card" onclick="openEcart()" style="border-color:var(--dy)"><span class="ico">⇅</span><div class="cat" data-i18n="card.ecart.cat">Écart structurel</div><div class="n" data-i18n="card.ecart.n">Facteur N</div><div class="desc" data-i18n="card.ecart.d">Le coût morpho-adapté est de l'ordre de N fois le coût standard. Pas une marge, un facteur.</div><div class="props" data-i18n-html="card.ecart.p">C_filial ≈ N × C_standard<br>N &gt; 1 structurellement</div></div>
       <div class="inst-card" onclick="openPrincipe()" style="border-color:var(--r2)"><span class="ico">⚖</span><div class="cat" data-i18n="card.principe.cat">Principe de méthode</div><div class="n" data-i18n="card.principe.n">Sincérité de coûtenance</div><div class="desc" data-i18n="card.principe.d">Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Six déclarations conditionnent la sincérité.</div><div class="props" data-i18n-html="card.principe.p">Ni sous-estimer<br>ni surestimer</div></div>
+      <div class="inst-card" onclick="openMatrices()" style="border-color:var(--mo)"><span class="ico">▦</span><div class="cat" data-i18n="card.matrices.cat">Outillage du théorème</div><div class="n" data-i18n="card.matrices.n">Matrices de morpho-adaptation</div><div class="desc" data-i18n="card.matrices.d">Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.</div><div class="props" data-i18n-html="card.matrices.p">8 matrices · 55 propriétés<br>morpho-adapté ↔ dysmorphique</div></div>
     </div>
-    <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit) et cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème.</div>
+    <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, et deux <strong>compléments de méthode</strong> : le Principe de sincérité et les Matrices de morpho-adaptation.</div>
   </div>
 </div>
 
@@ -1121,7 +1191,35 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
       </div>
     </div>
 
+    <div class="mx-cross"><button onclick="openMatrices()" data-i18n="ps.tomx">→ Matrices de morpho-adaptation : avec quels outils représenter</button></div>
 
+
+  </div>
+</div>
+
+<!-- MATRICES DE MORPHO-ADAPTATION -->
+<div class="view" id="view-matrices">
+  <div class="ps-wrap">
+    <div class="ps-eyebrow" data-i18n="mx.eyebrow">Outillage du théorème · complément au Principe de sincérité</div>
+    <h2 class="ps-title" data-i18n="mx.title">Matrices de morpho-adaptation</h2>
+    <p class="ps-lede" data-i18n="mx.lede">Le Théorème dit <em>ce qui doit être représenté</em>. Le Principe de sincérité dit <em>ce qui doit être déclaré</em>. Les matrices disent <em>avec quels outils</em> on peut le représenter — et lesquels le perdent.</p>
+
+    <div class="ps-enonce" data-i18n="mx.enonce"><strong>Lecture.</strong> Dès que l'on pose C(t) = F[X(t)], chaque lieu où le modélisateur fait un choix mathématique appelle sa matrice. Pour chaque propriété, la matrice met en regard l'<span class="ps-accent">outil morpho-adapté</span>, qui préserve la propriété dans le chiffre, et l'<span class="ps-accent">outil dysmorphique</span>, qui la perd.</div>
+
+    <div class="mx-pre">
+      <div data-i18n="mx.pre1"><strong>Le dysmorphique n'est pas une erreur.</strong> C'est l'outil par défaut — enseigné, codé dans les plateformes, admis par la pratique. Il convient quand la propriété est absente ou négligeable. Il devient dysmorphique <em>quand la propriété est présente</em> dans le générateur et qu'on le mobilise quand même.</div>
+      <div data-i18n="mx.pre2"><strong>Le conventionnel est hors matrice.</strong> Les choix fixés par convention humaine — normes comptables, règles prudentielles, seuils réglementaires — ne figurent pas ici. Les matrices ne recensent que les propriétés du système et de sa mesure.</div>
+      <div data-i18n="mx.pre3"><strong>Outillage émergent.</strong> Certaines cellules n'ont pas encore de cadre consolidé (polycrise, incertitude radicale, domaine de validité, performativité). Elles sont signalées comme telles plutôt que refermées prématurément.</div>
+    </div>
+
+    <div class="mx-map" id="mx-map"></div>
+    <div id="mx-root"></div>
+
+    <div class="ps-articulation" data-i18n="mx.art"><strong>Articulation.</strong> Les trois familles suivent la triade objet / connaissance / action. <em>Ontologique</em> (M1–M3) : les propriétés de ce que le modèle manipule. <em>Épistémique</em> (M4–M6) : les propriétés de la relation entre le modèle et ce qu'il représente — la M6 est l'outillage du Principe de sincérité. <em>Pragmatique</em> (M7–M8) : les propriétés de l'usage du modèle dans le monde.</div>
+
+    <div class="ps-note" data-i18n="mx.note">Les matrices sont une carte des lieux de choix, non une encyclopédie close. Elles se densifient par système cible (bâti, infrastructures, écosystèmes, santé, chaînes logistiques). Un outil cité n'est morpho-adapté que s'il est calibrable sur les données disponibles : la disponibilité d'un opérateur ne vaut pas son estimation.</div>
+
+    <div class="mx-cross"><button onclick="openPrincipe()" data-i18n="mx.back">← Principe de sincérité de coûtenance</button></div>
   </div>
 </div>
 
@@ -1963,6 +2061,7 @@ function openPolycrise() {
   document.getElementById('view-boucle').classList.remove('active');
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
+  document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-polycrise').classList.add('active');
   document.getElementById('crumb-home').classList.remove('active');
@@ -2075,6 +2174,7 @@ function openRecits() {
   document.getElementById('view-boucle').classList.remove('active');
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
+  document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-recits').classList.add('active');
   document.getElementById('crumb-home').classList.remove('active');
@@ -2138,6 +2238,7 @@ function openBoucle() {
   document.getElementById('view-recits').classList.remove('active');
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
+  document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-boucle').classList.add('active');
   document.getElementById('crumb-home').classList.remove('active');
@@ -2188,6 +2289,7 @@ function openRegime() {
   document.getElementById('view-recits').classList.remove('active');
   document.getElementById('view-boucle').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
+  document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-regime').classList.add('active');
   document.getElementById('crumb-home').classList.remove('active');
@@ -2206,6 +2308,7 @@ function openEcart() {
   document.getElementById('view-boucle').classList.remove('active');
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.add('active');
+  document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('crumb-home').classList.remove('active');
   document.getElementById('crumb-inst').textContent = 'Écart structurel';
   document.getElementById('crumb-inst').style.display = 'inline';
@@ -2220,6 +2323,7 @@ function openPrincipe() {
   document.getElementById('view-boucle').classList.remove('active');
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
+  document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.add('active');
   document.getElementById('crumb-home').classList.remove('active');
   document.getElementById('crumb-inst').textContent = 'Principe de sincérité';
@@ -2278,6 +2382,7 @@ function goHome() {
   document.getElementById('view-boucle').classList.remove('active');
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
+  document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('crumb-home').classList.add('active');
   document.getElementById('crumb-inst').style.display = 'none';
@@ -2315,6 +2420,7 @@ function openInstance(id) {
   document.getElementById('view-boucle').classList.remove('active');
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
+  document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-instance').classList.add('active');
 
@@ -2534,7 +2640,7 @@ const I18N = {
     'card.principe.cat': 'Principe de méthode',
     'card.principe.n': 'Sincérité de coûtenance',
     'card.principe.d': "Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Six déclarations conditionnent la sincérité.",
-    'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit) et cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème.',
+    'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, et deux <strong>compléments de méthode</strong> : le Principe de sincérité et les Matrices de morpho-adaptation.',
     // Demo prompt
     'prompt.text': '<b>Démo guidée</b> — parcourt les 10 vues en ~2 minutes. Démarrage automatique dans <span id="demo-countdown">10</span>s, ou explorez librement ci-dessous.',
     'prompt.cancel': 'Annuler',
@@ -2730,6 +2836,21 @@ const I18N = {
     'ps.d6.d': "Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050 ? Un chiffre n'a de sens que rapporté à son scénario.",
     'ps.art': "<strong>Articulation avec le théorème.</strong> Le <strong>Théorème de Filiation Naturelle</strong> est <em>ontologique</em> : il dit que le coût hérite de la forme du système générateur. Le <strong>Principe de sincérité de coûtenance</strong> est <em>épistémique</em> : il dit que toute publication d'un coût doit déclarer la généalogie méthodologique qui l'a produite. Les deux ensemble forment une discipline de <strong>coûtenance</strong> : ce qui doit être représenté, et ce qui doit être déclaré de ce que l'on représente.",
     'ps.note': "Une déclaration manquante parmi les six suffit à placer le chiffre hors du cadre de sincérité ici défini, indépendamment de la rigueur statistique du calcul qui l'a produit. Un chiffre sans généalogie méthodologique reste évaluable, mais pas tenu pour sincère au sens de la <strong>coûtenance</strong> : l'écart entre ce que le chiffre présente et ce que sa méthode voit effectivement reste à la charge de celui qui le publie.",
+    'card.matrices.cat': 'Outillage du théorème',
+    'card.matrices.n': 'Matrices de morpho-adaptation',
+    'card.matrices.d': "Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.",
+    'card.matrices.p': '8 matrices · 55 propriétés<br>morpho-adapté ↔ dysmorphique',
+    'ps.tomx': '→ Matrices de morpho-adaptation : avec quels outils représenter',
+    'mx.eyebrow': 'Outillage du théorème · complément au Principe de sincérité',
+    'mx.title': 'Matrices de morpho-adaptation',
+    'mx.lede': "Le Théorème dit <em>ce qui doit être représenté</em>. Le Principe de sincérité dit <em>ce qui doit être déclaré</em>. Les matrices disent <em>avec quels outils</em> on peut le représenter — et lesquels le perdent.",
+    'mx.enonce': "<strong>Lecture.</strong> Dès que l'on pose C(t) = F[X(t)], chaque lieu où le modélisateur fait un choix mathématique appelle sa matrice. Pour chaque propriété, la matrice met en regard l'<span class=\"ps-accent\">outil morpho-adapté</span>, qui préserve la propriété dans le chiffre, et l'<span class=\"ps-accent\">outil dysmorphique</span>, qui la perd.",
+    'mx.pre1': "<strong>Le dysmorphique n'est pas une erreur.</strong> C'est l'outil par défaut — enseigné, codé dans les plateformes, admis par la pratique. Il convient quand la propriété est absente ou négligeable. Il devient dysmorphique <em>quand la propriété est présente</em> dans le générateur et qu'on le mobilise quand même.",
+    'mx.pre2': "<strong>Le conventionnel est hors matrice.</strong> Les choix fixés par convention humaine — normes comptables, règles prudentielles, seuils réglementaires — ne figurent pas ici. Les matrices ne recensent que les propriétés du système et de sa mesure.",
+    'mx.pre3': "<strong>Outillage émergent.</strong> Certaines cellules n'ont pas encore de cadre consolidé (polycrise, incertitude radicale, domaine de validité, performativité). Elles sont signalées comme telles plutôt que refermées prématurément.",
+    'mx.art': "<strong>Articulation.</strong> Les trois familles suivent la triade objet / connaissance / action. <em>Ontologique</em> (M1–M3) : les propriétés de ce que le modèle manipule. <em>Épistémique</em> (M4–M6) : les propriétés de la relation entre le modèle et ce qu'il représente — la M6 est l'outillage du Principe de sincérité. <em>Pragmatique</em> (M7–M8) : les propriétés de l'usage du modèle dans le monde.",
+    'mx.note': "Les matrices sont une carte des lieux de choix, non une encyclopédie close. Elles se densifient par système cible (bâti, infrastructures, écosystèmes, santé, chaînes logistiques). Un outil cité n'est morpho-adapté que s'il est calibrable sur les données disponibles : la disponibilité d'un opérateur ne vaut pas son estimation.",
+    'mx.back': '← Principe de sincérité de coûtenance',
     // === New additions (FR) ===
     'hero.lead': 'Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés structurelles pertinentes du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur trois substrats naturels — et sur leur couplage polycrise.',
     'theorem.desc': 'où <strong>F</strong> est un opérateur de filiation dont la forme est <em>morpho-adaptée</em> au générateur X(t) — c\'est-à-dire dont la morphologie mathématique préserve <strong>l\'ensemble</strong> des propriétés dynamiques du système naturel producteur. Un modèle qui trahit cette filiation sur une ou plusieurs propriétés est <strong style="color:var(--dy)">dysmorphique</strong>.',
@@ -2906,7 +3027,7 @@ const I18N = {
     'card.principe.cat': 'Principle of method',
     'card.principe.n': 'Costing Sincerity',
     'card.principe.d': 'A figure is sincere if it neither understates costs nor overstates coverages. Six declarations condition sincerity.',
-    'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit) and five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach.',
+    'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit), five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach, and two <strong>method complements</strong>: the Sincerity Principle and the Morpho-adaptation matrices.',
     // Demo prompt
     'prompt.text': '<b>Guided demo</b> — walks through the 10 views in ~2 minutes. Auto-starts in <span id="demo-countdown">10</span>s, or explore freely below.',
     'prompt.cancel': 'Cancel',
@@ -3091,6 +3212,21 @@ const I18N = {
     'ps.d6.d': 'Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050? A figure has meaning only relative to its scenario.',
     'ps.art': "<strong>Articulation with the theorem.</strong> The <strong>Natural Filiation Theorem</strong> is <em>ontological</em>: it states that cost inherits the form of the generating system. The <strong>Costing Sincerity Principle</strong> is <em>epistemic</em>: it states that any publication of a cost must declare the methodological lineage that produced it. Together they form a discipline of <strong>costing</strong>: what must be represented, and what must be declared about what is represented.",
     'ps.note': "A single missing declaration among the six is enough to place the figure outside the sincerity framework defined here, independently of the statistical rigor of the calculation that produced it. A figure without methodological lineage remains evaluable, but is not held as sincere in the sense of <strong>costing</strong>: the gap between what the figure presents and what its method actually sees remains the responsibility of the one who publishes it.",
+    'card.matrices.cat': 'Theorem toolset',
+    'card.matrices.n': 'Morpho-adaptation matrices',
+    'card.matrices.d': 'For each property of the generating system, the mathematical tool that preserves it and the one that loses it. Eight matrices, three families.',
+    'card.matrices.p': '8 matrices · 55 properties<br>morpho-adapted ↔ dysmorphic',
+    'ps.tomx': '→ Morpho-adaptation matrices: which tools to represent with',
+    'mx.eyebrow': 'Theorem toolset · complement to the Sincerity Principle',
+    'mx.title': 'Morpho-adaptation matrices',
+    'mx.lede': 'The Theorem states <em>what must be represented</em>. The Sincerity Principle states <em>what must be declared</em>. The matrices state <em>with which tools</em> it can be represented — and which tools lose it.',
+    'mx.enonce': "<strong>Reading.</strong> Once C(t) = F[X(t)] is posed, every place where the modeller makes a mathematical choice calls for its matrix. For each property, the matrix sets the <span class=\"ps-accent\">morpho-adapted tool</span>, which preserves the property in the figure, against the <span class=\"ps-accent\">dysmorphic tool</span>, which loses it.",
+    'mx.pre1': "<strong>Dysmorphic is not an error.</strong> It is the default tool — taught, coded into platforms, accepted by practice. It fits when the property is absent or negligible. It becomes dysmorphic <em>when the property is present</em> in the generator and is used anyway.",
+    'mx.pre2': '<strong>The conventional lies outside the matrices.</strong> Choices fixed by human convention — accounting standards, prudential rules, regulatory thresholds — do not appear here. The matrices only list properties of the system and of its measurement.',
+    'mx.pre3': '<strong>Emerging toolset.</strong> Some cells do not yet have a consolidated framework (polycrisis, radical uncertainty, domain of validity, performativity). They are flagged as such rather than closed prematurely.',
+    'mx.art': '<strong>Articulation.</strong> The three families follow the object / knowledge / action triad. <em>Ontological</em> (M1–M3): properties of what the model handles. <em>Epistemic</em> (M4–M6): properties of the relation between the model and what it represents — M6 is the toolset of the Sincerity Principle. <em>Pragmatic</em> (M7–M8): properties of the model\'s use in the world.',
+    'mx.note': 'The matrices are a map of places of choice, not a closed encyclopaedia. They grow denser per target system (buildings, infrastructure, ecosystems, health, supply chains). A cited tool is morpho-adapted only if it can be calibrated on available data: the availability of an operator is not its estimation.',
+    'mx.back': '← Costing Sincerity Principle',
     // === New additions (EN) ===
     'hero.lead': 'The Natural Filiation Theorem posits that the mathematical representation of cost C(t) must preserve the relevant structural properties of the natural generator X(t). This simulator visually verifies the theorem on three natural substrates — and on their polycrisis coupling.',
     'theorem.desc': 'where <strong>F</strong> is a filiation operator whose form is <em>morpho-adapted</em> to the generator X(t) — i.e. whose mathematical morphology preserves <strong>every</strong> dynamic property of the producing natural system. A model that betrays this filiation on one or more properties is <strong style="color:var(--dy)">dysmorphic</strong>.',
@@ -3223,6 +3359,242 @@ let CURRENT_LANG = 'fr';
 function t(key) { return (I18N[CURRENT_LANG] && I18N[CURRENT_LANG][key]) || (I18N.fr[key] || key); }
 
 
+// ======== Matrices de morpho-adaptation (TFN) ========
+const MX_FAMILIES = [
+  { id:'I',   fr:{t:'Ontologique', q:'De quoi parle le modèle ?'},              en:{t:'Ontological', q:'What does the model talk about?'} },
+  { id:'II',  fr:{t:'Épistémique', q:'Que sait-on, et comment le déclare-t-on ?'}, en:{t:'Epistemic',   q:'What is known, and how is it declared?'} },
+  { id:'III', fr:{t:'Pragmatique', q:'Qu\'en fait-on ?'},                          en:{t:'Pragmatic',   q:'What is done with it?'} }
+];
+
+// e:1 = outillage émergent, non consolidé
+const MX = [
+ { n:1, fam:'I', open:true,
+   fr:{t:'Propriétés du système générateur X(t)', q:'Quelle est la physique, la biologie ou la chimie réelle du système qui produit l\'aléa ?'},
+   en:{t:'Properties of the generating system X(t)', q:'What is the actual physics, biology or chemistry of the system producing the hazard?'},
+   rows:[
+    {fr:['Mémoire longue','Dérivées fractionnaires (Caputo, Atangana-Baleanu, noyau de Mittag-Leffler), mouvement brownien fractionnaire (H ≠ ½), ARFIMA','AR(1), chaînes de Markov, bruit blanc, brownien standard, ARMA de faible ordre'],
+     en:['Long memory','Fractional derivatives (Caputo, Atangana-Baleanu, Mittag-Leffler kernel), fractional Brownian motion (H ≠ ½), ARFIMA','AR(1), Markov chains, white noise, standard Brownian motion, low-order ARMA']},
+    {fr:['Hystérèse','Opérateurs de Preisach, Prandtl-Ishlinskii, Duhem ; boucles explicites dans l\'espace d\'état','Fonctions sans mémoire, retour instantané à l\'équilibre, relations linéaires inversibles'],
+     en:['Hysteresis','Preisach, Prandtl-Ishlinskii, Duhem operators; explicit loops in state space','Memoryless functions, instantaneous return to equilibrium, invertible linear relations']},
+    {fr:['Non-stationnarité','EDS non autonomes, Markov-switching, régimes multiples, ruptures structurelles, EVT non stationnaire (paramètres fonction du temps ou de covariables)','Hypothèse i.i.d., stationnarité au sens large, Monte Carlo sur distribution figée'],
+     en:['Non-stationarity','Non-autonomous SDEs, Markov-switching, multiple regimes, structural breaks, non-stationary EVT (parameters as functions of time or covariates)','i.i.d. assumption, wide-sense stationarity, Monte Carlo on a frozen distribution']},
+    {fr:['Queues lourdes','Lois α-stables (Lévy), GEV, Pareto généralisée, théorie des valeurs extrêmes, lois de puissance','Loi normale, log-normale tronquant la queue, VaR gaussienne, moments supposés finis à tous ordres'],
+     en:['Heavy tails','α-stable (Lévy) laws, GEV, generalized Pareto, extreme value theory, power laws','Normal law, tail-truncating log-normal, Gaussian VaR, moments assumed finite at all orders']},
+    {fr:['Seuils et bifurcations','Théorie des catastrophes (Thom), bifurcations (Hopf, fourche, transcritique), signaux précurseurs (ralentissement critique), systèmes multistables','Linéarisation locale, perturbations au premier ordre, modèles lisses sans singularité'],
+     en:['Thresholds and bifurcations','Catastrophe theory (Thom), bifurcations (Hopf, pitchfork, transcritical), early-warning signals (critical slowing down), multistable systems','Local linearization, first-order perturbations, smooth models without singularity']},
+    {fr:['Non-linéarité et chaos','Systèmes dynamiques non linéaires, exposants de Lyapunov, attracteurs étranges, dimension fractale','Superposition linéaire, convolution linéaire, développement de Taylor au premier ordre'],
+     en:['Non-linearity and chaos','Non-linear dynamical systems, Lyapunov exponents, strange attractors, fractal dimension','Linear superposition, linear convolution, first-order Taylor expansion']},
+    {fr:['Instabilité endogène','Dynamique de Minsky, modèles auto-référentiels, modèles multi-agents, cascades auto-renforçantes','Équilibre général, agents atomistiques, chocs supposés exogènes'],
+     en:['Endogenous instability','Minsky dynamics, self-referential models, agent-based models, self-reinforcing cascades','General equilibrium, atomistic agents, shocks assumed exogenous']},
+    {fr:['Irréversibilité','Thermodynamique hors équilibre, production d\'entropie, processus non markoviens, structures dissipatives','Équilibres réversibles, trajectoires symétriques aller-retour'],
+     en:['Irreversibility','Non-equilibrium thermodynamics, entropy production, non-Markovian processes, dissipative structures','Reversible equilibria, symmetric forward-backward trajectories']},
+    {fr:['Rétroactions','Systèmes dynamiques couplés, EDS couplées, boucles de rétroaction formalisées (positives et négatives)','Modèles additifs indépendants, variables exogènes, chaîne causale linéaire'],
+     en:['Feedbacks','Coupled dynamical systems, coupled SDEs, formalized feedback loops (positive and negative)','Independent additive models, exogenous variables, linear causal chain']},
+    {fr:['Délais de propagation','Équations différentielles à retard, fonctions de transfert à retard, noyaux de convolution décalés','Ajustement instantané, réponse synchrone à la cause'],
+     en:['Propagation delays','Delay differential equations, lagged transfer functions, shifted convolution kernels','Instantaneous adjustment, response synchronous with cause']},
+    {fr:['Criticalité auto-organisée','Criticalité auto-organisée (Bak), processus de Hawkes auto-excitants, structures dissipatives (Prigogine)','Paramètre de contrôle uniquement externe, agrégation de parties indépendantes'],
+     en:['Self-organized criticality','Self-organized criticality (Bak), self-exciting Hawkes processes, dissipative structures (Prigogine)','Externally driven control parameter only, aggregation of independent parts']},
+    {fr:['Risque composé','Copules (t, Archimédiennes, vignes), coefficients de dépendance de queue, distance de Mahalanobis, cadre des événements composés (Zscheischler), processus max-stables','Indépendance (produit des marginales), corrélation de Pearson, somme de VaR univariées par péril, sensibilité un-facteur-à-la-fois'],
+     en:['Compound risk','Copulas (t, Archimedean, vines), tail-dependence coefficients, Mahalanobis distance, compound-event framework (Zscheischler), max-stable processes','Independence (product of marginals), Pearson correlation, sum of univariate per-peril VaRs, one-at-a-time sensitivity']},
+    {e:1, fr:['Couplages inter-systèmes (polycrise)','Réseaux multiplexes, défaillances en cascade, systèmes couplés multi-échelles','Silos disciplinaires, agrégation additive, indépendance supposée entre systèmes'],
+     en:['Inter-system coupling (polycrisis)','Multiplex networks, cascading failures, coupled multi-scale systems','Disciplinary silos, additive aggregation, assumed independence between systems']}
+   ]},
+ { n:2, fam:'I',
+   fr:{t:'Propriétés de la fonction de réponse F', q:'Comment le système cible encaisse-t-il ce que le générateur lui envoie ?'},
+   en:{t:'Properties of the response function F', q:'How does the target system absorb what the generator sends it?'},
+   rows:[
+    {fr:['Hormèse, réponse biphasique','Relations dose-réponse biphasiques (en U, en J), zone de tolérance suivie d\'une bascule','Dommage monotone, extrapolation linéaire à faible dose'],
+     en:['Hormesis, biphasic response','Biphasic dose-response relations (U-, J-shaped), tolerance zone followed by a tipping point','Monotonic damage, linear low-dose extrapolation']},
+    {fr:['Seuils de vulnérabilité','Courbes de fragilité par état de dommage, fonctions par paliers','Fonction de dommage lisse unique (quadratique en température)'],
+     en:['Vulnerability thresholds','Fragility curves per damage state, step functions','Single smooth damage function (quadratic in temperature)']},
+    {fr:['Saturation et limites de l\'adaptation','Fonctions sigmoïdes ou logistiques plafonnées, limites souples et dures de l\'adaptation','Efficacité d\'adaptation constante, dommage résiduel proportionnel'],
+     en:['Saturation and limits to adaptation','Capped sigmoid or logistic functions, soft and hard adaptation limits','Constant adaptation efficiency, proportional residual damage']},
+    {fr:['Dépendance à l\'état du récepteur','Dégradation cumulée (processus gamma, règle de Miner), vulnérabilité conditionnelle à l\'historique','Vulnérabilité fixe, indépendante des chocs antérieurs'],
+     en:['Dependence on receptor state','Cumulative degradation (gamma processes, Miner\'s rule), history-conditional vulnerability','Fixed vulnerability, independent of past shocks']},
+    {fr:['Non-additivité des dommages','Fonctions de dommage multivariées à termes d\'interaction','Somme des dommages calculés aléa par aléa'],
+     en:['Non-additivity of damages','Multivariate damage functions with interaction terms','Sum of damages computed hazard by hazard']},
+    {fr:['Apprentissage et adaptation autonome','Vulnérabilité décroissante endogène, courbes d\'apprentissage','Vulnérabilité statique dans le temps'],
+     en:['Learning and autonomous adaptation','Endogenously decreasing vulnerability, learning curves','Vulnerability static over time']}
+   ]},
+ { n:3, fam:'I',
+   fr:{t:'Propriétés de la métrique de coût C(t)', q:'Quelle grandeur représente le dommage, et comment la mesure-t-on ?'},
+   en:{t:'Properties of the cost metric C(t)', q:'Which quantity represents the damage, and how is it measured?'},
+   rows:[
+    {fr:['Mesure de risque en queue','Expected Shortfall (TVaR), mesures spectrales et de distorsion','VaR seule, écart-type'],
+     en:['Tail risk measure','Expected Shortfall (TVaR), spectral and distortion measures','VaR alone, standard deviation']},
+    {fr:['Cohérence et sous-additivité','Mesures de risque cohérentes (Artzner et al.)','Mesures non sous-additives agrégées sous queue lourde'],
+     en:['Coherence and sub-additivity','Coherent risk measures (Artzner et al.)','Non-sub-additive measures aggregated under heavy tails']},
+    {fr:['Actualisation intertemporelle','Taux déclinants (Weitzman), règle de Ramsey sous incertitude, taux éthiques bas (Stern)','Taux constant élevé, actualisation DCF uniforme'],
+     en:['Intertemporal discounting','Declining rates (Weitzman), Ramsey rule under uncertainty, low ethical rates (Stern)','Constant high rate, uniform DCF discounting']},
+    {fr:['Stock et flux','Distinction explicite flux annuel / dette cumulée (passif d\'inaction)','Perte annuelle moyenne seule'],
+     en:['Stock and flow','Explicit distinction between annual flow and cumulative debt (inaction liability)','Average annual loss alone']},
+    {fr:['Non-monétisable','Analyse multicritère, comptes en unités physiques, coûts de restauration','Monétarisation intégrale aux prix de marché'],
+     en:['Non-monetizable','Multi-criteria analysis, physical-unit accounts, restoration costs','Full monetization at market prices']},
+    {fr:['Distribution des coûts','Pondérations d\'équité, fonctions de bien-être social','Agrégation monétaire non pondérée'],
+     en:['Distribution of costs','Equity weighting, social welfare functions','Unweighted monetary aggregation']}
+   ]},
+ { n:4, fam:'II',
+   fr:{t:'Propriétés des données et du calibrage', q:'Ce qu\'on donne au modèle est-il représentatif de ce qu\'il doit prévoir ?'},
+   en:{t:'Properties of data and calibration', q:'Is what the model is fed representative of what it must forecast?'},
+   rows:[
+    {fr:['Représentativité sous dérive','Calibrage conditionnel à des covariables climatiques, EVT non stationnaire','Historique supposé représentatif du futur'],
+     en:['Representativeness under drift','Calibration conditional on climate covariates, non-stationary EVT','History assumed representative of the future']},
+    {fr:['Rareté des extrêmes','Dépassements de seuil (POT), mise en commun régionale, catalogues synthétiques, grands ensembles de simulations','Estimation empirique sur série courte, période de retour extrapolée'],
+     en:['Rarity of extremes','Peaks over threshold (POT), regional pooling, synthetic catalogues, large simulation ensembles','Empirical estimation on a short series, extrapolated return period']},
+    {fr:['Ruptures de série','Tests de rupture (Pettitt, Bai-Perron), homogénéisation','Série brute supposée homogène'],
+     en:['Series breaks','Break tests (Pettitt, Bai-Perron), homogenization','Raw series assumed homogeneous']},
+    {fr:['Données manquantes et censure','Imputation multiple, distinction absence / zéro, modèles de censure et de troncature','Manquant compté comme zéro, imputation par la moyenne'],
+     en:['Missing data and censoring','Multiple imputation, absence vs zero distinction, censoring and truncation models','Missing counted as zero, mean imputation']},
+    {fr:['Biais de déclaration','Correction du sous-signalement, modèles de sélection','Sinistralité déclarée tenue pour sinistralité réelle'],
+     en:['Reporting bias','Under-reporting correction, selection models','Reported losses taken as actual losses']},
+    {fr:['Validation','Validation hors échantillon et hors période, rétro-test sur événements récents','Ajustement évalué sur l\'échantillon d\'apprentissage'],
+     en:['Validation','Out-of-sample and out-of-time validation, back-testing on recent events','Fit assessed on the training sample']}
+   ]},
+ { n:5, fam:'II',
+   fr:{t:'Propriétés de l\'incertitude', q:'Comment représenter ce que l\'on ne sait pas, jusqu\'à l\'inconnaissable ?'},
+   en:{t:'Properties of uncertainty', q:'How is what is not known represented, up to the unknowable?'},
+   rows:[
+    {fr:['Incertitude paramétrique','Inférence bayésienne, intervalles de crédibilité, bootstrap','Estimation ponctuelle'],
+     en:['Parametric uncertainty','Bayesian inference, credible intervals, bootstrap','Point estimate']},
+    {fr:['Incertitude de modèle','Moyenne bayésienne de modèles, ensembles multi-modèles','Modèle unique'],
+     en:['Model uncertainty','Bayesian model averaging, multi-model ensembles','Single model']},
+    {fr:['Ambiguïté','Max-min (Gilboa-Schmeidler), contrôle robuste (Hansen-Sargent), préférences incomplètes (Bewley)','Probabilité unique supposée connue'],
+     en:['Ambiguity','Max-min (Gilboa-Schmeidler), robust control (Hansen-Sargent), incomplete preferences (Bewley)','Single probability assumed known']},
+    {fr:['Croyances non additives','Capacités et intégrale de Choquet (Schmeidler), fonctions de croyance (Dempster-Shafer)','Additivité des probabilités imposée'],
+     en:['Non-additive beliefs','Capacities and Choquet integral (Schmeidler), belief functions (Dempster-Shafer)','Probability additivity imposed']},
+    {fr:['Propagation de l\'incertitude','Monte Carlo emboîté, sensibilité globale (indices de Sobol)','Sensibilité un-facteur-à-la-fois'],
+     en:['Uncertainty propagation','Nested Monte Carlo, global sensitivity (Sobol indices)','One-at-a-time sensitivity']},
+    {e:1, fr:['Incertitude radicale','Typologie connu / inconnu / inconnaissable (Diebold-Doherty-Herring), scénarios exploratoires, décision robuste sous incertitude profonde','Tout traiter comme un risque probabilisable sur un espace d\'états clos'],
+     en:['Radical uncertainty','Known / unknown / unknowable typology (Diebold-Doherty-Herring), exploratory scenarios, robust decision-making under deep uncertainty','Treating everything as probabilizable risk on a closed state space']}
+   ]},
+ { n:6, fam:'II',
+   fr:{t:'Propriétés de la déclaration', q:'Qu\'est-ce que le chiffre doit porter de lui-même pour être audité ? (Principe de sincérité)'},
+   en:{t:'Properties of the declaration', q:'What must the figure carry about itself to be auditable? (Sincerity Principle)'},
+   rows:[
+    {e:1, fr:['Domaine de validité','Indicateur explicite de domaine, bornes d\'extrapolation, détection hors distribution (distance de Mahalanobis)','Chiffre publié sans domaine de validité'],
+     en:['Domain of validity','Explicit domain indicator, extrapolation bounds, out-of-distribution detection (Mahalanobis distance)','Figure published without a domain of validity']},
+    {fr:['Traçabilité des hypothèses','Registre des hypothèses, fiches de modèle, versionnage','Hypothèses implicites dans le code'],
+     en:['Traceability of assumptions','Assumption register, model cards, versioning','Assumptions implicit in the code']},
+    {fr:['Expression de l\'incertitude','Intervalles, quantiles, éventails de trajectoires','Chiffre unique'],
+     en:['Expression of uncertainty','Intervals, quantiles, trajectory fans','Single figure']},
+    {fr:['Explicabilité','Valeurs de Shapley (SHAP), analyses contrefactuelles — explicabilité, distincte du domaine de validité','Boîte noire'],
+     en:['Explainability','Shapley values (SHAP), counterfactual analyses — explainability, distinct from the domain of validity','Black box']},
+    {fr:['Périmètre brut / net','Décomposition explicite brut → net (résilience, assurance, aides publiques)','Net présenté sans décomposition'],
+     en:['Gross / net perimeter','Explicit gross → net breakdown (resilience, insurance, public aid)','Net presented without breakdown']},
+    {fr:['Scénario de référence','Résultats déclinés par scénario (NGFS, SSP)','Chiffre hors scénario'],
+     en:['Reference scenario','Results broken down by scenario (NGFS, SSP)','Figure outside any scenario']}
+   ]},
+ { n:7, fam:'III',
+   fr:{t:'Propriétés de la boucle action → générateur', q:'Comment l\'action informée par le coût transforme-t-elle le générateur ?'},
+   en:{t:'Properties of the action → generator loop', q:'How does cost-informed action transform the generator?'},
+   rows:[
+    {fr:['Endogénéité de l\'action','Systèmes dynamiques avec contrôle, modèles intégrés couplés','Intervention supposée exogène'],
+     en:['Endogeneity of action','Controlled dynamical systems, coupled integrated models','Intervention assumed exogenous']},
+    {fr:['Irréversibilité de la décision','Options réelles (Dixit-Pindyck), valeur de quasi-option (Arrow-Fisher)','VAN statique'],
+     en:['Irreversibility of decision','Real options (Dixit-Pindyck), quasi-option value (Arrow-Fisher)','Static NPV']},
+    {fr:['Constitution des possibles','Trajectoires d\'adaptation dynamiques (DAPP), décision séquentielle avec apprentissage','Arbre de décision sur espace d\'états clos'],
+     en:['Constitution of possibilities','Dynamic adaptive pathways (DAPP), sequential decision with learning','Decision tree on a closed state space']},
+    {fr:['Délais de mise en œuvre','Modèles à délai de déploiement de l\'adaptation','Adaptation supposée instantanée'],
+     en:['Implementation delays','Models with adaptation deployment lags','Adaptation assumed instantaneous']},
+    {fr:['Maladaptation','Analyse de transfert de vulnérabilité, évaluation systémique des effets rebond','Bénéfice local évalué isolément'],
+     en:['Maladaptation','Vulnerability-transfer analysis, systemic assessment of rebound effects','Local benefit assessed in isolation']},
+    {e:1, fr:['Performativité du chiffre','Modèles de réflexivité, analyse performative explicite','Modèle supposé neutre vis-à-vis de ce qu\'il mesure'],
+     en:['Performativity of the figure','Reflexivity models, explicit performative analysis','Model assumed neutral towards what it measures']}
+   ]},
+ { n:8, fam:'III',
+   fr:{t:'Propriétés de l\'agrégation multi-échelles', q:'Comment passer du site au portefeuille, de l\'événement à la dette, sans perdre les propriétés ?'},
+   en:{t:'Properties of multi-scale aggregation', q:'How to move from site to portfolio, from event to debt, without losing the properties?'},
+   rows:[
+    {fr:['Dépendance spatiale','Empreintes événementielles, processus max-stables, copules spatiales','Actifs supposés indépendants'],
+     en:['Spatial dependence','Event footprints, max-stable processes, spatial copulas','Assets assumed independent']},
+    {fr:['Sous-additivité préservée','Expected Shortfall agrégée, allocation d\'Euler','Somme des VaR par site'],
+     en:['Preserved sub-additivity','Aggregated Expected Shortfall, Euler allocation','Sum of per-site VaRs']},
+    {fr:['Agrégation inter-périls','Copules vignes, modèles multi-aléas','Somme des périls modélisés séparément'],
+     en:['Cross-peril aggregation','Vine copulas, multi-hazard models','Sum of separately modelled perils']},
+    {fr:['Agrégation temporelle flux → stock','Cumul avec mémoire, provisionnement du passif','Perte annuelle moyenne × nombre d\'années'],
+     en:['Temporal aggregation flow → stock','Cumulation with memory, liability provisioning','Average annual loss × number of years']},
+    {fr:['Hiérarchie des échelles','Modèles bayésiens hiérarchiques','Moyennage simple'],
+     en:['Hierarchy of scales','Hierarchical Bayesian models','Simple averaging']},
+    {e:1, fr:['Agrégation inter-systèmes','Réseaux multiplexes, propagation en réseau','Silos sommés'],
+     en:['Cross-system aggregation','Multiplex networks, network propagation','Summed silos']}
+   ]}
+];
+
+const MX_UI = {
+  fr:{ colP:'Propriété', colM:'Outil morpho-adapté', colD:'Outil dysmorphique (défaut hérité)',
+       fam:'Famille', mx:'Matrice', props:'propriétés', emerg:'outillage émergent',
+       crumb:'Matrices de morpho-adaptation' },
+  en:{ colP:'Property', colM:'Morpho-adapted tool', colD:'Dysmorphic tool (inherited default)',
+       fam:'Family', mx:'Matrix', props:'properties', emerg:'emerging toolset',
+       crumb:'Morpho-adaptation matrices' }
+};
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderMatrices() {
+  const root = document.getElementById('mx-root');
+  if (!root) return;
+  const L = (CURRENT_LANG === 'en') ? 'en' : 'fr';
+  const U = MX_UI[L];
+  const openState = {};
+  root.querySelectorAll('details.mx-m').forEach(d => { openState[d.dataset.n] = d.open; });
+  let h = '';
+  MX_FAMILIES.forEach(f => {
+    const mats = MX.filter(m => m.fam === f.id);
+    h += '<section class="mx-fam"><div class="mx-fam-h"><span class="mx-fam-n">' + f.id + '</span>' +
+         '<span class="mx-fam-t">' + U.fam + ' ' + esc(f[L].t) + '</span>' +
+         '<span class="mx-fam-q">' + esc(f[L].q) + '</span></div>';
+    mats.forEach(m => {
+      const isOpen = (m.n in openState) ? openState[m.n] : !!m.open;
+      h += '<details class="mx-m" data-n="' + m.n + '"' + (isOpen ? ' open' : '') + '>' +
+           '<summary><span class="mx-id">M' + m.n + '</span>' +
+           '<span class="mx-t">' + esc(m[L].t) + '</span>' +
+           '<span class="mx-q">' + esc(m[L].q) + '</span>' +
+           '<span class="mx-c">' + m.rows.length + ' ' + U.props + '</span></summary>' +
+           '<div class="mx-tbl-wrap"><table class="mx-tbl"><thead><tr>' +
+           '<th>' + U.colP + '</th><th class="mx-hm">' + U.colM + '</th><th class="mx-hd">' + U.colD + '</th>' +
+           '</tr></thead><tbody>';
+      m.rows.forEach(r => {
+        const c = r[L];
+        h += '<tr><th scope="row">' + esc(c[0]) + (r.e ? '<span class="mx-em">' + U.emerg + '</span>' : '') + '</th>' +
+             '<td class="mx-cm">' + esc(c[1]) + '</td><td class="mx-cd">' + esc(c[2]) + '</td></tr>';
+      });
+      h += '</tbody></table></div></details>';
+    });
+    h += '</section>';
+  });
+  root.innerHTML = h;
+}
+
+function openMatrices() {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-matrices').classList.add('active');
+  document.getElementById('crumb-home').classList.remove('active');
+  const ci = document.getElementById('crumb-inst');
+  ci.textContent = MX_UI[(CURRENT_LANG === 'en') ? 'en' : 'fr'].crumb;
+  ci.style.display = 'inline';
+  document.getElementById('sep-inst').style.display = 'inline';
+  renderMatrices();
+  const w = document.querySelector('#view-matrices .ps-wrap');
+  if (w) w.scrollTop = 0;
+}
+
+
+
+function renderMxMap() {
+  const el = document.getElementById('mx-map');
+  if (!el) return;
+  const L = (CURRENT_LANG === 'en') ? 'en' : 'fr';
+  el.innerHTML = MX.map(m => '<button onclick="mxJump(' + m.n + ')"><b>M' + m.n + '</b>' + esc(m[L].t.replace(/^Propriétés (de la |du |des |de l\u2019|de l')?|^Properties of (the )?/,'')) + '</button>').join('');
+}
+function mxJump(n) {
+  const d = document.querySelector('#mx-root details.mx-m[data-n="' + n + '"]');
+  if (!d) return;
+  d.open = true;
+  d.scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.addEventListener('DOMContentLoaded', function(){ try { renderMatrices(); renderMxMap(); } catch(e){} });
+
 function setLang(lang) {
   if (!I18N[lang]) return;
   CURRENT_LANG = lang;
@@ -3232,6 +3604,11 @@ function setLang(lang) {
   document.getElementById('lang-en').classList.toggle('on', lang === 'en');
   applyLang();
   updateVideoSrc(lang);
+  renderMatrices();
+  renderMxMap();
+  if (document.getElementById('view-matrices').classList.contains('active')) {
+    document.getElementById('crumb-inst').textContent = MX_UI[lang].crumb;
+  }
 }
 
 function updateVideoSrc(lang) {
