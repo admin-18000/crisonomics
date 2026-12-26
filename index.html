@@ -3758,9 +3758,10 @@ document.addEventListener('DOMContentLoaded', function(){ try { renderMatrices()
 // Facteur N = Σ C(t) / (B₀·H). Opérateurs de dispersion (hors N) : √(1 + (n−1)·ρ) et H^(Hu − ½).
 
 // ---------- lois de probabilité (médiane normalisée à 1) ----------
-function cxPhi(x){ // fonction de répartition normale
-  const t = 1/(1+0.2316419*Math.abs(x)), y = t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
-  const n = 1 - Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*y; return x >= 0 ? n : 1 - n;
+function cxPhi(x){ // fonction de répartition normale (erfc, Numerical Recipes), erreur relative < 1,2e-7
+  const z = Math.abs(x)/Math.SQRT2, t = 1/(1+0.5*z);
+  const r = t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));
+  return x >= 0 ? 1 - r/2 : r/2;
 }
 function cxPhiInv(p){ // Acklam
   const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
@@ -3778,10 +3779,13 @@ const CX_LAW = {
   pareto:{ Q:(u,g)=>Math.pow(2*(1-u),-1/(g-1)),                            F:(x,g)=>{ const a=g-1, xm=Math.pow(2,-1/a); return x<=xm?0:1-0.5*Math.pow(x,-a); } },
   logn:  { Q:(u,s)=>Math.exp(s*cxPhiInv(u)),                               F:(x,s)=>x<=0?0:cxPhi(Math.log(x)/s) }
 };
-function cxTruncMean(law, par, c){ // E[X | X ≤ c] par intégration de la fonction quantile
-  const L = CX_LAW[law], U = L.F(c, par), N = 6000; let s = 0;
-  for (let i = 0; i < N; i++){ const v=(i+0.5)/N, u=U*(1-Math.pow(1-v,3)), du=3*U*Math.pow(1-v,2)/N; s += Math.min(L.Q(u,par), c)*du; }
-  return s / U;
+function cxTruncMean(law, par, c){ // E[X | X ≤ c], formes exactes (médiane normalisée à 1)
+  if (law === 'exp'){ const l = Math.LN2, F = 1 - Math.exp(-l*c); return (1 - Math.exp(-l*c)*(1 + l*c))/l / F; }
+  if (law === 'gpd'){ const z = par, U = 1 - Math.pow(1 + c*(Math.pow(2,z)-1), -1/z);
+    return ((1 - Math.pow(1-U, 1-z))/(1-z) - U)/(Math.pow(2,z)-1) / U; }
+  if (law === 'pareto'){ const a = par - 1, xm = Math.pow(2, -1/a), F = 1 - Math.pow(xm/c, a);
+    const E = Math.abs(a-1) < 1e-9 ? xm*Math.log(c/xm) : a*Math.pow(xm,a)*(Math.pow(c,1-a) - Math.pow(xm,1-a))/(1-a); return E / F; }
+  const s = par, z = Math.log(c)/s; return Math.exp(s*s/2)*cxPhi(z - s) / cxPhi(z); // log-normale
 }
 const CX_RC = {};
 const cxTailR = (law, par, c) => { const key = law+'|'+par+'|'+c; if (!(key in CX_RC)) CX_RC[key] = cxTruncMean(law, par, c) / cxTruncMean('exp', 0, c); return CX_RC[key]; };
