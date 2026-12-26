@@ -737,6 +737,54 @@ details.cx-calcd[open] summary::before{content:"▾ "}
 .cx-np p{font-size:11.5px;color:var(--t3);margin-bottom:10px}
 .cx-np ul{list-style:none;display:grid;gap:6px;font-size:12px;color:var(--t2)}
 .cx-np li strong{color:var(--t1);font-weight:500}
+.cx-dom{margin-top:12px;padding:10px 14px;border:1px solid var(--dy);border-left:3px solid var(--dy);border-radius:3px;color:var(--dy);font-size:12.5px;line-height:1.5}
+.cx-dist{margin:26px 0 6px;background:var(--panel);border:1px solid var(--bord);border-left:3px solid var(--th);border-radius:3px;padding:16px 20px}
+.cx-dist .cx-sec{margin-top:0}
+.cx-dist .cx-secq b{color:var(--th);font-weight:500}
+.cx-dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.cx-dc{background:var(--elev);border:1px solid var(--bord);border-radius:3px;padding:12px 14px;min-width:0}
+.cx-dc .l{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--t2);margin-bottom:6px}
+.cx-dc .v{font-family:'Roboto Mono',monospace;font-size:20px;color:var(--t1);line-height:1.25}
+.cx-dc .v.w{font-family:inherit;font-size:14px;font-weight:500}
+.cx-dc .s{font-size:11px;color:var(--t3);margin-top:6px;line-height:1.4}
+.cx-dc.g .v{color:var(--mo)}
+.cx-dc.m.bad .v{color:var(--dy)}
+.cx-dc.m.bad .s{color:var(--dy)}
+.cx-dh{font-size:12px;color:var(--th);margin-top:10px}
+.cx-df{font-size:11px;color:var(--t3);margin-top:10px}
+.cx-df code{font-family:'Roboto Mono',monospace;font-size:11px;white-space:normal}
+.ps-grid li.ps-d7{grid-column:1/-1;border-left:3px solid var(--th)}
+.cx-par{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--bord)}
+.cx-par .l{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--t2)}
+.cx-par .cx-sw{display:inline-flex;border:1px solid var(--bord2);border-radius:3px;overflow:hidden}
+.cx-par .cx-sw button{font-family:inherit;font-size:12px;padding:6px 14px;background:transparent;color:var(--t2);border:none;cursor:pointer}
+.cx-par .cx-sw button.act{background:var(--th);color:#111;font-weight:500}
+.cx-par .q{font-size:12px;color:var(--t2);flex:1;min-width:220px}
+.cx-read .cx-dc.wide{grid-column:span 2}
+.cx-dc .s.t{font-size:12px;color:var(--t1);line-height:1.5}
+@media(max-width:760px){.cx-read .cx-dc.wide{grid-column:auto}}
+.cx-pb{margin-top:22px;padding-top:16px;border-top:1px solid var(--bord)}
+.cx-pb h4{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--t1);font-weight:500;margin-bottom:4px}
+.cx-pbq{font-size:11.5px;color:var(--t3);margin-bottom:10px}
+.cx-pbw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cx-pbt{width:100%;border-collapse:collapse;font-size:11.5px;min-width:760px}
+.cx-pbt th{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--t2);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--bord2)}
+.cx-pbt td{padding:6px 8px;color:var(--t2);vertical-align:middle;border-bottom:1px solid transparent}
+.cx-pbt tr.last td{border-bottom:1px solid var(--bord)}
+.cx-pbt td.b{color:var(--t1);font-weight:500;border-bottom:1px solid var(--bord)}
+.cx-pbt td.n{font-family:'Roboto Mono',monospace;white-space:nowrap}
+.cx-pbt td.d{color:var(--t1);font-weight:500;border-bottom:1px solid var(--bord)}
+.cx-pbt .st{display:block;font-size:10px;font-weight:400;margin-top:2px}
+.cx-pbt .st.s0{color:var(--mo)}.cx-pbt .st.s1{color:var(--th)}.cx-pbt .st.s2,.cx-pbt .st.sq{color:var(--dy)}
+.cx-pbbar{vertical-align:middle;margin-left:6px}
+.cx-pbt td .u{display:inline-block;min-width:52px;text-align:right}
+.cx-pbag{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.cx-pbag>div{background:var(--elev);border:1px solid var(--bord);border-radius:3px;padding:10px 14px;opacity:.6}
+.cx-pbag>div.on{opacity:1;border-color:var(--th)}
+.cx-pbag>div:last-child{opacity:1}
+.cx-pbag .l{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--t2);margin-bottom:4px}
+.cx-pbag .v{font-family:'Roboto Mono',monospace;font-size:18px;color:var(--t1)}
+.cx-pbag .s{font-size:11px;color:var(--t3);margin-top:4px}
 .cx-op .cx-hint b{font-family:'Roboto Mono',monospace;color:var(--t1);font-weight:500}
 .cx-ibtn{font-family:inherit;font-size:11px;background:transparent;color:var(--mo);border:1px solid var(--mo);border-radius:3px;padding:6px 12px;cursor:pointer;white-space:nowrap}
 .cx-ibtn:hover{background:var(--mo);color:#fff}
@@ -840,7 +888,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div class="inst-card" onclick="openBoucle()" style="border-color:var(--mo)"><span class="ico">⟲</span><div class="cat" data-i18n="card.boucle.cat">Fermeture causale</div><div class="n" data-i18n="card.boucle.n">Boucle d'action</div><div class="desc" data-i18n="card.boucle.d">L'action informée par le coût rétroagit sur le générateur. Cinq exemples empiriques.</div><div class="props" data-i18n-html="card.boucle.p">C(t) → Action → X(t)<br>théorème étendu</div></div>
       <div class="inst-card" onclick="openRegime()" style="border-color:var(--th)"><span class="ico">⏱</span><div class="cat" data-i18n="card.regime.cat">Diagnostic présent</div><div class="n" data-i18n="card.regime.n">Régime déjà là</div><div class="desc" data-i18n="card.regime.d">Dette prudentielle cachée — même mécanisme sur climat et cyber.</div><div class="props" data-i18n-html="card.regime.p">Dette cachée<br>cas documentés</div></div>
       <div class="inst-card" onclick="openEcart()" style="border-color:var(--dy)"><span class="ico">⇅</span><div class="cat" data-i18n="card.ecart.cat">Écart structurel</div><div class="n" data-i18n="card.ecart.n">Facteur N</div><div class="desc" data-i18n="card.ecart.d">Le coût morpho-adapté est de l'ordre de N fois le coût standard. Pas une marge, un facteur.</div><div class="props" data-i18n-html="card.ecart.p">C_filial ≈ N × C_standard<br>N &gt; 1 structurellement</div></div>
-      <div class="inst-card" onclick="openPrincipe()" style="border-color:var(--r2)"><span class="ico">⚖</span><div class="cat" data-i18n="card.principe.cat">Principe de méthode</div><div class="n" data-i18n="card.principe.n">Sincérité de coûtenance</div><div class="desc" data-i18n="card.principe.d">Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Six déclarations conditionnent la sincérité.</div><div class="props" data-i18n-html="card.principe.p">Ni sous-estimer<br>ni surestimer</div></div>
+      <div class="inst-card" onclick="openPrincipe()" style="border-color:var(--r2)"><span class="ico">⚖</span><div class="cat" data-i18n="card.principe.cat">Principe de méthode</div><div class="n" data-i18n="card.principe.n">Sincérité de coûtenance</div><div class="desc" data-i18n="card.principe.d">Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Sept déclarations conditionnent la sincérité.</div><div class="props" data-i18n-html="card.principe.p">Ni sous-estimer<br>ni surestimer</div></div>
       <div class="inst-card" onclick="openMatrices()" style="border-color:var(--mo)"><span class="ico">▦</span><div class="cat" data-i18n="card.matrices.cat">Outillage du théorème</div><div class="n" data-i18n="card.matrices.n">Matrices de morpho-adaptation</div><div class="desc" data-i18n="card.matrices.d">Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.</div><div class="props" data-i18n-html="card.matrices.p">8 matrices · 55 propriétés<br>morpho-adapté ↔ dysmorphique</div></div>
       <div class="inst-card" onclick="openCalc()" style="border-color:var(--r2)"><span class="ico">⚖︎</span><div class="cat" data-i18n="card.calc.cat">Démonstrateur</div><div class="n" data-i18n="card.calc.n">Calculateur du Facteur N</div><div class="desc" data-i18n="card.calc.d">Du coût standard au coût morpho-adapté, opérateur par opérateur, pour chacun des quatre systèmes.</div><div class="props" data-i18n-html="card.calc.p">4 systèmes · propriétés propres à chacun<br>formules visibles</div></div>
     </div>
@@ -1232,7 +1280,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
           sont discrétionnaires, résilience interne supposée invariante alors qu'elle s'use.</p></article>
     </div>
 
-    <div class="ps-subtitle"><span data-i18n="ps.sub.pre">Six déclarations conditionnent la </span><span data-i18n="ps.sub.mid">sincérité</span></div>
+    <div class="ps-subtitle"><span data-i18n="ps.sub.pre">Sept déclarations conditionnent la </span><span data-i18n="ps.sub.mid">sincérité</span></div>
 
     <ol class="ps-grid">
       <li><span class="ps-num">01</span><h4 data-i18n="ps.d1.t">Système générateur présupposé</h4><p data-i18n="ps.d1.d">Stationnaire, à régime constant, ou en dérive ? Cette déclaration est première, pas dérivée.</p></li>
@@ -1241,6 +1289,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <li><span class="ps-num">04</span><h4 data-i18n="ps.d4.t">Périmètre déjà retranché</h4><p data-i18n="ps.d4.d">Brut, net ou cible ? Si net : net de résilience, d'assurance, d'aides publiques, de protections juridiques ?</p></li>
       <li><span class="ps-num">05</span><h4 data-i18n="ps.d5.t">Angles morts assumés</h4><p data-i18n="ps.d5.d">Quels mécanismes connus sont laissés hors du modèle ? Usure cumulée, couplages, effets de seuil, rétroactions ?</p></li>
       <li><span class="ps-num">06</span><h4 data-i18n="ps.d6.t">Scénario de référence</h4><p data-i18n="ps.d6.d">Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050 ? Un chiffre n'a de sens que rapporté à son scénario.</p></li>
+      <li class="ps-d7"><span class="ps-num">07</span><h4 data-i18n="ps.d7.t">Paradigme de soutenabilité</h4><p data-i18n="ps.d7.d">Faible ou forte ? En faible, toute perte reste compensable et le chiffre se lit en coût-bénéfice. En forte, au-delà de la distance d’état, la perte ne se compense plus : le chiffre n’en est qu’une borne inférieure, et la décision suit d’abord la contrainte physique.</p></li>
     </ol>
 
     <div class="ps-articulation" data-i18n="ps.art"><strong>Articulation avec le théorème.</strong> Le Théorème de Filiation Naturelle est <em>ontologique</em> :
@@ -1249,7 +1298,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       qui l'a produite. Les deux ensemble forment une discipline de coûtenance : ce qui doit être représenté,
       et ce qui doit être déclaré de ce que l'on représente.</div>
 
-    <div class="ps-note" data-i18n="ps.note">Une déclaration manquante parmi les six suffit à placer le chiffre hors du cadre de sincérité
+    <div class="ps-note" data-i18n="ps.note">Une déclaration manquante parmi les sept suffit à placer le chiffre hors du cadre de sincérité
       ici défini, indépendamment de la rigueur statistique du calcul qui l'a produit. Un chiffre sans
       généalogie méthodologique reste évaluable, mais pas tenu pour sincère au sens de la coûtenance :
       l'écart entre ce que le chiffre présente et ce que sa méthode voit effectivement reste à la
@@ -1259,7 +1308,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     <!-- ======== Grille d'audit — 10 familles ======== -->
     <div class="ps-grille">
       <h3 class="ps-grille-title" data-i18n="gr.title">Grille d'audit — 10 familles de sous-estimation</h3>
-      <p class="ps-grille-intro" data-i18n="gr.intro">Les six déclarations sont la grille normative. Les dix familles sont la grille d'audit opérationnelle qui en vérifie la tenue.</p>
+      <p class="ps-grille-intro" data-i18n="gr.intro">Les sept déclarations sont la grille normative. Les dix familles sont la grille d'audit opérationnelle qui en vérifie la tenue.</p>
 
       <div class="ps-bloc">
         <div class="ps-bloc-h"><span class="ps-bloc-n">I</span><span data-i18n="gr.bloc1.t">Représentation du système générateur</span></div>
@@ -1284,20 +1333,20 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       </div>
 
       <div class="ps-corr">
-        <div class="ps-corr-title" data-i18n="gr.corr.title">Correspondance : 10 familles ↔ 6 déclarations</div>
+        <div class="ps-corr-title" data-i18n="gr.corr.title">Correspondance : 10 familles ↔ 7 déclarations</div>
         <table class="ps-corr-tbl">
-          <thead><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th></tr></thead>
+          <thead><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th></tr></thead>
           <tbody>
-            <tr><th>F01</th><td class="d">●</td><td class="d">●</td><td></td><td></td><td class="d">●</td><td></td></tr>
-            <tr><th>F02</th><td class="d">●</td><td></td><td class="d">●</td><td></td><td class="d">●</td><td></td></tr>
-            <tr><th>F03</th><td></td><td class="d">●</td><td></td><td></td><td class="d">●</td><td></td></tr>
-            <tr><th>F04</th><td></td><td class="d">●</td><td></td><td></td><td class="d">●</td><td></td></tr>
-            <tr><th>F05</th><td></td><td></td><td></td><td></td><td class="d">●</td><td></td></tr>
-            <tr><th>F06</th><td></td><td></td><td></td><td class="d">●</td><td></td><td></td></tr>
-            <tr><th>F07</th><td></td><td></td><td></td><td class="d">●</td><td></td><td></td></tr>
-            <tr><th>F08</th><td></td><td></td><td></td><td class="d">●</td><td class="d">●</td><td></td></tr>
-            <tr><th>F09</th><td></td><td></td><td class="d">●</td><td></td><td></td><td class="d">●</td></tr>
-            <tr><th>F10</th><td></td><td></td><td></td><td class="d">●</td><td></td><td class="d">●</td></tr>
+            <tr><th>F01</th><td class="d">●</td><td class="d">●</td><td></td><td></td><td class="d">●</td><td></td><td></td></tr>
+            <tr><th>F02</th><td class="d">●</td><td></td><td class="d">●</td><td></td><td class="d">●</td><td></td><td></td></tr>
+            <tr><th>F03</th><td></td><td class="d">●</td><td></td><td></td><td class="d">●</td><td></td><td></td></tr>
+            <tr><th>F04</th><td></td><td class="d">●</td><td></td><td></td><td class="d">●</td><td></td><td></td></tr>
+            <tr><th>F05</th><td></td><td></td><td></td><td></td><td class="d">●</td><td></td><td></td></tr>
+            <tr><th>F06</th><td></td><td></td><td></td><td class="d">●</td><td></td><td></td><td class="d">●</td></tr>
+            <tr><th>F07</th><td></td><td></td><td></td><td class="d">●</td><td></td><td></td><td></td></tr>
+            <tr><th>F08</th><td></td><td></td><td></td><td class="d">●</td><td class="d">●</td><td></td><td class="d">●</td></tr>
+            <tr><th>F09</th><td></td><td></td><td class="d">●</td><td></td><td></td><td class="d">●</td><td></td></tr>
+            <tr><th>F10</th><td></td><td></td><td></td><td class="d">●</td><td></td><td class="d">●</td><td class="d">●</td></tr>
           </tbody>
         </table>
       </div>
@@ -1351,6 +1400,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     <p class="cx-lede" id="cx-lede"></p>
     <span class="cx-warn" id="cx-warn"></span>
     <div class="cx-exp"><button id="cx-exp-btn" onclick="cxExport()"></button><span id="cx-exp-note"></span></div>
+    <div class="cx-dom" id="cx-dom" style="display:none"></div>
     <div class="cx-base" id="cx-base"></div>
     <div class="cx-res">
       <div class="cx-kpis">
@@ -1362,6 +1412,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       </div>
       <div class="cx-chart"><div class="cx-chart-t" id="cx-chart-t"></div><svg id="cx-main" viewBox="0 0 720 300" style="width:100%;height:auto;display:block"></svg></div>
     </div>
+    <div class="cx-dist" id="cx-dist"></div>
     <div class="cx-sec" id="cx-ops-h"></div>
     <div class="cx-secq" id="cx-ops-q"></div>
     <div class="cx-ops" id="cx-ops"></div>
@@ -2799,7 +2850,7 @@ const I18N = {
     'card.ecart.d': "Le coût morpho-adapté est de l'ordre de N fois le coût standard. Pas une marge, un facteur.",
     'card.principe.cat': 'Principe de méthode',
     'card.principe.n': 'Sincérité de coûtenance',
-    'card.principe.d': "Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Six déclarations conditionnent la sincérité.",
+    'card.principe.d': "Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Sept déclarations conditionnent la sincérité.",
     'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, et deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), et un <strong>calculateur</strong> du Facteur N.',
     // Demo prompt
     'prompt.text': '<b>Démo guidée</b> — parcourt les 10 vues en ~2 minutes. Démarrage automatique dans <span id="demo-countdown">10</span>s, ou explorez librement ci-dessous.',
@@ -2980,7 +3031,7 @@ const I18N = {
     'ps.forme1.d': "Survient quand le modèle traite comme stationnaire un système en dérive, écarte des covariables disponibles, ou néglige des mécanismes connus d'amplification. <em>Un modèle qui projette quelques jours de canicule pour 2026 alors que l'observation en donne 53</em> relève de cette insincérité — non par malhonnêteté, mais par choix de méthode.",
     'ps.forme2.t': 'Surestimation des couvertures',
     'ps.forme2.d': "Survient quand le chiffre affiché implique, explicitement ou par silence, une protection plus large que la réalité : force majeure présumée tenir alors qu'elle s'érode juridiquement, assurance présumée rembourser au-delà de ses plafonds, aides publiques intégrées comme acquises alors qu'elles sont discrétionnaires, résilience interne supposée invariante alors qu'elle s'use.",
-    'ps.sub.pre': 'Six déclarations conditionnent la ',
+    'ps.sub.pre': 'Sept déclarations conditionnent la ',
     'ps.sub.mid': 'sincérité',
     'ps.d1.t': 'Système générateur présupposé',
     'ps.d1.d': 'Stationnaire, à régime constant, ou en dérive ? Cette déclaration est première, pas dérivée.',
@@ -2994,8 +3045,10 @@ const I18N = {
     'ps.d5.d': 'Quels mécanismes connus sont laissés hors du modèle ? Usure cumulée, couplages, effets de seuil, rétroactions ?',
     'ps.d6.t': 'Scénario de référence',
     'ps.d6.d': "Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050 ? Un chiffre n'a de sens que rapporté à son scénario.",
+    'ps.d7.t': 'Paradigme de soutenabilité',
+    'ps.d7.d': "Faible ou forte ? En faible, toute perte reste compensable et le chiffre se lit en coût-bénéfice. En forte, au-delà de la distance d’état, la perte ne se compense plus : le chiffre n’en est qu’une borne inférieure, et la décision suit d’abord la contrainte physique.",
     'ps.art': "<strong>Articulation avec le théorème.</strong> Le <strong>Théorème de Filiation Naturelle</strong> est <em>ontologique</em> : il dit que le coût hérite de la forme du système générateur. Le <strong>Principe de sincérité de coûtenance</strong> est <em>épistémique</em> : il dit que toute publication d'un coût doit déclarer la généalogie méthodologique qui l'a produite. Les deux ensemble forment une discipline de <strong>coûtenance</strong> : ce qui doit être représenté, et ce qui doit être déclaré de ce que l'on représente.",
-    'ps.note': "Une déclaration manquante parmi les six suffit à placer le chiffre hors du cadre de sincérité ici défini, indépendamment de la rigueur statistique du calcul qui l'a produit. Un chiffre sans généalogie méthodologique reste évaluable, mais pas tenu pour sincère au sens de la <strong>coûtenance</strong> : l'écart entre ce que le chiffre présente et ce que sa méthode voit effectivement reste à la charge de celui qui le publie.",
+    'ps.note': "Une déclaration manquante parmi les sept suffit à placer le chiffre hors du cadre de sincérité ici défini, indépendamment de la rigueur statistique du calcul qui l'a produit. Un chiffre sans généalogie méthodologique reste évaluable, mais pas tenu pour sincère au sens de la <strong>coûtenance</strong> : l'écart entre ce que le chiffre présente et ce que sa méthode voit effectivement reste à la charge de celui qui le publie.",
     'card.matrices.cat': 'Outillage du théorème',
     'card.matrices.n': 'Matrices de morpho-adaptation',
     'card.matrices.d': "Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.",
@@ -3099,7 +3152,7 @@ const I18N = {
     'src.status': 'Les distributions ci-dessus sont utilisées pour <strong>calibrer les formes visualisées</strong>. Le simulateur reproduit qualitativement le comportement structurel prédit par les références — il n\'est pas un outil de prévision opérationnelle. Un moteur de production nécessiterait calibration Monte Carlo sur données locales.',
     // === Grille d'audit (FR) ===
     'gr.title': 'Grille d\'audit — 10 familles de sous-estimation',
-    'gr.intro': 'Les six déclarations sont la grille normative. Les dix familles sont la grille d\'audit opérationnelle qui en vérifie la tenue.',
+    'gr.intro': 'Les sept déclarations sont la grille normative. Les dix familles sont la grille d\'audit opérationnelle qui en vérifie la tenue.',
     'gr.bloc1.t': 'Représentation du système générateur',
     'gr.bloc2.t': 'Traduction du risque en coûts financiers',
     'gr.bloc3.t': 'Trajectoires systémiques et réponses',
@@ -3133,7 +3186,7 @@ const I18N = {
     'gr.f10.t': 'Incertitudes liées à l\'adaptation',
     'gr.f10.q': 'La protection attendue est-elle réaliste dans les conditions climatiques et opérationnelles futures ?',
     'gr.f10.d': '<p><strong>Définition.</strong> Incertitudes sur le coût, le calendrier, l\'efficacité, la durée de protection et le risque de maladaptation.</p><p><strong>Exemples.</strong> Efficacité surestimée ; délais de déploiement ignorés ; CAPEX/OPEX incomplets ; transfert de vulnérabilité ; limites physiques.</p>',
-    'gr.corr.title': 'Correspondance : 10 familles ↔ 6 déclarations',
+    'gr.corr.title': 'Correspondance : 10 familles ↔ 7 déclarations',
     'gr.meta': '<strong>Note.</strong> Cette taxonomie standard ne couvre pas trois objets propres à CRISOnomics : le <strong>Facteur N</strong> (résultante quantifiée), les <strong>PCI / ACA</strong> (double comptabilité symétrique passif d\'inaction / actif d\'action), et la <strong>dette d\'adaptation</strong> (érosion de la capacité de mitigation).',
     'gr.dl.xlsx': 'Taxonomie — xlsx',
     'gr.dl.docx': 'Taxonomie — docx',
@@ -3191,7 +3244,7 @@ const I18N = {
     'card.ecart.d': 'The morpho-adapted cost is on the order of N times the standard cost. Not a margin, a factor.',
     'card.principe.cat': 'Principle of method',
     'card.principe.n': 'Costing Sincerity',
-    'card.principe.d': 'A figure is sincere if it neither understates costs nor overstates coverages. Six declarations condition sincerity.',
+    'card.principe.d': 'A figure is sincere if it neither understates costs nor overstates coverages. Seven declarations condition sincerity.',
     'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit), five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach, and two <strong>method complements</strong> (the Sincerity Principle and the Morpho-adaptation matrices), and a Factor N <strong>calculator</strong>.',
     // Demo prompt
     'prompt.text': '<b>Guided demo</b> — walks through the 10 views in ~2 minutes. Auto-starts in <span id="demo-countdown">10</span>s, or explore freely below.',
@@ -3361,7 +3414,7 @@ const I18N = {
     'ps.forme1.d': "Occurs when the model treats a drifting system as stationary, discards available covariates, or neglects known amplification mechanisms. <em>A model that projects a few heatwave days for 2026 when observation yields 53</em> falls under this insincerity — not by dishonesty, but by methodological choice.",
     'ps.forme2.t': 'Coverage overstatement',
     'ps.forme2.d': 'Occurs when the figure, explicitly or by silence, implies broader protection than reality: force majeure assumed to hold while its legal ground erodes, insurance assumed to indemnify beyond its caps, public aids integrated as acquired when they are discretionary, internal resilience assumed invariant when it wears.',
-    'ps.sub.pre': 'Six declarations condition ',
+    'ps.sub.pre': 'Seven declarations condition ',
     'ps.sub.mid': 'sincerity',
     'ps.d1.t': 'Presupposed generator system',
     'ps.d1.d': 'Stationary, constant-regime, or drifting? This declaration is primary, not derived.',
@@ -3375,8 +3428,10 @@ const I18N = {
     'ps.d5.d': 'Which known mechanisms are left outside the model? Cumulative wear, couplings, threshold effects, feedbacks?',
     'ps.d6.t': 'Reference scenario',
     'ps.d6.d': 'Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050? A figure has meaning only relative to its scenario.',
+    'ps.d7.t': 'Sustainability paradigm',
+    'ps.d7.d': "Weak or strong? Under weak, every loss remains compensable and the figure reads as cost-benefit. Under strong, beyond the state distance, the loss can no longer be compensated: the figure is only a lower bound, and the decision follows the physical constraint first.",
     'ps.art': "<strong>Articulation with the theorem.</strong> The <strong>Natural Filiation Theorem</strong> is <em>ontological</em>: it states that cost inherits the form of the generating system. The <strong>Costing Sincerity Principle</strong> is <em>epistemic</em>: it states that any publication of a cost must declare the methodological lineage that produced it. Together they form a discipline of <strong>costing</strong>: what must be represented, and what must be declared about what is represented.",
-    'ps.note': "A single missing declaration among the six is enough to place the figure outside the sincerity framework defined here, independently of the statistical rigor of the calculation that produced it. A figure without methodological lineage remains evaluable, but is not held as sincere in the sense of <strong>costing</strong>: the gap between what the figure presents and what its method actually sees remains the responsibility of the one who publishes it.",
+    'ps.note': "A single missing declaration among the seven is enough to place the figure outside the sincerity framework defined here, independently of the statistical rigor of the calculation that produced it. A figure without methodological lineage remains evaluable, but is not held as sincere in the sense of <strong>costing</strong>: the gap between what the figure presents and what its method actually sees remains the responsibility of the one who publishes it.",
     'card.matrices.cat': 'Theorem toolset',
     'card.matrices.n': 'Morpho-adaptation matrices',
     'card.matrices.d': 'For each property of the generating system, the mathematical tool that preserves it and the one that loses it. Eight matrices, three families.',
@@ -3480,7 +3535,7 @@ const I18N = {
     'src.status': 'The distributions above are used to <strong>calibrate the visualized forms</strong>. The simulator qualitatively reproduces the structural behavior predicted by the references — it is not an operational forecasting tool. A production engine would require Monte Carlo calibration on local data.',
     // === Audit grid (EN) ===
     'gr.title': 'Audit grid — 10 families of underestimation',
-    'gr.intro': 'The six declarations are the normative grid. The ten families are the operational audit grid that verifies its observance.',
+    'gr.intro': 'The seven declarations are the normative grid. The ten families are the operational audit grid that verifies its observance.',
     'gr.bloc1.t': 'Representation of the generating system',
     'gr.bloc2.t': 'Translation of risk into financial costs',
     'gr.bloc3.t': 'Systemic trajectories and responses',
@@ -3514,7 +3569,7 @@ const I18N = {
     'gr.f10.t': 'Adaptation uncertainties',
     'gr.f10.q': 'Is the expected protection realistic under future climate and operational conditions?',
     'gr.f10.d': '<p><strong>Definition.</strong> Uncertainties on cost, timing, effectiveness, protection duration and risk of maladaptation.</p><p><strong>Examples.</strong> Overestimated effectiveness; ignored deployment lead times; incomplete CAPEX/OPEX; vulnerability transfer; physical limits.</p>',
-    'gr.corr.title': 'Correspondence: 10 families ↔ 6 declarations',
+    'gr.corr.title': 'Correspondence: 10 families ↔ 7 declarations',
     'gr.meta': '<strong>Note.</strong> This standard taxonomy does not cover three objects proper to CRISOnomics: the <strong>N-factor</strong> (quantified result), the <strong>PCI / ACA</strong> (symmetric double accounting of inaction liability / action asset), and the <strong>adaptation debt</strong> (erosion of mitigation capacity).',
     'gr.dl.xlsx': 'Taxonomy — xlsx',
     'gr.dl.docx': 'Taxonomy — docx',
@@ -3812,6 +3867,8 @@ const CX_RC = {};
 const cxTailR = (law, par, c) => { const key = law+'|'+par+'|'+c; if (!(key in CX_RC)) CX_RC[key] = cxTruncMean(law, par, c) / cxTruncMean('exp', 0, c); return CX_RC[key]; };
 
 // ---------- modèle ----------
+// Domaine numérique : le facteur de tendance (1+g)^τ reste sous e^600 sur l'horizon (même règle dans les classeurs Excel).
+const CX_LNMAX = 600, CX_NSOFT = 1000;
 function cxRun(sys, on, p, b){
   const has = k => sys.ops.includes(k) && !!on[k];
   const H = b.H, B0 = b.B0, L = has('delay') ? Math.round(p.L) : 0;
@@ -3839,7 +3896,236 @@ function cxRun(sys, on, p, b){
     cum += c; rows.push({t, I:I[t], w:W[t], a:Math.pow(1+g,tau(t)), m, v, c, cum});
   }
   const disp = (has('spatial') ? Math.sqrt(1 + (p.n-1)*p.rho) : 1) * (has('lmem') ? Math.pow(H, p.Hu - 0.5) : 1);
-  return {rows, total:cum, std:B0*H, N:cum/(B0*H), R, q, comp, pInd, pDep, Mref, L, disp};
+  let lnA = 0; for (let t = 0; t < H; t++) lnA = Math.max(lnA, tau(t)*Math.log(1+g));
+  const dom = lnA <= CX_LNMAX && isFinite(cum), Imax = Math.max(...I.slice(0, H));
+  return {rows, total:cum, std:B0*H, N:cum/(B0*H), R, q, comp, pInd, pDep, Mref, L, disp, dom, lnA, Imax};
+}
+
+// ---------- distance d'état : distance du générateur au seuil où se perd son mécanisme de compensation ----------
+// Récurrence de l'indice : I(t+1) = I(t) + d·(1 + β·(I(t) − I₀)), donc x(t) = I(t) − I₀ = ((1 + dβ)^t − 1)/β.
+// Délai exact avant le seuil : τ* = ln(1 + βΔ) / ln(1 + dβ), et Δ/d si β = 0. Hors Facteur N.
+const CX_DLOST = {
+  climat:  { fr:['l\u2019assurabilité','la prime ne se fixe plus et la capacité d\u2019assurance se retire'], en:['insurability','premiums can no longer be set and insurance capacity withdraws'] },
+  epidemie:{ fr:['la prise en charge','la propagation s\u2019auto-entretient et la capacité de soins sature'], en:['the capacity to provide care','spread becomes self-sustaining and care capacity saturates'] },
+  bio:     { fr:['la remédiabilité','la dépollution ne suffit plus et la ressource devient inutilisable'], en:['remediability','clean-up no longer suffices and the resource becomes unusable'] },
+  cyber:   { fr:['la récupérabilité','la reprise des systèmes devient impossible ou trop lente'], en:['recoverability','system recovery becomes impossible or too slow'] }
+};
+const cxAn = (x, d) => Math.round(Math.abs(x)*Math.pow(10, d))/Math.pow(10, d) < 2 ? ' an' : ' ans';
+function cxTau(D, d, beta){
+  if (D <= 0) return {s:'past', t:0};
+  if (!(d > 0)) return {s:'never0', t:Infinity};
+  if (Math.abs(beta) < 1e-12) return {s:'ok', t:D/d};
+  const a = 1 + d*beta; if (a <= 0) return {s:'unst', t:NaN};
+  const z = 1 + beta*D; if (z <= 0) return {s:'stab', t:Infinity, Iinf:-1/beta};
+  return {s:'ok', t:Math.log(z)/Math.log(a)};
+}
+function cxDist(sys, on, p){
+  const has = k => sys.ops.includes(k) && !!on[k], rel = k => sys.ops.includes(k);
+  const D = p.S - p.I0, p0 = 1/(1+Math.exp(-p.k*(p.I0 - p.S)));
+  const gen = cxTau(D, rel('nonstat') ? p.d : 0, rel('feedback') ? p.beta : 0);
+  const mod = has('seuil') ? cxTau(D, has('nonstat') ? p.d : 0, has('feedback') ? p.beta : 0) : {s:'noS', t:Infinity};
+  const pers = e => e > 0 ? 1/e : Infinity;
+  const pGen = rel('hyst') ? pers(p.eps) : null;            // null = réversible
+  const pMod = (has('hyst') && has('seuil')) ? pers(p.eps) : null;
+  return {D, p0, gen, mod, pGen, pMod};
+}
+const CX_DU = {
+  fr:{ h:'Distance d\u2019état', q:(lost)=>'À quelle distance le générateur est-il du seuil au-delà duquel se perd <b>'+lost+'</b> ? Grandeur du générateur, hors Facteur N.',
+       lost:'Ce qui se perd au seuil', D:'Distance d\u2019état Δ = S − I₀', p0:(v)=>'probabilité d\u2019être déjà en régime 2 : '+v,
+       tg:'Délai avant la perte, selon le générateur', tm:'Délai lu par le modèle (réglages actuels)', ps:'Après la bascule',
+       yrs:(x,d)=>'≈ '+cxNum(x,d)+cxAn(x,d), tgS:'toutes les propriétés pertinentes du générateur',
+       past:'seuil déjà franchi', never0:'jamais : l\u2019indice ne dérive pas', noS:'aucun seuil dans ce modèle : la perte n\u2019y existe pas',
+       unst:'dynamique instable (d·β ≤ −1)', stab:(v)=>'jamais : l\u2019indice se stabilise à '+v+', sous le seuil',
+       late:(x)=>'le modèle situe la perte '+cxNum(x,1)+cxAn(x,1)+' trop tard', early:(x)=>'le modèle situe la perte '+cxNum(x,1)+cxAn(x,1)+' trop tôt', same:'même délai que le générateur',
+       blind:'le modèle ne voit jamais la perte que le générateur prépare', both:'ni le générateur ni le modèle n\u2019atteignent le seuil', phantom:'le modèle annonce une perte que le générateur n\u2019atteint pas',
+       persS:'persistance moyenne du régime 2 (1/ε)', perm:'permanent (ε = 0)', rev:'réversible : le régime suit le forçage',
+       persM:'lu par le modèle : ', revM:'réversible (le modèle ignore l\u2019hystérésis)',
+       hor:(t,H)=>'La bascule (≈ '+cxNum(t,1)+cxAn(t,1)+') tombe au-delà de l\u2019horizon H = '+H+' ans : le coût cumulé ne la voit pas encore.',
+       f:'τ* = ln(1 + βΔ) / ln(1 + dβ) ; Δ/d si β = 0 — forme exacte de la récurrence de l\u2019indice' },
+  en:{ h:'State distance', q:(lost)=>'How far is the generator from the threshold beyond which <b>'+lost+'</b> is lost? A property of the generator, outside Factor N.',
+       lost:'What is lost at the threshold', D:'State distance Δ = S − I₀', p0:(v)=>'probability of already being in regime 2: '+v,
+       tg:'Time before the loss, according to the generator', tm:'Time read by the model (current settings)', ps:'After the tipping point',
+       yrs:(x,d)=>'≈ '+cxNum(x,d)+(x===1?' yr':' yrs'), tgS:'all relevant properties of the generator',
+       past:'threshold already crossed', never0:'never: the index does not drift', noS:'no threshold in this model: the loss does not exist in it',
+       unst:'unstable dynamics (d·β ≤ −1)', stab:(v)=>'never: the index stabilises at '+v+', below the threshold',
+       late:(x)=>'the model places the loss '+cxNum(x,1)+' yrs too late', early:(x)=>'the model places the loss '+cxNum(x,1)+' yrs too early', same:'same time as the generator',
+       blind:'the model never sees the loss the generator is preparing', both:'neither the generator nor the model reaches the threshold', phantom:'the model announces a loss the generator never reaches',
+       persS:'mean persistence of regime 2 (1/ε)', perm:'permanent (ε = 0)', rev:'reversible: the regime follows the forcing',
+       persM:'read by the model: ', revM:'reversible (the model ignores hysteresis)',
+       hor:(t,H)=>'The tipping point (≈ '+cxNum(t,1)+' yrs) falls beyond horizon H = '+H+' yrs: the cumulative cost does not see it yet.',
+       f:'τ* = ln(1 + βΔ) / ln(1 + dβ) ; Δ/d if β = 0 — exact form of the index recursion' }
+};
+// ---------- paradigme de soutenabilité : convention déclarée, ne change aucune formule ----------
+// Lecture faible : la perte reste compensable par de l'argent (coût-bénéfice).
+// Lecture forte : au-delà de τ* (générateur), la perte n'est plus compensable ; le coût n'en est qu'une borne inférieure.
+function cxTauNum(r){ return (r.s === 'ok' || r.s === 'past') ? r.t : Infinity; }
+function cxSplit(R, tau){ let comp = 0; R.rows.forEach(r => { if (r.t < tau) comp += r.c; }); return {comp, beyond: R.total - comp}; }
+const CX_PU = {
+  fr:{ par:'Paradigme de soutenabilité', faible:'Faible', forte:'Forte',
+       parq:{ faible:'Le capital naturel est substituable : toute perte reste compensable par de l\u2019argent.', forte:'Le capital naturel critique n\u2019est pas substituable : au-delà du seuil, la perte ne se compense plus.' },
+       tot:'Coût de l\u2019inaction (compensable)', totS:'toute la trajectoire est lue comme compensable',
+       comp:'Coût compensable, avant τ*', compS:(t)=>'années t < '+cxNum(t,1)+' : le mécanisme de compensation tient encore',
+       compAll:'le générateur n\u2019atteint pas le seuil : toute la trajectoire reste compensable',
+       bey:'Au-delà du seuil : borne inférieure', beyS:'non compensable : les euros ne mesurent que le plancher de la perte',
+       crit:'Critère de décision', bm:'Modèle d\u2019affaires associé',
+       critF:'coût-bénéfice : une action se justifie si son coût est inférieur au coût de l\u2019inaction qu\u2019elle évite.',
+       critS:(t)=>'contrainte d\u2019abord : maintenir Δ > 0 sur l\u2019horizon (aujourd\u2019hui ≈ '+cxNum(t,1)+cxAn(t,1)+' de marge) ; parmi les actions qui y parviennent, retenir la moins coûteuse (coût-efficacité).',
+       critP:'contrainte déjà violée : seule une action qui ramène l\u2019indice sous le seuil est admissible ; parmi elles, retenir la moins coûteuse (coût-efficacité).',
+       critN:'contrainte respectée sur toute la trajectoire du générateur ; parmi les actions qui la préservent, retenir la moins coûteuse (coût-efficacité).',
+       bmF:'transfert et optimisation du risque : assurance, couverture financière, arbitrage coût-bénéfice.',
+       bmS:'préservation du capital critique : adaptation, régénération, sobriété. La valeur se crée en gagnant des années de distance d\u2019état.',
+       disc:'Aucune actualisation de la perte au-delà du seuil (le calculateur est non actualisé).',
+       kpi:(v)=>' · dont '+v+' au-delà du seuil : borne inférieure', mark:'τ* générateur',
+       decl:'Paradigme :', declF:'soutenabilité faible : pertes lues comme compensables, critère coût-bénéfice.',
+       declS:'soutenabilité forte : au-delà de τ*, la perte est non compensable et le chiffre n\u2019en est qu\u2019une borne inférieure ; critère de contrainte puis coût-efficacité.' },
+  en:{ par:'Sustainability paradigm', faible:'Weak', forte:'Strong',
+       parq:{ faible:'Natural capital is substitutable: every loss remains compensable with money.', forte:'Critical natural capital is not substitutable: beyond the threshold, the loss can no longer be compensated.' },
+       tot:'Cost of inaction (compensable)', totS:'the whole trajectory is read as compensable',
+       comp:'Compensable cost, before τ*', compS:(t)=>'years t < '+cxNum(t,1)+': the compensation mechanism still holds',
+       compAll:'the generator does not reach the threshold: the whole trajectory remains compensable',
+       bey:'Beyond the threshold: lower bound', beyS:'not compensable: euros only measure the floor of the loss',
+       crit:'Decision criterion', bm:'Associated business model',
+       critF:'cost-benefit: an action is justified if it costs less than the cost of inaction it avoids.',
+       critS:(t)=>'constraint first: keep Δ > 0 over the horizon (today ≈ '+cxNum(t,1)+' yrs of margin); among actions that achieve it, choose the least costly (cost-effectiveness).',
+       critP:'constraint already violated: only an action that brings the index back below the threshold is admissible; among those, choose the least costly (cost-effectiveness).',
+       critN:'constraint met over the whole trajectory of the generator; among actions that preserve it, choose the least costly (cost-effectiveness).',
+       bmF:'risk transfer and optimisation: insurance, financial hedging, cost-benefit arbitrage.',
+       bmS:'preservation of critical capital: adaptation, regeneration, sufficiency. Value is created by gaining years of state distance.',
+       disc:'No discounting of the loss beyond the threshold (the calculator is undiscounted).',
+       kpi:(v)=>' · of which '+v+' beyond the threshold: lower bound', mark:'τ* generator',
+       decl:'Paradigm:', declF:'weak sustainability: losses read as compensable, cost-benefit criterion.',
+       declS:'strong sustainability: beyond τ*, the loss is not compensable and the figure is only a lower bound; constraint criterion, then cost-effectiveness.' }
+};
+const CX_DOM = {
+  fr:{ out:(mx) => 'Réglages hors domaine numérique : la dérive d et la rétroaction β, combinées, font diverger l\u2019indice du générateur (il atteint ' + cxNum(mx, 1) + ' sur l\u2019horizon). Le coût n\u2019est plus fini ; réduisez d ou β.',
+       soft:(n) => 'Facteur N supérieur à 1 000 (' + cxNum(n, 0) + ') : la rétroaction fait croître l\u2019indice de façon explosive. Les chiffres suivent les formules ; vérifiez que d et β restent plausibles pour ce générateur.' },
+  en:{ out:(mx) => 'Settings outside the numerical domain: drift d and feedback β, combined, make the generator index diverge (it reaches ' + cxNum(mx, 1) + ' over the horizon). The cost is no longer finite; reduce d or β.',
+       soft:(n) => 'Factor N above 1,000 (' + cxNum(n, 0) + '): feedback makes the index grow explosively. The figures follow the formulas; check that d and β remain plausible for this generator.' }
+};
+function cxPar(v){ CX.par = v; cxUpdate(); }
+
+// ---------- distance d'état de la planète : les neuf limites (Planetary Health Check 2025, PIK) ----------
+// Position normalisée u = (x − limite)/(haut risque − limite) : u < 0 espace sûr, 0 ≤ u < 1 risque croissant, u ≥ 1 haut risque.
+// Distance d'état au haut risque δ = 1 − u, en largeurs de zone d'incertitude. Une limite vaut sa variable la plus dégradée.
+const CX_PB = [
+  {fr:'Changement climatique', en:'Climate change', v:[
+    {fr:'Concentration de CO₂ (ppm)', en:'CO₂ concentration (ppm)', pb:350, hr:450, x:423},
+    {fr:'Forçage radiatif (W/m²)', en:'Radiative forcing (W/m²)', pb:1, hr:1.5, x:2.97}]},
+  {fr:'Intégrité de la biosphère', en:'Biosphere integrity', v:[
+    {fr:'Intégrité fonctionnelle (HANPP, % de la NPP préindustrielle)', en:'Functional integrity (HANPP, % of pre-industrial NPP)', pb:10, hr:20, x:30},
+    {fr:'Diversité génétique (extinctions par million d\u2019espèces-années)', en:'Genetic diversity (extinctions per million species-years)', pb:10, hr:100, x:100, lb:1}]},
+  {fr:'Changement d\u2019usage des sols', en:'Land system change', v:[
+    {fr:'Couvert forestier (% du couvert d\u2019origine)', en:'Forest cover (% of original cover)', pb:75, hr:54, x:59}]},
+  {fr:'Eau douce', en:'Freshwater change', v:[
+    {fr:'Eau bleue (% des terres au débit perturbé)', en:'Blue water (% of land with disturbed streamflow)', pb:12.9, hr:50, x:22.6},
+    {fr:'Eau verte (% des terres à l\u2019humidité du sol perturbée)', en:'Green water (% of land with disturbed soil moisture)', pb:12.4, hr:50, x:22.0}]},
+  {fr:'Flux biogéochimiques', en:'Biogeochemical flows', v:[
+    {fr:'Phosphore épandu sur les cultures (Tg P/an)', en:'Phosphorus applied to cropland (Tg P/yr)', pb:6.2, hr:11.2, x:18.2},
+    {fr:'Azote fixé pour l\u2019agriculture (Tg N/an)', en:'Nitrogen fixed for agriculture (Tg N/yr)', pb:62, hr:82, x:165}]},
+  {fr:'Acidification des océans', en:'Ocean acidification', v:[
+    {fr:'Saturation de surface en aragonite (Ω)', en:'Surface aragonite saturation (Ω)', pb:2.86, hr:2.75, x:2.84}]},
+  {fr:'Aérosols atmosphériques', en:'Atmospheric aerosol loading', v:[
+    {fr:'Écart interhémisphérique d\u2019épaisseur optique (ΔAOD)', en:'Interhemispheric optical depth difference (ΔAOD)', pb:0.10, hr:0.25, x:0.063}]},
+  {fr:'Ozone stratosphérique', en:'Stratospheric ozone', v:[
+    {fr:'Ozone stratosphérique moyen (DU)', en:'Mean stratospheric ozone (DU)', pb:277, hr:263, x:285.7}]},
+  {fr:'Entités nouvelles', en:'Novel entities', q:1, v:[
+    {fr:'Substances de synthèse rejetées sans évaluation suffisante (%)', en:'Synthetic chemicals released without adequate testing (%)', pb:0, hr:null, x:null}]}
+];
+function cxPBu(v){ return (v.x - v.pb)/(v.hr - v.pb); }
+function cxPB(){
+  const L = CX_PB.map(b => {
+    if (b.q) return {b, u:null, d:null, vs:b.v.map(v => ({v, u:null}))};
+    const vs = b.v.map(v => ({v, u:cxPBu(v)})); const u = Math.max(...vs.map(x => x.u));
+    return {b, u, d:1 - u, vs};
+  });
+  const Q = L.filter(x => x.u !== null), mean = Q.reduce((a, x) => a + x.d, 0)/Q.length;
+  let w = Q[0]; Q.forEach(x => { if (x.d < w.d) w = x; });
+  return {L, mean, min:w.d, weak:w, nQ:Q.length, nOut:L.filter(x => x.u === null || x.u > 0).length};
+}
+const CX_PBU = {
+  fr:{ h:'Les neuf limites planétaires : distance d\u2019état de la planète', q:'Unité : largeur de la zone d\u2019incertitude de chaque limite (0 = limite, 1 = seuil de haut risque). Une limite vaut sa variable la plus dégradée.',
+       th:['Limite','Variable de contrôle','Actuel','Limite','Haut risque','Position u','Distance au haut risque'],
+       safe:'espace sûr', zone:'risque croissant', high:'haut risque', nq:'franchie, non quantifiée', lb:'≥ ',
+       agF:'Lecture faible : moyenne des distances', agFS:'une limite en compense une autre',
+       agS:'Lecture forte : maillon le plus faible', agSS:(n)=>n+' : aucune limite ne compense une autre',
+       out:(n)=>n+' limites sur 9 franchies', bil:'Bilan',
+       src:'Données : Planetary Health Check 2025 (PIK), valeurs 2025. L\u2019édition 2026 confirme 7 limites franchies sur 9 et des pressions en hausse. Les entités nouvelles, franchies sans valeur chiffrée, sont exclues des agrégats. Interactions entre limites : non quantifiées ici.' },
+  en:{ h:'The nine planetary boundaries: the planet\u2019s state distance', q:'Unit: width of each boundary\u2019s zone of uncertainty (0 = boundary, 1 = high-risk threshold). A boundary takes the value of its most degraded variable.',
+       th:['Boundary','Control variable','Current','Boundary','High risk','Position u','Distance to high risk'],
+       safe:'safe space', zone:'increasing risk', high:'high risk', nq:'transgressed, not quantified', lb:'≥ ',
+       agF:'Weak reading: mean of distances', agFS:'one boundary compensates another',
+       agS:'Strong reading: weakest link', agSS:(n)=>n+': no boundary compensates another',
+       out:(n)=>n+' of 9 boundaries transgressed', bil:'Overall',
+       src:'Data: Planetary Health Check 2025 (PIK), 2025 values. The 2026 edition confirms 7 of 9 boundaries transgressed and rising pressures. Novel entities, transgressed without a numeric value, are excluded from the aggregates. Interactions between boundaries: not quantified here.' }
+};
+function cxPBbar(u){
+  const W = 150, H = 12, lo = -1, hi = 6, X = v => (Math.max(lo, Math.min(hi, v)) - lo)/(hi - lo)*W;
+  let s = '<svg class="cx-pbbar" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+  s += '<rect x="0" y="3" width="'+X(0)+'" height="6" fill="'+cxC('--mo')+'" opacity=".35"/>';
+  s += '<rect x="'+X(0)+'" y="3" width="'+(X(1)-X(0))+'" height="6" fill="'+cxC('--th')+'" opacity=".45"/>';
+  s += '<rect x="'+X(1)+'" y="3" width="'+(W-X(1))+'" height="6" fill="'+cxC('--dy')+'" opacity=".35"/>';
+  if (u !== null) s += '<circle cx="'+X(u)+'" cy="6" r="4" fill="'+cxC(u < 0 ? '--mo' : u < 1 ? '--th' : '--dy')+'"/>' + (u > hi ? '<text x="'+(W-2)+'" y="10" font-size="9" text-anchor="end" fill="'+cxC('--t1')+'">›</text>' : '');
+  return s + '</svg>';
+}
+function cxPBRender(L){
+  const U = CX_PBU[L], A = cxPB(), f = (v, d) => cxNum(v, d), dg = v => { const t = String(v).split('.')[1]; return t ? t.length : 0; };
+  const st = u => u === null ? U.nq : (u < 0 ? U.safe : (u < 1 ? U.zone : U.high));
+  let h = '<div class="cx-pb"><h4>'+U.h+'</h4><p class="cx-pbq">'+U.q+'</p><div class="cx-pbw"><table class="cx-pbt"><thead><tr>'+U.th.map(x => '<th>'+x+'</th>').join('')+'</tr></thead><tbody>';
+  A.L.forEach(row => {
+    row.vs.forEach((x, i) => {
+      const v = x.v, first = i === 0, span = row.vs.length;
+      h += '<tr class="'+(i === row.vs.length-1 ? 'last' : '')+'">' + (first ? '<td rowspan="'+span+'" class="b">'+row.b[L]+'<span class="st s'+(row.u === null ? 'q' : row.u < 0 ? 0 : row.u < 1 ? 1 : 2)+'">'+st(row.u)+'</span></td>' : '') +
+        '<td>'+v[L]+'</td><td class="n">'+(v.x === null ? '—' : (v.lb ? U.lb : '')+f(v.x, dg(v.x)))+'</td><td class="n">'+f(v.pb, dg(v.pb))+'</td><td class="n">'+(v.hr === null ? '—' : f(v.hr, dg(v.hr)))+'</td>' +
+        '<td class="n"><span class="u">'+(x.u === null ? '—' : (v.lb ? U.lb : '')+f(x.u, 2))+'</span>'+cxPBbar(x.u)+'</td>' +
+        (first ? '<td rowspan="'+span+'" class="n d">'+(row.d === null ? '—' : f(row.d, 2))+'</td>' : '') + '</tr>';
+    });
+  });
+  h += '</tbody></table></div>';
+  const fa = CX.par === 'faible';
+  h += '<div class="cx-pbag"><div class="'+(fa?'on':'')+'"><div class="l">'+U.agF+'</div><div class="v">'+f(A.mean, 2)+'</div><div class="s">'+U.agFS+'</div></div>' +
+       '<div class="'+(fa?'':'on')+'"><div class="l">'+U.agS+'</div><div class="v">'+f(A.min, 2)+'</div><div class="s">'+U.agSS(A.weak.b[L])+'</div></div>' +
+       '<div><div class="l">'+U.bil+'</div><div class="v">'+U.out(A.nOut)+'</div></div></div>';
+  return h + '<p class="cx-df">'+U.src+'</p></div>';
+}
+
+function cxTauTxt(r, U, I0){
+  if (r.s === 'ok') return U.yrs(r.t, 1);
+  if (r.s === 'past') return U.past;
+  if (r.s === 'stab') return U.stab(cxNum(I0 + r.Iinf, 2));
+  return U[r.s];
+}
+function cxDistRender(){
+  const el = cx$('cx-dist'); if (!el) return;
+  const L = cxL(), U = CX_DU[L], S = cxSys(), st = cxSt(), p = st.p, Dd = cxDist(S, st.on, p), lost = CX_DLOST[S.id][L];
+  const fin = r => r.s === 'ok' || r.s === 'past';
+  let gap;
+  if (fin(Dd.gen) && fin(Dd.mod)){ const g = Dd.mod.t - Dd.gen.t; gap = Math.abs(g) < 0.05 ? U.same : (g > 0 ? U.late(g) : U.early(-g)); }
+  else if (fin(Dd.gen)) gap = U.blind; else if (!fin(Dd.mod)) gap = U.both; else gap = U.phantom;
+  const persTxt = v => v === null ? U.rev : (isFinite(v) ? U.yrs(v, 0) : U.perm);
+  const vc = r => (r.s === 'ok') ? 'v' : 'v w';
+  const persM = !S.ops.includes('hyst') ? U.rev : (Dd.pMod === null ? U.revM : persTxt(Dd.pMod));
+  const warnGap = (fin(Dd.gen) || fin(Dd.mod)) && !(fin(Dd.gen) && fin(Dd.mod) && Math.abs(Dd.mod.t - Dd.gen.t) < 0.05);
+  const hor = (Dd.gen.s === 'ok' && Dd.gen.t > st.base.H) ? '<p class="cx-dh">'+U.hor(Dd.gen.t, st.base.H)+'</p>' : '';
+  const PU = CX_PU[L], R = cxRun(S, st.on, p, st.base), tg = cxTauNum(Dd.gen), sp = cxSplit(R, tg), fa = CX.par === 'faible';
+  const ksub = cx$('cx-k-mor-s'); if (ksub && !fa && R.dom && sp.beyond > 0) ksub.textContent += PU.kpi(cxM(sp.beyond));
+  const crit = fa ? PU.critF : (Dd.gen.s === 'past' ? PU.critP : (isFinite(tg) ? PU.critS(tg) : PU.critN));
+  const read = fa
+    ? '<div class="cx-dc"><div class="l">'+PU.tot+'</div><div class="v">'+(R.dom ? cxM(R.total) : '—')+'</div><div class="s">'+PU.totS+'</div></div>'
+    : '<div class="cx-dc g"><div class="l">'+PU.comp+'</div><div class="v">'+(R.dom ? cxM(sp.comp) : '—')+'</div><div class="s">'+(isFinite(tg) ? PU.compS(tg) : PU.compAll)+'</div></div>' +
+      '<div class="cx-dc m'+(sp.beyond > 0 ? ' bad' : '')+'"><div class="l">'+PU.bey+'</div><div class="v">'+(R.dom ? (sp.beyond > 0 ? '≥ ' : '')+cxM(sp.beyond) : '—')+'</div><div class="s">'+PU.beyS+'</div></div>';
+  const parBlk = '<div class="cx-par"><span class="l">'+PU.par+'</span><div class="cx-sw"><button class="'+(fa?'act':'')+'" onclick="cxPar(\'faible\')">'+PU.faible+'</button><button class="'+(fa?'':'act')+'" onclick="cxPar(\'forte\')">'+PU.forte+'</button></div><span class="q">'+PU.parq[CX.par]+'</span></div>' +
+    '<div class="cx-dg cx-read">' + read +
+      '<div class="cx-dc wide"><div class="l">'+PU.crit+'</div><div class="s t">'+crit+'</div><div class="l" style="margin-top:10px">'+PU.bm+'</div><div class="s t">'+(fa ? PU.bmF : PU.bmS)+'</div>'+(fa ? '' : '<div class="s">'+PU.disc+'</div>')+'</div>' +
+    '</div>';
+  el.innerHTML = '<div class="cx-sec">'+U.h+'</div><div class="cx-secq">'+U.q(lost[0])+'</div>' +
+    '<div class="cx-dg">' +
+      '<div class="cx-dc"><div class="l">'+U.lost+'</div><div class="v w">'+lost[0]+'</div><div class="s">'+lost[1]+'</div></div>' +
+      '<div class="cx-dc"><div class="l">'+U.D+'</div><div class="v">'+cxNum(Dd.D, 2)+'</div><div class="s">'+U.p0(cxNum(Dd.p0*100, Dd.p0 < 0.01 ? 2 : 1)+'\u00a0%')+'</div></div>' +
+      '<div class="cx-dc g"><div class="l">'+U.tg+'</div><div class="'+vc(Dd.gen)+'">'+cxTauTxt(Dd.gen, U, p.I0)+'</div><div class="s">'+U.tgS+'</div></div>' +
+      '<div class="cx-dc m'+(warnGap?' bad':'')+'"><div class="l">'+U.tm+'</div><div class="'+vc(Dd.mod)+'">'+cxTauTxt(Dd.mod, U, p.I0)+'</div><div class="s">'+gap+'</div></div>' +
+      '<div class="cx-dc"><div class="l">'+U.ps+'</div><div class="'+(Dd.pGen !== null && isFinite(Dd.pGen) ? 'v' : 'v w')+'">'+persTxt(Dd.pGen)+'</div><div class="s">'+(Dd.pGen !== null ? U.persS+' · ' : '')+U.persM+persM+'</div></div>' +
+    '</div>' + hor + '<p class="cx-df"><code>'+U.f+'</code></p>' + parBlk + (S.id === 'climat' ? cxPBRender(L) : '');
+  cxMarkTau(R, tg);
 }
 
 // ---------- paramètres ----------
@@ -4080,16 +4366,22 @@ const CX_UI = {
 };
 
 // ---------- état ----------
-const CX = { sys:'climat', st:{} };
+const CX = { sys:'climat', st:{}, par:'faible' };
 CX_SYS.forEach(s => { const o = {base:{B0:s.b0, H:25, A:60}, on:{}, p:Object.assign({}, s.prm)}; s.ops.forEach(k => o.on[k] = true); CX.st[s.id] = o; });
 const cxL = () => (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'en') ? 'en' : 'fr';
 const cxSys = () => CX_SYS.find(s => s.id === CX.sys);
 const cxSt = () => CX.st[CX.sys];
 const cx$ = id => document.getElementById(id);
 const cxLoc = () => cxL() === 'en' ? 'en-GB' : 'fr-FR';
-const cxNum = (v, d) => v.toLocaleString(cxLoc(), {minimumFractionDigits:d, maximumFractionDigits:d});
-const cxM = v => v >= 1000 ? cxNum(v/1000, 2) + (cxL()==='en' ? ' bn€' : ' Md€') : Math.round(v).toLocaleString(cxLoc()) + ' M€';
-const cxX = v => '× ' + cxNum(v, 2);
+const CX_SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const cxNum = (v, d) => {
+  if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '—';
+  if (Math.abs(v) >= 1e9){ let e = Math.floor(Math.log10(Math.abs(v))), m = v/Math.pow(10, e); if (Math.abs(m) >= 9.995){ m /= 10; e += 1; }
+    return m.toLocaleString(cxLoc(), {minimumFractionDigits:2, maximumFractionDigits:2}) + ' × 10' + String(e).split('').map(c => CX_SUP[c]).join(''); }
+  return v.toLocaleString(cxLoc(), {minimumFractionDigits:d, maximumFractionDigits:d});
+};
+const cxM = v => !isFinite(v) ? cxNum(v, 0) : v >= 1000 ? cxNum(v/1000, 2) + (cxL()==='en' ? ' bn€' : ' Md€') : Math.round(v).toLocaleString(cxLoc()) + ' M€';
+const cxX = v => isFinite(v) ? '× ' + cxNum(v, 2) : '—';
 // Décomposition de Shapley de ln N : Π exp(φ_k) = N exactement
 function cxShapley(){
   const S = cxSys(), st = cxSt(), ks = S.ops.filter(k => !CX_DISP.includes(k) && st.on[k]), n = ks.length, ln = {};
@@ -4202,15 +4494,26 @@ function cxMini(k){
   }
   return '';
 }
+function cxMarkTau(R, tau){
+  const svg = cx$('cx-main'); if (!svg) return; const old = svg.querySelector('#cx-tau'); if (old) old.remove();
+  const n = R.rows.length; if (!isFinite(tau) || tau > n - 1) return;
+  const W=720, H=300, pd={l:52,r:14,t:16,b:26}, X = t => pd.l + (W-pd.l-pd.r) * (n <= 1 ? 0 : t/(n-1)), x = X(Math.max(0, tau)), fa = CX.par === 'faible';
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'cx-tau';
+  g.innerHTML = (fa ? '' : '<rect x="'+x+'" y="'+pd.t+'" width="'+(W-pd.r-x)+'" height="'+(H-pd.t-pd.b)+'" fill="'+cxC('--dy')+'" opacity=".07"/>') +
+    '<line x1="'+x+'" x2="'+x+'" y1="'+pd.t+'" y2="'+(H-pd.b)+'" stroke="'+cxC('--th')+'" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+    '<text x="'+(x+4)+'" y="'+(pd.t+11)+'" font-size="10" fill="'+cxC('--th')+'">'+CX_PU[cxL()].mark+'</text>';
+  svg.appendChild(g);
+}
 function cxMain(R){
   const W=720, H=300, pd={l:52,r:14,t:16,b:26}, B0=cxSt().base.B0, n=R.rows.length, U=CX_UI[cxL()];
-  const ymax = Math.max(B0, ...R.rows.map(r => r.c)) * 1.1, ymin = Math.min(0, ...R.rows.map(r => r.c));
+  const fr = R.dom ? R.rows : [];
+  const ymax = Math.max(B0, ...fr.map(r => r.c)) * 1.1, ymin = Math.min(0, ...fr.map(r => r.c));
   const X = t => pd.l + (W-pd.l-pd.r) * (n <= 1 ? 0 : t/(n-1)), Y = v => pd.t + (H-pd.t-pd.b) * (1 - (v-ymin)/(ymax-ymin));
-  const mor = R.rows.map(r => [X(r.t), Y(r.c)]), std = R.rows.map(r => [X(r.t), Y(B0)]);
-  const area = cxPath(mor) + 'L' + std.slice().reverse().map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join('L') + 'Z';
+  const mor = fr.map(r => [X(r.t), Y(r.c)]), std = R.rows.map(r => [X(r.t), Y(B0)]);
+  const area = mor.length ? cxPath(mor) + 'L' + std.slice().reverse().map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join('L') + 'Z' : '';
   let s = cxAxes(W,H,pd,U.years,null,ymin,ymax,v => Math.round(v));
   for (let t = 0; t < n; t += 5) s += '<text x="'+X(t)+'" y="'+(H-pd.b+13)+'" font-size="9" text-anchor="middle" fill="'+cxC('--t3')+'">'+t+'</text>';
-  s += '<path d="'+area+'" fill="'+cxC('--r2')+'" opacity=".16"/><path d="'+cxPath(std)+'" stroke="'+cxC('--dy')+'" stroke-width="2.2" fill="none"/><path d="'+cxPath(mor)+'" stroke="'+cxC('--mo')+'" stroke-width="2.4" fill="none"/>';
+  s += '<path d="'+area+'" fill="'+cxC('--r2')+'" opacity=".16"/><path d="'+cxPath(std)+'" stroke="'+cxC('--dy')+'" stroke-width="2.2" fill="none"/>'+(mor.length ? '<path d="'+cxPath(mor)+'" stroke="'+cxC('--mo')+'" stroke-width="2.4" fill="none"/>' : '');
   cx$('cx-main').innerHTML = s;
 }
 
@@ -4266,10 +4569,10 @@ function cxUpdate(){
   const R = cxRun(S, st.on, st.p, b);
   const pctA = v => cxNum(v/(b.A*1000)*100, 2) + ' % ' + U.ofA;
   cx$('cx-k-std').textContent = cxM(R.std); cx$('cx-k-std-s').textContent = U.stds + ' · ' + pctA(R.std);
-  cx$('cx-k-mor').textContent = cxM(R.total); cx$('cx-k-mor-s').textContent = U.mors + ' · ' + pctA(R.total);
-  cx$('cx-k-n').textContent = cxNum(R.N, 2); cx$('cx-k-d').textContent = cxX(R.disp);
+  cx$('cx-k-mor').textContent = R.dom ? cxM(R.total) : '—'; cx$('cx-k-mor-s').textContent = U.mors + (R.dom ? ' · ' + pctA(R.total) : '');
+  cx$('cx-k-n').textContent = R.dom ? cxNum(R.N, 2) : '—'; cx$('cx-k-d').textContent = cxX(R.disp);
   const mk = S.ops.filter(k => !CX_DISP.includes(k)), PHI = cxShapley(); let prod = 1, ch = '<div class="cx-row cx-rh"><span>'+U.inter+'</span><span></span></div>';
-  mk.forEach(k => { const v = PHI[k]; prod *= v;
+  mk.forEach(k => { const v = R.dom ? PHI[k] : NaN; prod *= v;
     ch += '<div class="cx-row'+(st.on[k]?'':' off')+'"><span>'+T.t[k][0]+(st.on[k]?'':' '+U.dshort)+'</span><span>'+cxX(v)+'</span></div>'; });
   ch += '<div class="cx-row cx-rt" title="'+U.interT+'"><span>'+U.prodN+'</span><span>'+cxX(prod)+'</span></div>';
   cx$('cx-contrib').innerHTML = ch;
@@ -4284,10 +4587,13 @@ function cxUpdate(){
     cx$('cx-mini-'+k).innerHTML = cxMini(k);
     const disp = CX_DISP.includes(k);
     cx$('cx-efl-'+k).textContent = (k === 'hyst' && !st.on.seuil) ? U.needS : (disp ? U.effD : U.effM);
-    cx$('cx-eff-'+k).textContent = cxX(disp ? cxMarg(k) : PHI[k]);
+    cx$('cx-eff-'+k).textContent = cxX(disp ? cxMarg(k) : (R.dom ? PHI[k] : NaN));
   });
   if (cx$('cx-R')) cx$('cx-R').textContent = cxNum(cxTailR(S.law, S.law === 'gpd' ? st.p.xi : S.law === 'pareto' ? st.p.gpl : st.p.sig, st.p.c), 3);
   cxMain(R);
+  cxDistRender();
+  const dw = cx$('cx-dom'), soft = R.dom && R.N > CX_NSOFT;
+  if (dw){ dw.style.display = (R.dom && !soft) ? 'none' : 'block'; dw.textContent = !R.dom ? CX_DOM[L].out(R.Imax) : (soft ? CX_DOM[L].soft(R.N) : ''); }
   const off = S.ops.filter(k => !st.on[k]).map(k => T.t[k][0].toLowerCase());
   const items = [
     '<strong>'+U.dRep+'</strong> ' + U.dRepT(b.H, b.B0, T.obj), '<strong>'+U.dDat+'</strong> ' + U.dDatT, '<strong>'+U.dForm+'</strong> ' + U.dFormT,
@@ -4295,6 +4601,7 @@ function cxUpdate(){
     '<strong>'+U.dNp+'</strong> ' + T.np.map(x => x[0].toLowerCase()).join(', ') + '.',
     '<strong>'+U.dDisp+'</strong> ' + U.dDispT];
   if (st.on.tail) items.push('<strong>'+U.dTr+'</strong> ' + U.dTrT(Math.round(st.p.c)));
+  items.push('<strong>'+CX_PU[L].decl+'</strong> ' + (CX.par === 'faible' ? CX_PU[L].declF : CX_PU[L].declS));
   items.push('<strong>'+U.dOut+'</strong> ' + U.dOutT);
   cx$('cx-decl').innerHTML = items.map(x => '<li>'+x+'</li>').join('');
   let h = '<div class="cx-calc-f"><code>'+U.cf+'</code><br>q = <code>'+R.q.toFixed(4)+'</code> (R = '+R.R.toFixed(4)+') · K·ΔP = <code>'+R.comp.toFixed(3)+' M€</code> · M_ref = <code>'+R.Mref.toFixed(4)+'</code>'+(R.L ? ' (τ = −'+R.L+')' : '')+'</div>';
@@ -4317,7 +4624,7 @@ function cxRefresh(){
 }
 
 // ---------- export Excel de la simulation en cours ----------
-const CX_XLSX = {"climat": {"file": "Calculateur_Facteur_N_Climat.xlsx", "cells": {"B0": "B6", "H": "B7", "A": "B8", "sw_nonstat": "B12", "g": "B15", "d": "B16", "sw_seuil": "B20", "I0": "B23", "S": "B24", "k": "B25", "gam": "B26", "sw_hyst": "B30", "eps": "B33", "sw_tail": "B37", "xi": "B40", "s": "B41", "c": "B42", "sw_comp": "B46", "lam": "B49", "p": "B50", "K": "B51", "sw_wear": "B55", "kap": "B58", "ak": "B59", "r": "B60", "sw_feedback": "B64", "beta": "B67", "sw_delay": "B71", "L": "B74", "sw_lmem": "B78", "Hu": "B81", "sw_spatial": "B85", "rho": "B88", "n": "B89"}}, "epidemie": {"file": "Calculateur_Facteur_N_Epidemie_virale.xlsx", "cells": {"B0": "B6", "H": "B7", "A": "B8", "sw_nonstat": "B12", "g": "B15", "d": "B16", "sw_seuil": "B20", "I0": "B23", "S": "B24", "k": "B25", "gam": "B26", "sw_hyst": "B30", "eps": "B33", "sw_tail": "B37", "gpl": "B40", "s": "B41", "c": "B42", "sw_comp": "B46", "lam": "B49", "p": "B50", "K": "B51", "sw_wear": "B55", "kap": "B58", "ak": "B59", "r": "B60", "sw_feedback": "B64", "beta": "B67", "sw_spatial": "B71", "rho": "B74", "n": "B75"}}, "bio": {"file": "Calculateur_Facteur_N_Bioaccumulation.xlsx", "cells": {"B0": "B6", "H": "B7", "A": "B8", "sw_nonstat": "B12", "g": "B15", "d": "B16", "sw_seuil": "B20", "I0": "B23", "S": "B24", "k": "B25", "gam": "B26", "sw_hyst": "B30", "eps": "B33", "sw_tail": "B37", "sig": "B40", "s": "B41", "c": "B42", "sw_comp": "B46", "lam": "B49", "p": "B50", "K": "B51", "sw_horm": "B55", "eta": "B58", "sw_delay": "B62", "L": "B65", "sw_lmem": "B69", "Hu": "B72", "sw_spatial": "B76", "rho": "B79", "n": "B80"}}, "cyber": {"file": "Calculateur_Facteur_N_Cyber.xlsx", "cells": {"B0": "B6", "H": "B7", "A": "B8", "sw_nonstat": "B12", "g": "B15", "d": "B16", "sw_seuil": "B20", "I0": "B23", "S": "B24", "k": "B25", "gam": "B26", "sw_tail": "B30", "gpl": "B33", "s": "B34", "c": "B35", "sw_comp": "B39", "lam": "B42", "p": "B43", "K": "B44", "sw_wear": "B48", "kap": "B51", "ak": "B52", "r": "B53", "sw_feedback": "B57", "beta": "B60", "sw_spatial": "B64", "rho": "B67", "n": "B68"}}};
+const CX_XLSX = {"climat": {"file": "Calculateur_Facteur_N_Climat.xlsx", "cells": {"B0": "B6", "H": "B7", "A": "B8", "PAR": "B9", "sw_nonstat": "B13", "g": "B16", "d": "B17", "sw_seuil": "B21", "I0": "B24", "S": "B25", "k": "B26", "gam": "B27", "sw_hyst": "B31", "eps": "B34", "sw_tail": "B38", "xi": "B41", "s": "B42", "c": "B43", "sw_comp": "B47", "lam": "B50", "p": "B51", "K": "B52", "sw_wear": "B56", "kap": "B59", "ak": "B60", "r": "B61", "sw_feedback": "B65", "beta": "B68", "sw_delay": "B72", "L": "B75", "sw_lmem": "B79", "Hu": "B82", "sw_spatial": "B86", "rho": "B89", "n": "B90"}}, "epidemie": {"file": "Calculateur_Facteur_N_Epidemie_virale.xlsx", "cells": {"B0": "B6", "H": "B7", "A": "B8", "PAR": "B9", "sw_nonstat": "B13", "g": "B16", "d": "B17", "sw_seuil": "B21", "I0": "B24", "S": "B25", "k": "B26", "gam": "B27", "sw_hyst": "B31", "eps": "B34", "sw_tail": "B38", "gpl": "B41", "s": "B42", "c": "B43", "sw_comp": "B47", "lam": "B50", "p": "B51", "K": "B52", "sw_wear": "B56", "kap": "B59", "ak": "B60", "r": "B61", "sw_feedback": "B65", "beta": "B68", "sw_spatial": "B72", "rho": "B75", "n": "B76"}}, "bio": {"file": "Calculateur_Facteur_N_Bioaccumulation.xlsx", "cells": {"B0": "B6", "H": "B7", "A": "B8", "PAR": "B9", "sw_nonstat": "B13", "g": "B16", "d": "B17", "sw_seuil": "B21", "I0": "B24", "S": "B25", "k": "B26", "gam": "B27", "sw_hyst": "B31", "eps": "B34", "sw_tail": "B38", "sig": "B41", "s": "B42", "c": "B43", "sw_comp": "B47", "lam": "B50", "p": "B51", "K": "B52", "sw_horm": "B56", "eta": "B59", "sw_delay": "B63", "L": "B66", "sw_lmem": "B70", "Hu": "B73", "sw_spatial": "B77", "rho": "B80", "n": "B81"}}, "cyber": {"file": "Calculateur_Facteur_N_Cyber.xlsx", "cells": {"B0": "B6", "H": "B7", "A": "B8", "PAR": "B9", "sw_nonstat": "B13", "g": "B16", "d": "B17", "sw_seuil": "B21", "I0": "B24", "S": "B25", "k": "B26", "gam": "B27", "sw_tail": "B31", "gpl": "B34", "s": "B35", "c": "B36", "sw_comp": "B40", "lam": "B43", "p": "B44", "K": "B45", "sw_wear": "B49", "kap": "B52", "ak": "B53", "r": "B54", "sw_feedback": "B58", "beta": "B61", "sw_spatial": "B65", "rho": "B68", "n": "B69"}}};
 async function cxExport(){
   const L = cxL(), U = CX_UI[L], S = cxSys(), st = cxSt(), X = CX_XLSX[S.id], btn = cx$('cx-exp-btn'), note = cx$('cx-exp-note');
   const old = btn.textContent; btn.disabled = true; btn.textContent = U.expBusy;
@@ -4335,7 +4642,7 @@ async function cxExport(){
     let target = rel.getAttribute('Target'); target = target.startsWith('/') ? target.slice(1) : 'xl/' + target;
     let xml = await zip.file(target).async('string');
     for (const [key, addr] of Object.entries(X.cells)){
-      let v = key === 'B0' || key === 'H' || key === 'A' ? st.base[key] : key.startsWith('sw_') ? (st.on[key.slice(3)] ? 1 : 0) : st.p[key];
+      let v = key === 'PAR' ? (CX.par === 'forte' ? 1 : 0) : key === 'B0' || key === 'H' || key === 'A' ? st.base[key] : key.startsWith('sw_') ? (st.on[key.slice(3)] ? 1 : 0) : st.p[key];
       v = Number(v); if (!isFinite(v)) continue;
       const re = new RegExp('<c r="' + addr + '"([^>]*?)(/>|>[\\s\\S]*?</c>)');
       xml = xml.replace(re, (m0, attrs) => '<c r="' + addr + '"' + attrs.replace(/\s+t="[^"]*"/, '') + '><v>' + v + '</v></c>');
