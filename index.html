@@ -576,6 +576,46 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 /* ========= Matrices de morpho-adaptation ========= */
 #view-matrices{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--bg)}
 #view-matrices.active{display:grid}
+#view-disc{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--bg)}
+#view-disc.active{display:grid}
+.th-motto{font-size:17px;color:var(--t1);text-align:center;line-height:1.4;margin:4px 0 2px;font-weight:500}
+.th-chain{display:flex;align-items:stretch;justify-content:center;gap:8px;margin:18px auto 12px;max-width:760px}
+.th-chain .b{flex:1 1 0;background:var(--elev);border:1px solid var(--bord);border-radius:3px;padding:10px 8px;text-align:center}
+.th-chain .b b{display:block;font-family:'Roboto Mono',monospace;font-size:15px;font-weight:500;color:var(--t1)}
+.th-chain .b span{font-size:11px;color:var(--t2)}
+.th-chain .a{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:var(--t2);text-align:center;line-height:1.2}
+.th-chain .a i{font-style:normal;font-size:18px;color:var(--mo);line-height:1.1}
+.inst-card.dc-card{grid-column:1/-1;border-color:var(--th);display:flex;align-items:center;gap:16px}
+.dc-card .ico{margin:0!important}.dc-card .dc-cb{flex:1;min-width:0}.dc-card .desc{margin-bottom:0!important}.dc-card .props{text-align:right}
+#view-disc .dc-jump{margin:-10px 0 24px}
+.dc-upb{background:var(--panel);border:1px solid var(--bord);border-radius:3px;padding:16px 20px;margin-bottom:28px}
+.dc-upb h3{font-size:13px;font-weight:500;color:var(--t1);margin-bottom:4px}
+.dc-upb p{font-size:12.5px;color:var(--t2);line-height:1.6;margin-bottom:12px}
+#dc-up{display:flex;flex-wrap:wrap;gap:6px}
+#dc-up span{font-size:11.5px;color:var(--t1);background:var(--elev);border:1px solid var(--bord);border-radius:3px;padding:4px 9px}
+.dc-fam{margin-bottom:26px}
+.dc-fam h3{font-size:15px;font-weight:500;color:var(--t1);padding-bottom:8px;border-bottom:1px solid var(--bord2)}
+.dc-fam h3 span{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--t2);margin-left:4px}
+.dc-row{display:grid;grid-template-columns:220px minmax(0,1fr) 210px;gap:18px;padding:12px 0;border-bottom:1px solid var(--bord)}
+.dc-n{font-size:13px;font-weight:500;color:var(--t1);line-height:1.4}
+.dc-q{font-size:13px;color:var(--t1);line-height:1.5}
+.dc-r{font-size:11px;color:var(--t2);margin-top:4px;line-height:1.45}
+.dc-r a{color:var(--t2);text-decoration:underline;text-underline-offset:2px}
+.dc-r a:hover{color:var(--r2)}
+.dc-o{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;align-content:flex-start}
+.dc-o span{font-size:10.5px;border:1px solid var(--bord2);border-radius:3px;padding:2px 7px;color:var(--t2);white-space:nowrap}
+.dc-o .oV{border-color:var(--r2);color:var(--r2)}.dc-o .oD{border-color:var(--th);color:var(--th)}
+.dc-mine{margin-top:34px;background:var(--panel);border:1px solid var(--r2);border-radius:4px;padding:28px 28px 22px}
+.dc-def{font-size:17px;line-height:1.5;color:var(--t1);margin-bottom:20px;max-width:760px}
+.dc-mg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.dc-mg>div{background:var(--elev);border:1px solid var(--bord);border-radius:3px;padding:14px 16px}
+.dc-mg h4{font-size:12.5px;font-weight:500;color:var(--r2);margin-bottom:5px}
+.dc-mg p{font-size:12.5px;color:var(--t1);line-height:1.6}
+.dc-why{font-size:13px;color:var(--t2);line-height:1.65;margin-top:18px}
+.dc-why strong{color:var(--t1);font-weight:500}
+.dc-mine .mx-cross{flex-wrap:wrap;gap:8px}
+@media(max-width:820px){.dc-row{grid-template-columns:1fr;gap:5px}.dc-o{justify-content:flex-start;margin-top:3px}.dc-mg{grid-template-columns:1fr}.dc-mine{padding:20px 16px}.dc-card{flex-wrap:wrap}.dc-card .props{text-align:left;flex:0 0 100%}}
+@media(max-width:560px){.th-chain{flex-direction:column;gap:4px}.th-chain .a i{transform:rotate(90deg)}.th-motto{font-size:15px}}
 .mx-pre{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
 .mx-pre div{background:var(--panel);border:1px solid var(--bord);border-radius:3px;padding:14px 16px;font-size:12px;line-height:1.6;color:var(--t2)}
 .mx-pre strong{color:var(--t1);font-weight:500}
@@ -855,8 +895,11 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     </div>
     <div class="theorem-box">
       <div class="label" data-i18n="theorem.label">Énoncé — Théorème de filiation causale et naturelle</div>
+      <div class="th-motto" data-i18n="th.motto">On ne choisit pas la forme d’un coût. On l’hérite du système qui le génère.</div>
       <div class="formula">C(t) = F[X(t)]</div>
       <p class="desc" data-i18n-html="theorem.desc">où <strong>F</strong> est un opérateur de filiation dont la forme est <em>morpho-adaptée</em> au générateur X(t) — c'est-à-dire dont la morphologie mathématique préserve <strong>l'ensemble</strong> des propriétés dynamiques du système naturel producteur. Un modèle qui trahit cette filiation sur une ou plusieurs propriétés est <strong style="color:var(--dy)">dysmorphique</strong>.</p>
+      <div class="th-chain"><div class="b"><b>S</b><span data-i18n="th.c1">le système générateur</span></div><div class="a"><span data-i18n="th.l1">filiation du modèle</span><i>→</i></div><div class="b"><b>X(t)</b><span data-i18n="th.c2">son phénomène</span></div><div class="a"><span data-i18n="th.l2">filiation du coût</span><i>→</i></div><div class="b"><b>C(t)</b><span data-i18n="th.c3">son coût</span></div></div>
+      <p class="desc" data-i18n="th.chain">La chaîne peut rompre à deux endroits : entre le système et son phénomène, puis entre le phénomène et son coût. <strong>Le théorème exige que les propriétés survivent jusqu’au coût.</strong></p>
     </div>
     <div class="video-section">
       <div class="video-label" data-i18n="video.label">La loi en 80 secondes</div>
@@ -891,8 +934,9 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div class="inst-card" onclick="openPrincipe()" style="border-color:var(--r2)"><span class="ico">⚖</span><div class="cat" data-i18n="card.principe.cat">Principe de méthode</div><div class="n" data-i18n="card.principe.n">Sincérité de coûtenance</div><div class="desc" data-i18n="card.principe.d">Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Sept déclarations conditionnent la sincérité.</div><div class="props" data-i18n-html="card.principe.p">Ni sous-estimer<br>ni surestimer</div></div>
       <div class="inst-card" onclick="openMatrices()" style="border-color:var(--mo)"><span class="ico">▦</span><div class="cat" data-i18n="card.matrices.cat">Outillage du théorème</div><div class="n" data-i18n="card.matrices.n">Matrices de morpho-adaptation</div><div class="desc" data-i18n="card.matrices.d">Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.</div><div class="props" data-i18n-html="card.matrices.p">8 matrices · 55 propriétés<br>morpho-adapté ↔ dysmorphique</div></div>
       <div class="inst-card" onclick="openCalc()" style="border-color:var(--r2)"><span class="ico">⚖︎</span><div class="cat" data-i18n="card.calc.cat">Démonstrateur</div><div class="n" data-i18n="card.calc.n">Calculateur du Facteur N</div><div class="desc" data-i18n="card.calc.d">Du coût standard au coût morpho-adapté, opérateur par opérateur, pour chacun des quatre systèmes.</div><div class="props" data-i18n-html="card.calc.p">4 systèmes · propriétés propres à chacun<br>formules visibles</div></div>
+      <div class="inst-card dc-card" onclick="openDisc()"><span class="ico">🧭</span><div class="dc-cb"><div class="cat" data-i18n="card.disc.cat">Situer la démarche</div><div class="n" data-i18n="card.disc.n">Disciplines</div><div class="desc" data-i18n="card.disc.d">Les principales disciplines qui relient lois de la nature et économie, et la place de la physique mathématique financière parmi elles.</div></div><div class="props" data-i18n="card.disc.p">25 disciplines · 4 familles<br>+ 1 programme de recherche</div></div>
     </div>
-    <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, et deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), et un <strong>calculateur</strong> du Facteur N.</div>
+    <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.</div>
   </div>
 </div>
 
@@ -1388,6 +1432,27 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     <div class="ps-note" data-i18n="mx.note">Les matrices sont une carte des lieux de choix, non une encyclopédie close. Elles se densifient par système cible (bâti, infrastructures, écosystèmes, santé, chaînes logistiques). Un outil cité n'est morpho-adapté que s'il est calibrable sur les données disponibles : la disponibilité d'un opérateur ne vaut pas son estimation.</div>
 
     <div class="mx-cross"><button onclick="openPrincipe()" data-i18n="mx.back">← Principe de sincérité de coûtenance</button></div>
+  </div>
+</div>
+
+<!-- DISCIPLINES -->
+<div class="view" id="view-disc">
+  <div class="ps-wrap">
+    <div class="ps-eyebrow" data-i18n="dc.eyebrow">Situer la démarche</div>
+    <h2 class="ps-title" data-i18n="dc.title">Lois de la nature et économie : les disciplines</h2>
+    <p class="ps-lede" data-i18n="dc.lede">Plusieurs disciplines relient déjà les lois de la nature et l’économie. Chacune pose sa question et s’arrête à un endroit différent : le <em>phénomène</em>, la <em>décision</em>, ou le <em>coût</em>.</p>
+    <div class="mx-cross dc-jump"><button onclick="discMine()" data-i18n="dc.jump">↓ Aller à la physique mathématique financière</button></div>
+    <div class="dc-upb"><h3 data-i18n="dc.up.t">Sciences amont</h3><p data-i18n="dc.up.d">Elles décrivent le système, ou fournissent les outils pour le décrire, sans parler de coût. C’est d’elles que viennent les propriétés que le coût devra conserver.</p><div id="dc-up"></div></div>
+    <div id="dc-root"></div>
+    <div class="ps-note" data-i18n="dc.note">Liste des principales disciplines, non close. Une référence repère est donnée pour chacune ; ce n’est pas toujours le texte fondateur. La sortie indiquée est la sortie principale, à titre indicatif : les frontières entre disciplines se recouvrent.</div>
+    <section class="dc-mine" id="dc-mine">
+      <div class="ps-eyebrow" data-i18n="dc.m.eyebrow">Programme de recherche proposé par Thibault Njeckil</div>
+      <h2 class="ps-title" data-i18n="dc.m.title">Physique mathématique financière</h2>
+      <p class="dc-def" data-i18n="dc.m.def">Étudie comment les propriétés d’un système générateur se transmettent à son coût.</p>
+      <div class="dc-mg"><div><h4 data-i18n="dc.m1.t">Sa loi</h4><p data-i18n="dc.m1.d">Le Théorème de Filiation Causale et Naturelle : C(t) = F[X(t)]. Le coût conserve les propriétés du système établies par l’état de la recherche.</p></div><div><h4 data-i18n="dc.m2.t">Sa mesure</h4><p data-i18n="dc.m2.d">Le Facteur N : l’écart entre le coût qui conserve ces propriétés et celui qui les perd.</p></div><div><h4 data-i18n="dc.m3.t">Sa règle de déclaration</h4><p data-i18n="dc.m3.d">Le Principe de sincérité : aucune propriété n’est écartée en silence.</p></div><div><h4 data-i18n="dc.m4.t">Ce qui la distingue</h4><p data-i18n="dc.m4.d">À la connaissance de l’auteur, aucune autre discipline ne fait de cette transmission une obligation.</p></div></div>
+      <p class="dc-why" data-i18n="dc.m.why">Personne ne peut l’écrire seul : <strong>le physicien décrit, le mathématicien traduit, le financier chiffre.</strong> Elle ne remplace aucune des disciplines ci-dessus ; elle relie leurs résultats jusqu’au coût.</p>
+      <div class="mx-cross"><button onclick="openPrincipe()" data-i18n="dc.b1">→ Principe de sincérité</button><button onclick="openMatrices()" data-i18n="dc.b2">→ Matrices</button><button onclick="openCalc()" data-i18n="dc.b3">→ Calculateur du Facteur N</button></div>
+    </section>
   </div>
 </div>
 
@@ -2264,6 +2329,7 @@ function openPolycrise() {
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
+  document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-polycrise').classList.add('active');
@@ -2378,6 +2444,7 @@ function openRecits() {
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
+  document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-recits').classList.add('active');
@@ -2443,6 +2510,7 @@ function openBoucle() {
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
+  document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-boucle').classList.add('active');
@@ -2495,6 +2563,7 @@ function openRegime() {
   document.getElementById('view-boucle').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
+  document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-regime').classList.add('active');
@@ -2515,6 +2584,7 @@ function openEcart() {
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.add('active');
   document.getElementById('view-calc').classList.remove('active');
+  document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('crumb-home').classList.remove('active');
   document.getElementById('crumb-inst').textContent = 'Écart structurel';
@@ -2531,6 +2601,7 @@ function openPrincipe() {
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
+  document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.add('active');
   document.getElementById('crumb-home').classList.remove('active');
@@ -2591,6 +2662,7 @@ function goHome() {
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
+  document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('crumb-home').classList.add('active');
@@ -2631,6 +2703,7 @@ function openInstance(id) {
   document.getElementById('view-regime').classList.remove('active');
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
+  document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-instance').classList.add('active');
@@ -2851,7 +2924,7 @@ const I18N = {
     'card.principe.cat': 'Principe de méthode',
     'card.principe.n': 'Sincérité de coûtenance',
     'card.principe.d': "Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Sept déclarations conditionnent la sincérité.",
-    'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, et deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), et un <strong>calculateur</strong> du Facteur N.',
+    'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.',
     // Demo prompt
     'prompt.text': '<b>Démo guidée</b> — parcourt les 10 vues en ~2 minutes. Démarrage automatique dans <span id="demo-countdown">10</span>s, ou explorez librement ci-dessous.',
     'prompt.cancel': 'Annuler',
@@ -3049,6 +3122,39 @@ const I18N = {
     'ps.d7.d': "Faible ou forte ? En faible, toute perte reste compensable et le chiffre se lit en coût-bénéfice. En forte, au-delà de la distance d’état, la perte ne se compense plus : le chiffre n’en est qu’une borne inférieure, et la décision suit d’abord la contrainte physique.",
     'ps.art': "<strong>Articulation avec le théorème.</strong> Le <strong>Théorème de Filiation Naturelle</strong> est <em>ontologique</em> : il dit que le coût hérite de la forme du système générateur. Le <strong>Principe de sincérité de coûtenance</strong> est <em>épistémique</em> : il dit que toute publication d'un coût doit déclarer la généalogie méthodologique qui l'a produite. Les deux ensemble forment une discipline de <strong>coûtenance</strong> : ce qui doit être représenté, et ce qui doit être déclaré de ce que l'on représente.",
     'ps.note': "Une déclaration manquante parmi les sept suffit à placer le chiffre hors du cadre de sincérité ici défini, indépendamment de la rigueur statistique du calcul qui l'a produit. Un chiffre sans généalogie méthodologique reste évaluable, mais pas tenu pour sincère au sens de la <strong>coûtenance</strong> : l'écart entre ce que le chiffre présente et ce que sa méthode voit effectivement reste à la charge de celui qui le publie.",
+    "card.disc.cat": "Situer la démarche",
+    "card.disc.n": "Disciplines",
+    "card.disc.d": "Les principales disciplines qui relient lois de la nature et économie, et la place de la physique mathématique financière parmi elles.",
+    "card.disc.p": "25 disciplines · 4 familles<br>+ 1 programme de recherche",
+    "th.motto": "On ne choisit pas la forme d’un coût. On l’hérite du système qui le génère.",
+    "th.c1": "le système générateur",
+    "th.c2": "son phénomène",
+    "th.c3": "son coût",
+    "th.l1": "filiation du modèle",
+    "th.l2": "filiation du coût",
+    "th.chain": "La chaîne peut rompre à deux endroits : entre le système et son phénomène, puis entre le phénomène et son coût. <strong>Le théorème exige que les propriétés survivent jusqu’au coût.</strong>",
+    "dc.eyebrow": "Situer la démarche",
+    "dc.title": "Lois de la nature et économie : les disciplines",
+    "dc.lede": "Plusieurs disciplines relient déjà les lois de la nature et l’économie. Chacune pose sa question et s’arrête à un endroit différent : le <em>phénomène</em>, la <em>décision</em>, ou le <em>coût</em>.",
+    "dc.jump": "↓ Aller à la physique mathématique financière",
+    "dc.up.t": "Sciences amont",
+    "dc.up.d": "Elles décrivent le système, ou fournissent les outils pour le décrire, sans parler de coût. C’est d’elles que viennent les propriétés que le coût devra conserver.",
+    "dc.note": "Liste des principales disciplines, non close. Une référence repère est donnée pour chacune ; ce n’est pas toujours le texte fondateur. La sortie indiquée est la sortie principale, à titre indicatif : les frontières entre disciplines se recouvrent.",
+    "dc.m.eyebrow": "Programme de recherche proposé par Thibault Njeckil",
+    "dc.m.title": "Physique mathématique financière",
+    "dc.m.def": "Étudie comment les propriétés d’un système générateur se transmettent à son coût.",
+    "dc.m1.t": "Sa loi",
+    "dc.m1.d": "Le Théorème de Filiation Causale et Naturelle : C(t) = F[X(t)]. Le coût conserve les propriétés du système établies par l’état de la recherche.",
+    "dc.m2.t": "Sa mesure",
+    "dc.m2.d": "Le Facteur N : l’écart entre le coût qui conserve ces propriétés et celui qui les perd.",
+    "dc.m3.t": "Sa règle de déclaration",
+    "dc.m3.d": "Le Principe de sincérité : aucune propriété n’est écartée en silence.",
+    "dc.m4.t": "Ce qui la distingue",
+    "dc.m4.d": "À la connaissance de l’auteur, aucune autre discipline ne fait de cette transmission une obligation.",
+    "dc.m.why": "Personne ne peut l’écrire seul : <strong>le physicien décrit, le mathématicien traduit, le financier chiffre.</strong> Elle ne remplace aucune des disciplines ci-dessus ; elle relie leurs résultats jusqu’au coût.",
+    "dc.b1": "→ Principe de sincérité",
+    "dc.b2": "→ Matrices",
+    "dc.b3": "→ Calculateur du Facteur N",
     'card.matrices.cat': 'Outillage du théorème',
     'card.matrices.n': 'Matrices de morpho-adaptation',
     'card.matrices.d': "Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.",
@@ -3245,7 +3351,7 @@ const I18N = {
     'card.principe.cat': 'Principle of method',
     'card.principe.n': 'Costing Sincerity',
     'card.principe.d': 'A figure is sincere if it neither understates costs nor overstates coverages. Seven declarations condition sincerity.',
-    'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit), five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach, and two <strong>method complements</strong> (the Sincerity Principle and the Morpho-adaptation matrices), and a Factor N <strong>calculator</strong>.',
+    'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit), five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach, two <strong>method complements</strong> (the Sincerity Principle and the Morpho-adaptation matrices), a Factor N <strong>calculator</strong>, and a map of the <strong>disciplines</strong>.',
     // Demo prompt
     'prompt.text': '<b>Guided demo</b> — walks through the 10 views in ~2 minutes. Auto-starts in <span id="demo-countdown">10</span>s, or explore freely below.',
     'prompt.cancel': 'Cancel',
@@ -3432,6 +3538,39 @@ const I18N = {
     'ps.d7.d': "Weak or strong? Under weak, every loss remains compensable and the figure reads as cost-benefit. Under strong, beyond the state distance, the loss can no longer be compensated: the figure is only a lower bound, and the decision follows the physical constraint first.",
     'ps.art': "<strong>Articulation with the theorem.</strong> The <strong>Natural Filiation Theorem</strong> is <em>ontological</em>: it states that cost inherits the form of the generating system. The <strong>Costing Sincerity Principle</strong> is <em>epistemic</em>: it states that any publication of a cost must declare the methodological lineage that produced it. Together they form a discipline of <strong>costing</strong>: what must be represented, and what must be declared about what is represented.",
     'ps.note': "A single missing declaration among the seven is enough to place the figure outside the sincerity framework defined here, independently of the statistical rigor of the calculation that produced it. A figure without methodological lineage remains evaluable, but is not held as sincere in the sense of <strong>costing</strong>: the gap between what the figure presents and what its method actually sees remains the responsibility of the one who publishes it.",
+    "card.disc.cat": "Positioning",
+    "card.disc.n": "Disciplines",
+    "card.disc.d": "The main disciplines linking laws of nature and economics, and where financial mathematical physics stands among them.",
+    "card.disc.p": "25 disciplines · 4 families<br>+ 1 research programme",
+    "th.motto": "The form of a cost is not chosen. It is inherited from the system that generates it.",
+    "th.c1": "the generating system",
+    "th.c2": "its phenomenon",
+    "th.c3": "its cost",
+    "th.l1": "filiation of the model",
+    "th.l2": "filiation of the cost",
+    "th.chain": "The chain can break in two places: between the system and its phenomenon, then between the phenomenon and its cost. <strong>The theorem requires the properties to survive all the way to the cost.</strong>",
+    "dc.eyebrow": "Positioning",
+    "dc.title": "Laws of nature and economics: the disciplines",
+    "dc.lede": "Several disciplines already link the laws of nature and economics. Each asks its own question and stops at a different point: the <em>phenomenon</em>, the <em>decision</em>, or the <em>cost</em>.",
+    "dc.jump": "↓ Go to financial mathematical physics",
+    "dc.up.t": "Upstream sciences",
+    "dc.up.d": "They describe the system, or provide the tools to describe it, without mentioning cost. They are where the properties the cost will have to preserve come from.",
+    "dc.note": "A list of the main disciplines, not a closed one. One landmark reference is given for each; it is not always the founding text. The output shown is the main one, as an indication: the boundaries between disciplines overlap.",
+    "dc.m.eyebrow": "Research programme proposed by Thibault Njeckil",
+    "dc.m.title": "Financial mathematical physics",
+    "dc.m.def": "Studies how the properties of a generating system are passed on to its cost.",
+    "dc.m1.t": "Its law",
+    "dc.m1.d": "The Causal and Natural Filiation Theorem: C(t) = F[X(t)]. The cost preserves the properties of the system established by the state of research.",
+    "dc.m2.t": "Its measure",
+    "dc.m2.d": "Factor N: the gap between the cost that preserves these properties and the one that loses them.",
+    "dc.m3.t": "Its disclosure rule",
+    "dc.m3.d": "The Sincerity Principle: no property is left out in silence.",
+    "dc.m4.t": "What sets it apart",
+    "dc.m4.d": "To the author’s knowledge, no other discipline makes this transmission an obligation.",
+    "dc.m.why": "No one can write it alone: <strong>the physicist describes, the mathematician translates, the financier quantifies.</strong> It replaces none of the disciplines above; it carries their results through to the cost.",
+    "dc.b1": "→ Sincerity Principle",
+    "dc.b2": "→ Matrices",
+    "dc.b3": "→ Factor N calculator",
     'card.matrices.cat': 'Theorem toolset',
     'card.matrices.n': 'Morpho-adaptation matrices',
     'card.matrices.d': 'For each property of the generating system, the mathematical tool that preserves it and the one that loses it. Eight matrices, three families.',
@@ -3790,6 +3929,75 @@ function renderMatrices() {
   });
   root.innerHTML = h;
 }
+
+// ======== Disciplines reliant lois de la nature et économie ========
+// o : P = phénomène, D = décision, V = coût ou valeur (sortie principale, à titre indicatif)
+const DISC = [
+ { fr:'Physique et économie', en:'Physics and economics', d:[
+  {fr:['Éconophysique','Quelles lois statistiques suivent les prix et les marchés ?'], en:['Econophysics','Which statistical laws do prices and markets follow?'], o:'P', r:'Mantegna & Stanley (1999), An Introduction to Econophysics, Cambridge University Press'},
+  {fr:['Finance quantique','Que devient le prix d’une option écrit avec les mathématiques de la mécanique quantique ? Le mot désigne aussi l’usage d’ordinateurs quantiques en finance.'], en:['Quantum finance','What does an option price become when written with the mathematics of quantum mechanics? The term also covers the use of quantum computers in finance.'], o:'V', r:'Baaquie (2004), Quantum Finance, Cambridge University Press'},
+  {fr:['Finance fractale','Comment décrire des prix qui sautent et dont les extrêmes sont fréquents ?'], en:['Fractal finance','How to describe prices that jump and whose extremes are frequent?'], o:'P', r:'Mandelbrot (1963), The Variation of Certain Speculative Prices, Journal of Business', doi:'10.1086/294632'},
+  {fr:['Thermoéconomie','Combien coûte un système énergétique, pertes thermodynamiques comprises ?'], en:['Thermoeconomics','What does an energy system cost, thermodynamic losses included?'], o:'VD', r:'El-Sayed (2003), The Thermoeconomics of Energy Conversions, Elsevier'},
+  {fr:['Économie biophysique','De quelle énergie une économie a-t-elle besoin pour produire sa richesse ?'], en:['Biophysical economics','How much energy does an economy need to produce its wealth?'], o:'P', r:'Hall & Klitgaard (2012), Energy and the Wealth of Nations, Springer'},
+  {fr:['Économie de la complexité','Que devient l’économie quand elle n’est pas à l’équilibre ?'], en:['Complexity economics','What does the economy become when it is not at equilibrium?'], o:'P', r:'Arthur (2021), Foundations of complexity economics, Nature Reviews Physics', doi:'10.1038/s42254-020-00273-3'}
+ ]},
+ { fr:'Nature et économie', en:'Nature and economics', d:[
+  {fr:['Bioéconomie','Que change la loi de l’entropie au processus économique ? Le mot désigne aussi, aujourd’hui, l’économie de la biomasse.'], en:['Bioeconomics','What does the entropy law change in the economic process? Today, the term also refers to the biomass economy.'], o:'P', r:'Georgescu-Roegen (1971), The Entropy Law and the Economic Process, Harvard University Press'},
+  {fr:['Économie écologique','Comment l’économie tient-elle dans les limites des écosystèmes ?'], en:['Ecological economics','How does the economy fit within the limits of ecosystems?'], o:'PD', r:'Costanza (1989), What is ecological economics?, Ecological Economics'},
+  {fr:['Économie de l’environnement','Comment donner un prix aux dommages que le marché ignore ?'], en:['Environmental economics','How to put a price on damages the market ignores?'], o:'VD', r:'Baumol & Oates (1988), The Theory of Environmental Policy, Cambridge University Press'},
+  {fr:['Économie des ressources naturelles','À quel rythme extraire une ressource épuisable ?'], en:['Natural resource economics','At what pace should an exhaustible resource be extracted?'], o:'D', r:'Hotelling (1931), The Economics of Exhaustible Resources, Journal of Political Economy'},
+  {fr:['Économie des pêches et des forêts','Combien prélever sans épuiser le stock ?'], en:['Fisheries and forest economics','How much can be harvested without exhausting the stock?'], o:'D', r:'Clark (1976), Mathematical Bioeconomics, Wiley'},
+  {fr:['Hydroéconomie','Comment répartir l’eau selon sa valeur économique ?'], en:['Hydro-economics','How to allocate water according to its economic value?'], o:'VD', r:'Harou et al. (2009), Hydro-economic models, Journal of Hydrology', doi:'10.1016/j.jhydrol.2009.06.037'},
+  {fr:['Économie agricole','Que deviennent les récoltes quand la température franchit un seuil ?'], en:['Agricultural economics','What happens to harvests when temperature crosses a threshold?'], o:'P', r:'Schlenker & Roberts (2009), Nonlinear temperature effects, PNAS', doi:'10.1073/pnas.0906865106'},
+  {fr:['Écologie industrielle','Où vont la matière et l’énergie qu’une économie utilise ?'], en:['Industrial ecology','Where do the matter and energy used by an economy go?'], o:'P', r:'Ayres & Kneese (1969), Production, Consumption, and Externalities, American Economic Review'},
+  {fr:['Économie du climat','Combien coûte le réchauffement, et de combien réduire les émissions ?'], en:['Climate economics','What does warming cost, and by how much should emissions be cut?'], o:'VD', r:'Barrage & Nordhaus (2024), DICE-2023, PNAS', doi:'10.1073/pnas.2312030121'}
+ ]},
+ { fr:'Risque et finance', en:'Risk and finance', d:[
+  {fr:['Mathématiques financières','Quelle est la valeur d’un actif, d’un contrat ou d’un projet ?'], en:['Mathematical finance','What is an asset, a contract or a project worth?'], o:'V', r:'Black & Scholes (1973), The Pricing of Options and Corporate Liabilities, Journal of Political Economy'},
+  {fr:['Actuariat','Quelle prime demander pour couvrir un risque ?'], en:['Actuarial science','What premium should be charged to cover a risk?'], o:'V', r:'Bühlmann (1970), Mathematical Methods in Risk Theory, Springer', doi:'10.1007/978-3-540-30711-2'},
+  {fr:['Théorie de la ruine','Quelle est la probabilité qu’un assureur épuise ses réserves ?'], en:['Ruin theory','How likely is an insurer to exhaust its reserves?'], o:'V', r:'Asmussen & Albrecher (2010), Ruin Probabilities, World Scientific'},
+  {fr:['Modélisation des catastrophes','Quelles pertes un aléa extrême peut-il causer ?'], en:['Catastrophe modelling','What losses can an extreme hazard cause?'], o:'V', r:'Grossi & Kunreuther (2005), Catastrophe Modeling, Springer', doi:'10.1007/b100669'},
+  {fr:['Fiabilité et maintenance','Quand remplacer une pièce avant qu’elle casse ?'], en:['Reliability and maintenance','When should a part be replaced before it breaks?'], o:'D', r:'Barlow & Hunter (1960), Optimum Preventive Maintenance Policies, Operations Research', doi:'10.1287/opre.8.1.90'},
+  {fr:['Finance climat','Comment le risque climatique se propage-t-il dans le système financier ?'], en:['Climate finance','How does climate risk spread through the financial system?'], o:'V', r:'Battiston et al. (2017), A climate stress-test of the financial system, Nature Climate Change', doi:'10.1038/nclimate3255'}
+ ]},
+ { fr:'Vivant, numérique et économie', en:'Life, digital systems and economics', d:[
+  {fr:['Épidémiologie économique','Comment une épidémie et les comportements s’influencent-ils ?'], en:['Economic epidemiology','How do an epidemic and behaviours influence each other?'], o:'PD', r:'Philipson (2000), Economic epidemiology and infectious diseases, Handbook of Health Economics'},
+  {fr:['Économie de la santé','Comment financer et assurer des soins dont le besoin est incertain ?'], en:['Health economics','How to fund and insure care when the need for it is uncertain?'], o:'VD', r:'Arrow (1963), Uncertainty and the Welfare Economics of Medical Care, American Economic Review'},
+  {fr:['Neuroéconomie','Que se passe-t-il dans le cerveau quand il fait un choix économique ?'], en:['Neuroeconomics','What happens in the brain when it makes an economic choice?'], o:'P', r:'Camerer, Loewenstein & Prelec (2005), Neuroeconomics, Journal of Economic Literature', doi:'10.1257/0022051053737843'},
+  {fr:['Économie de la cybersécurité','Combien investir pour protéger une information ?'], en:['Cybersecurity economics','How much should be invested to protect information?'], o:'D', r:'Gordon & Loeb (2002), The Economics of Information Security Investment, ACM TISSEC', doi:'10.1145/581271.581274'}
+ ]}
+];
+const DISC_UP = {
+ fr:['physique statistique','thermodynamique','mécanique quantique','mécanique des matériaux','systèmes dynamiques et chaos','calcul fractionnaire','processus stochastiques','valeurs extrêmes','science des réseaux','climatologie','hydrologie','sismologie','écologie','épidémiologie','toxicologie','neurosciences'],
+ en:['statistical physics','thermodynamics','quantum mechanics','mechanics of materials','dynamical systems and chaos','fractional calculus','stochastic processes','extreme values','network science','climatology','hydrology','seismology','ecology','epidemiology','toxicology','neuroscience']
+};
+const DISC_O = { fr:{P:'Phénomène',D:'Décision',V:'Coût ou valeur'}, en:{P:'Phenomenon',D:'Decision',V:'Cost or value'} };
+function discL(){ return (CURRENT_LANG === 'en') ? 'en' : 'fr'; }
+function renderDisc(){
+  const el = document.getElementById('dc-root'); if (!el) return;
+  const L = discL();
+  document.getElementById('dc-up').innerHTML = DISC_UP[L].map(x => '<span>' + esc(x) + '</span>').join('');
+  el.innerHTML = DISC.map(f => '<section class="dc-fam"><h3>' + esc(f[L]) + ' <span>' + f.d.length + '</span></h3>' + f.d.map(d =>
+    '<div class="dc-row"><div class="dc-n">' + esc(d[L][0]) + '</div><div class="dc-q">' + esc(d[L][1]) + '<div class="dc-r">' +
+    (d.doi ? '<a href="https://doi.org/' + d.doi + '" target="_blank" rel="noopener">' + esc(d.r) + '</a>' : esc(d.r)) + '</div></div><div class="dc-o">' +
+    d.o.split('').map(k => '<span class="o' + k + '">' + DISC_O[L][k] + '</span>').join('') + '</div></div>').join('') + '</section>').join('');
+}
+function openDisc(){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-disc').classList.add('active');
+  document.getElementById('crumb-home').classList.remove('active');
+  const ci = document.getElementById('crumb-inst');
+  ci.textContent = 'Disciplines'; ci.style.display = 'inline';
+  document.getElementById('sep-inst').style.display = 'inline';
+  renderDisc();
+  const w = document.querySelector('#view-disc .ps-wrap'); if (w) w.scrollTop = 0;
+}
+// Sur mobile la page entière défile : chaque vue s'ouvre en haut
+['openInstance','openPolycrise','openRecits','openBoucle','openRegime','openEcart','openPrincipe','openMatrices','openCalc','openDisc','goHome'].forEach(n => {
+  const f = window[n]; if (typeof f !== 'function') return;
+  window[n] = function(){ const x = f.apply(this, arguments); window.scrollTo(0, 0); document.body.scrollTop = 0; return x; };
+});
+function discMine(){ document.getElementById('dc-mine').scrollIntoView({behavior:'smooth', block:'start'}); }
 
 function openMatrices() {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -4697,6 +4905,7 @@ function setLang(lang) {
   updateVideoSrc(lang);
   renderMatrices();
   renderMxMap();
+  renderDisc();
   cxRefresh();
   if (document.getElementById('view-matrices').classList.contains('active')) {
     document.getElementById('crumb-inst').textContent = MX_UI[lang].crumb;
