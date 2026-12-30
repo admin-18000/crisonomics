@@ -601,6 +601,7 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 .eth-card .ico{color:var(--st)}
 .eth-p{font-size:15.5px;color:var(--t1);line-height:1.75;margin:0 0 18px}
 .eth-p.eth-lead{margin-top:18px}
+.eth-p.eth-c{padding-left:20px}
 #view-ethique .loi-v{margin:26px 0}
 .mx-cross.th-loi{justify-content:center;margin:14px 0 2px}
 .cx-demo{font-size:12.5px;color:var(--t2);line-height:1.6;margin-top:12px}
@@ -966,7 +967,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div class="inst-card" onclick="openMatrices()" style="border-color:var(--mo)"><span class="ico">▦</span><div class="cat" data-i18n="card.matrices.cat">Outillage du théorème</div><div class="n" data-i18n="card.matrices.n">Matrices de morpho-adaptation</div><div class="desc" data-i18n="card.matrices.d">Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.</div><div class="props" data-i18n-html="card.matrices.p">8 matrices · 55 propriétés<br>morpho-adapté ↔ dysmorphique</div></div>
       <div class="inst-card" onclick="openCalc()" style="border-color:var(--r2)"><span class="ico">⚖︎</span><div class="cat" data-i18n="card.calc.cat">Démonstrateur</div><div class="n" data-i18n="card.calc.n">Calculateur du Facteur N</div><div class="desc" data-i18n="card.calc.d">Du coût standard au coût morpho-adapté, opérateur par opérateur, pour chacun des quatre systèmes.</div><div class="props" data-i18n-html="card.calc.p">4 systèmes · propriétés propres à chacun<br>formules visibles</div></div>
       <div class="inst-card dc-card loi-card" onclick="openLoi()"><span class="ico">§</span><div class="dc-cb"><div class="cat" data-i18n="card.loi.cat">Forme normative du théorème</div><div class="n" data-i18n="card.loi.n">La loi de filiation</div><div class="desc" data-i18n="card.loi.d">Ce que le théorème impose à un modèle de coût, en dix articles et un verdict.</div></div><div class="props" data-i18n="card.loi.p">3 parties · 10 articles<br>1 verdict</div></div>
-      <div class="inst-card dc-card eth-card" onclick="openEthique()"><span class="ico">◎</span><div class="dc-cb"><div class="cat" data-i18n="card.eth.cat">Responsabilité</div><div class="n" data-i18n="card.eth.n">Éthique épistémique</div><div class="desc" data-i18n="card.eth.d">Ce que l’on n’a plus le droit d’ignorer.</div></div><div class="props" data-i18n="card.eth.p">3 cas · 2 exemples</div></div>
+      <div class="inst-card dc-card eth-card" onclick="openEthique()"><span class="ico">◎</span><div class="dc-cb"><div class="cat" data-i18n="card.eth.cat">Responsabilité</div><div class="n" data-i18n="card.eth.n">Éthique épistémique</div><div class="desc" data-i18n="card.eth.d">Ce que l’on n’a plus le droit d’ignorer.</div></div><div class="props" data-i18n="card.eth.p">3 situations · 2 exemples</div></div>
       <div class="inst-card dc-card" onclick="openDisc()"><span class="ico">🧭</span><div class="dc-cb"><div class="cat" data-i18n="card.disc.cat">Situer la démarche</div><div class="n" data-i18n="card.disc.n">Disciplines</div><div class="desc" data-i18n="card.disc.d">Les principales disciplines qui relient lois de la nature et économie, et la place de la physique mathématique financière parmi elles.</div></div><div class="props" data-i18n="card.disc.p">25 disciplines · 4 familles<br>+ 1 programme de recherche</div></div>
     </div>
     <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), la <strong>loi de filiation</strong>, une <strong>éthique épistémique</strong>, un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.</div>
@@ -1467,14 +1468,14 @@ details.cx-calcd[open] summary::before{content:"▾ "}
   <div class="ps-wrap loi-w">
     <div class="ps-eyebrow" data-i18n="eth.eyebrow">Responsabilité</div>
     <h2 class="ps-title" data-i18n="eth.title">Éthique épistémique</h2>
-    <p class="eth-p eth-lead" data-i18n="eth.1">L’éthique épistémique d’un modèle dépend de ce que l’on pouvait savoir au moment de le construire.</p>
-    <p class="eth-p" data-i18n="eth.2">Si une propriété du système n’est pas encore établie, nul ne peut reprocher au modèle de l’ignorer.</p>
-    <p class="eth-p" data-i18n="eth.3">Si elle est établie mais que l’outil mathématique pour la représenter n’existe pas encore, la limite est celle de la science : le devoir est alors de la déclarer, sans la masquer par un outil inadapté ni la compter pour zéro.</p>
-    <p class="eth-p" data-i18n="eth.4">Si la propriété est établie et que l’outil existe, l’écarter devient un choix, et ce choix engage celui qui le fait : il doit le nommer, le justifier et montrer que son effet est négligeable ; s’il ne peut pas le mesurer, il doit le dire. Ne pas connaître l’outil n’excuse que celui qui l’a cherché.</p>
-    <p class="eth-p" data-i18n="eth.5">Cette frontière se déplace avec le savoir : un même modèle peut être un progrès à une époque et une faute à une autre.</p>
-    <div class="loi-v"><p data-i18n="eth.6">L’épistémologie dit ce que l’on peut savoir ; l’éthique épistémique dit ce que l’on n’a plus le droit d’ignorer.</p></div>
-    <p class="eth-p" data-i18n="eth.7">La mécanique de Newton suffit encore pour calculer un pont, où l’effet de la relativité est négligeable ; un GPS qui l’ignorerait accumulerait une dizaine de kilomètres d’erreur par jour.</p>
-    <p class="eth-p" data-i18n="eth.8">De même, calculer une canicule « centennale » en supposant le climat stable était légitime en 1960 ; le faire aujourd’hui sans le dire, c’est écarter une dérive établie que l’on sait modéliser.</p>
+    <p class="eth-p eth-lead" data-i18n="eth.1">L’éthique épistémique d’un modèle dépend de ce que l’on pouvait savoir au moment de le construire. Ce savoir dépasse presque toujours une seule personne, car un système ne s’arrête pas aux frontières d’une discipline. Nul n’est tenu de tout savoir ; ce qui est exigé, c’est une intelligence collective et systémique, qui réunit les disciplines dont le système relève. Dès que l’une d’elles a démontré une propriété, cette propriété s’impose à toutes les autres.</p>
+    <p class="eth-p" data-i18n="eth.2">Trois situations se présentent alors.</p>
+    <p class="eth-p eth-c" data-i18n="eth.3">Aucune discipline, seule ou avec les autres, n’a encore démontré la propriété : nul ne peut reprocher au modèle de l’ignorer, à condition qu’elles aient été réunies pour la chercher.</p>
+    <p class="eth-p eth-c" data-i18n="eth.4">La propriété est démontrée, mais l’outil mathématique pour la représenter n’existe pas encore : la limite est celle de la science. Le devoir est de la déclarer, sans la masquer par un outil inadapté ni la compter pour zéro.</p>
+    <p class="eth-p eth-c" data-i18n="eth.5">La propriété est démontrée et l’outil existe : l’écarter devient un choix, et ce choix engage ceux qui le font. Ils doivent le nommer, le justifier et montrer que son effet est négligeable ; s’ils ne peuvent pas le mesurer, ils doivent le dire. Ne pas connaître la propriété ou l’outil n’excuse que ceux qui les ont cherchés, y compris hors de leur discipline.</p>
+    <p class="eth-p" data-i18n="eth.6">La beauté mathématique ne suffit donc pas. Un modèle doit d’abord être fidèle à la physique du système, puis, selon son usage, conforme aux règles de l’assurance, de la comptabilité et du droit. La conformité ne remplace jamais la vérité.</p>
+    <p class="eth-p" data-i18n="eth.7">La frontière entre l’ignorance et la faute se déplace avec le savoir : un même modèle peut être un progrès à une époque et une faute à une autre. La mécanique de Newton suffit encore pour calculer un pont, où l’effet de la relativité est négligeable ; un GPS qui l’ignorerait accumulerait une dizaine de kilomètres d’erreur par jour. Calculer une canicule « centennale » en supposant le climat stable était légitime en 1960 ; le faire aujourd’hui sans le dire, c’est écarter une dérive que les climatologues ont démontrée et que l’on sait modéliser.</p>
+    <div class="loi-v"><p data-i18n="eth.8">L’épistémologie dit ce que l’on peut savoir ; l’éthique épistémique dit ce que l’on n’a plus le droit d’ignorer.</p></div>
     <div class="mx-cross loi-x"><button onclick="openLoi()" data-i18n="th.loi">→ Lire la loi de filiation</button><button onclick="openPrincipe()" data-i18n="dc.b1">→ Principe de sincérité</button></div>
   </div>
 </div>
@@ -3220,18 +3221,18 @@ const I18N = {
     "card.eth.cat": "Responsabilité",
     "card.eth.n": "Éthique épistémique",
     "card.eth.d": "Ce que l’on n’a plus le droit d’ignorer.",
-    "card.eth.p": "3 cas · 2 exemples",
+    "card.eth.p": "3 situations · 2 exemples",
     "eth.eyebrow": "Responsabilité",
     "eth.title": "Éthique épistémique",
     "eth.b": "→ Éthique épistémique",
-    "eth.1": "L’éthique épistémique d’un modèle dépend de ce que l’on pouvait savoir au moment de le construire.",
-    "eth.2": "Si une propriété du système n’est pas encore établie, nul ne peut reprocher au modèle de l’ignorer.",
-    "eth.3": "Si elle est établie mais que l’outil mathématique pour la représenter n’existe pas encore, la limite est celle de la science : le devoir est alors de la déclarer, sans la masquer par un outil inadapté ni la compter pour zéro.",
-    "eth.4": "Si la propriété est établie et que l’outil existe, l’écarter devient un choix, et ce choix engage celui qui le fait : il doit le nommer, le justifier et montrer que son effet est négligeable ; s’il ne peut pas le mesurer, il doit le dire. Ne pas connaître l’outil n’excuse que celui qui l’a cherché.",
-    "eth.5": "Cette frontière se déplace avec le savoir : un même modèle peut être un progrès à une époque et une faute à une autre.",
-    "eth.6": "L’épistémologie dit ce que l’on peut savoir ; l’éthique épistémique dit ce que l’on n’a plus le droit d’ignorer.",
-    "eth.7": "La mécanique de Newton suffit encore pour calculer un pont, où l’effet de la relativité est négligeable ; un GPS qui l’ignorerait accumulerait une dizaine de kilomètres d’erreur par jour.",
-    "eth.8": "De même, calculer une canicule « centennale » en supposant le climat stable était légitime en 1960 ; le faire aujourd’hui sans le dire, c’est écarter une dérive établie que l’on sait modéliser.",
+    "eth.1": "L’éthique épistémique d’un modèle dépend de ce que l’on pouvait savoir au moment de le construire. Ce savoir dépasse presque toujours une seule personne, car un système ne s’arrête pas aux frontières d’une discipline. Nul n’est tenu de tout savoir ; ce qui est exigé, c’est une intelligence collective et systémique, qui réunit les disciplines dont le système relève. Dès que l’une d’elles a démontré une propriété, cette propriété s’impose à toutes les autres.",
+    "eth.2": "Trois situations se présentent alors.",
+    "eth.3": "Aucune discipline, seule ou avec les autres, n’a encore démontré la propriété : nul ne peut reprocher au modèle de l’ignorer, à condition qu’elles aient été réunies pour la chercher.",
+    "eth.4": "La propriété est démontrée, mais l’outil mathématique pour la représenter n’existe pas encore : la limite est celle de la science. Le devoir est de la déclarer, sans la masquer par un outil inadapté ni la compter pour zéro.",
+    "eth.5": "La propriété est démontrée et l’outil existe : l’écarter devient un choix, et ce choix engage ceux qui le font. Ils doivent le nommer, le justifier et montrer que son effet est négligeable ; s’ils ne peuvent pas le mesurer, ils doivent le dire. Ne pas connaître la propriété ou l’outil n’excuse que ceux qui les ont cherchés, y compris hors de leur discipline.",
+    "eth.6": "La beauté mathématique ne suffit donc pas. Un modèle doit d’abord être fidèle à la physique du système, puis, selon son usage, conforme aux règles de l’assurance, de la comptabilité et du droit. La conformité ne remplace jamais la vérité.",
+    "eth.7": "La frontière entre l’ignorance et la faute se déplace avec le savoir : un même modèle peut être un progrès à une époque et une faute à une autre. La mécanique de Newton suffit encore pour calculer un pont, où l’effet de la relativité est négligeable ; un GPS qui l’ignorerait accumulerait une dizaine de kilomètres d’erreur par jour. Calculer une canicule « centennale » en supposant le climat stable était légitime en 1960 ; le faire aujourd’hui sans le dire, c’est écarter une dérive que les climatologues ont démontrée et que l’on sait modéliser.",
+    "eth.8": "L’épistémologie dit ce que l’on peut savoir ; l’éthique épistémique dit ce que l’on n’a plus le droit d’ignorer.",
     "loi.b4": "→ Disciplines",
     "cx.demo.b": "Lire la loi",
     "loi.1.t": "Système",
@@ -3689,18 +3690,18 @@ const I18N = {
     "card.eth.cat": "Responsibility",
     "card.eth.n": "Epistemic ethics",
     "card.eth.d": "What we no longer have the right to ignore.",
-    "card.eth.p": "3 cases · 2 examples",
+    "card.eth.p": "3 situations · 2 examples",
     "eth.eyebrow": "Responsibility",
     "eth.title": "Epistemic ethics",
     "eth.b": "→ Epistemic ethics",
-    "eth.1": "The epistemic ethics of a model depends on what could be known at the time it was built.",
-    "eth.2": "If a property of the system is not yet established, no one can blame the model for ignoring it.",
-    "eth.3": "If it is established but the mathematical tool to represent it does not yet exist, the limit is that of science: the duty is then to declare it, without hiding it behind an unsuitable tool or counting it as zero.",
-    "eth.4": "If the property is established and the tool exists, setting it aside becomes a choice, and that choice commits whoever makes it: they must name it, justify it and show that its effect is negligible; if they cannot measure it, they must say so. Not knowing the tool excuses only those who have looked for it.",
-    "eth.5": "This boundary moves with knowledge: the same model can be progress in one era and a fault in another.",
-    "eth.6": "Epistemology says what we can know; epistemic ethics says what we no longer have the right to ignore.",
-    "eth.7": "Newton’s mechanics is still enough to design a bridge, where the effect of relativity is negligible; a GPS that ignored it would accumulate some ten kilometres of error per day.",
-    "eth.8": "Likewise, computing a “100-year” heatwave while assuming a stable climate was legitimate in 1960; doing so today without saying it means setting aside an established drift that we know how to model.",
+    "eth.1": "The epistemic ethics of a model depends on what could be known at the time it was built. That knowledge almost always exceeds a single person, because a system does not stop at the borders of a discipline. No one is required to know everything; what is required is a collective and systemic intelligence that brings together the disciplines the system falls under. As soon as one of them has demonstrated a property, that property is binding on all the others.",
+    "eth.2": "Three situations then arise.",
+    "eth.3": "No discipline, alone or with the others, has yet demonstrated the property: no one can blame the model for ignoring it, provided that they have been brought together to look for it.",
+    "eth.4": "The property is demonstrated, but the mathematical tool to represent it does not yet exist: the limit is that of science. The duty is to declare it, without hiding it behind an unsuitable tool or counting it as zero.",
+    "eth.5": "The property is demonstrated and the tool exists: setting it aside becomes a choice, and that choice commits those who make it. They must name it, justify it and show that its effect is negligible; if they cannot measure it, they must say so. Not knowing the property or the tool excuses only those who have looked for them, including outside their own discipline.",
+    "eth.6": "Mathematical beauty is therefore not enough. A model must first be faithful to the physics of the system, then, depending on its use, compliant with the rules of insurance, accounting and law. Compliance never replaces truth.",
+    "eth.7": "The boundary between ignorance and fault moves with knowledge: the same model can be progress in one era and a fault in another. Newton’s mechanics is still enough to design a bridge, where the effect of relativity is negligible; a GPS that ignored it would accumulate some ten kilometres of error per day. Computing a “100-year” heatwave while assuming a stable climate was legitimate in 1960; doing so today without saying it means setting aside a drift that climatologists have demonstrated and that we know how to model.",
+    "eth.8": "Epistemology says what we can know; epistemic ethics says what we no longer have the right to ignore.",
     "loi.b4": "→ Disciplines",
     "cx.demo.b": "Read the law",
     "loi.1.t": "System",
