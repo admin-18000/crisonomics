@@ -577,8 +577,8 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 /* ========= Matrices de morpho-adaptation ========= */
 #view-matrices{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--bg)}
 #view-matrices.active{display:grid}
-#view-loi{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--bg)}
-#view-loi.active{display:grid}
+#view-loi,#view-ethique{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--bg)}
+#view-loi.active,#view-ethique.active{display:grid}
 .ps-wrap.loi-w{max-width:860px}
 .loi-pre{font-size:14.5px;color:var(--t1);line-height:1.7;margin:14px 0 30px}
 .loi-pre strong{font-weight:500}
@@ -598,6 +598,10 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 .mx-cross.loi-x{flex-wrap:wrap;gap:8px;margin-top:26px}
 .inst-card.loi-card{border-color:var(--r2)}
 .loi-card .ico{color:var(--r2)}
+.eth-card .ico{color:var(--st)}
+.eth-p{font-size:15.5px;color:var(--t1);line-height:1.75;margin:0 0 18px}
+.eth-p.eth-lead{margin-top:18px}
+#view-ethique .loi-v{margin:26px 0}
 .mx-cross.th-loi{justify-content:center;margin:14px 0 2px}
 .cx-demo{font-size:12.5px;color:var(--t2);line-height:1.6;margin-top:12px}
 .cx-demo button{font:inherit;background:none;border:0;padding:0;color:var(--r2);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
@@ -962,9 +966,10 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div class="inst-card" onclick="openMatrices()" style="border-color:var(--mo)"><span class="ico">▦</span><div class="cat" data-i18n="card.matrices.cat">Outillage du théorème</div><div class="n" data-i18n="card.matrices.n">Matrices de morpho-adaptation</div><div class="desc" data-i18n="card.matrices.d">Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.</div><div class="props" data-i18n-html="card.matrices.p">8 matrices · 55 propriétés<br>morpho-adapté ↔ dysmorphique</div></div>
       <div class="inst-card" onclick="openCalc()" style="border-color:var(--r2)"><span class="ico">⚖︎</span><div class="cat" data-i18n="card.calc.cat">Démonstrateur</div><div class="n" data-i18n="card.calc.n">Calculateur du Facteur N</div><div class="desc" data-i18n="card.calc.d">Du coût standard au coût morpho-adapté, opérateur par opérateur, pour chacun des quatre systèmes.</div><div class="props" data-i18n-html="card.calc.p">4 systèmes · propriétés propres à chacun<br>formules visibles</div></div>
       <div class="inst-card dc-card loi-card" onclick="openLoi()"><span class="ico">§</span><div class="dc-cb"><div class="cat" data-i18n="card.loi.cat">Forme normative du théorème</div><div class="n" data-i18n="card.loi.n">La loi de filiation</div><div class="desc" data-i18n="card.loi.d">Ce que le théorème impose à un modèle de coût, en dix articles et un verdict.</div></div><div class="props" data-i18n="card.loi.p">3 parties · 10 articles<br>1 verdict</div></div>
+      <div class="inst-card dc-card eth-card" onclick="openEthique()"><span class="ico">◎</span><div class="dc-cb"><div class="cat" data-i18n="card.eth.cat">Responsabilité</div><div class="n" data-i18n="card.eth.n">Éthique épistémique</div><div class="desc" data-i18n="card.eth.d">Ce que l’on n’a plus le droit d’ignorer.</div></div><div class="props" data-i18n="card.eth.p">3 cas · 2 exemples</div></div>
       <div class="inst-card dc-card" onclick="openDisc()"><span class="ico">🧭</span><div class="dc-cb"><div class="cat" data-i18n="card.disc.cat">Situer la démarche</div><div class="n" data-i18n="card.disc.n">Disciplines</div><div class="desc" data-i18n="card.disc.d">Les principales disciplines qui relient lois de la nature et économie, et la place de la physique mathématique financière parmi elles.</div></div><div class="props" data-i18n="card.disc.p">25 disciplines · 4 familles<br>+ 1 programme de recherche</div></div>
     </div>
-    <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), la <strong>loi de filiation</strong>, un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.</div>
+    <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), la <strong>loi de filiation</strong>, une <strong>éthique épistémique</strong>, un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.</div>
   </div>
 </div>
 
@@ -1458,6 +1463,22 @@ details.cx-calcd[open] summary::before{content:"▾ "}
 </div>
 
 <!-- LOI DE FILIATION -->
+<div class="view" id="view-ethique">
+  <div class="ps-wrap loi-w">
+    <div class="ps-eyebrow" data-i18n="eth.eyebrow">Responsabilité</div>
+    <h2 class="ps-title" data-i18n="eth.title">Éthique épistémique</h2>
+    <p class="eth-p eth-lead" data-i18n="eth.1">L’éthique épistémique d’un modèle dépend de ce que l’on pouvait savoir au moment de le construire.</p>
+    <p class="eth-p" data-i18n="eth.2">Si une propriété du système n’est pas encore établie, nul ne peut reprocher au modèle de l’ignorer.</p>
+    <p class="eth-p" data-i18n="eth.3">Si elle est établie mais que l’outil mathématique pour la représenter n’existe pas encore, la limite est celle de la science : le devoir est alors de la déclarer, sans la masquer par un outil inadapté ni la compter pour zéro.</p>
+    <p class="eth-p" data-i18n="eth.4">Si la propriété est établie et que l’outil existe, l’écarter devient un choix, et ce choix engage celui qui le fait : il doit le nommer, le justifier et montrer que son effet est négligeable ; s’il ne peut pas le mesurer, il doit le dire. Ne pas connaître l’outil n’excuse que celui qui l’a cherché.</p>
+    <p class="eth-p" data-i18n="eth.5">Cette frontière se déplace avec le savoir : un même modèle peut être un progrès à une époque et une faute à une autre.</p>
+    <div class="loi-v"><p data-i18n="eth.6">L’épistémologie dit ce que l’on peut savoir ; l’éthique épistémique dit ce que l’on n’a plus le droit d’ignorer.</p></div>
+    <p class="eth-p" data-i18n="eth.7">La mécanique de Newton suffit encore pour calculer un pont, où l’effet de la relativité est négligeable ; un GPS qui l’ignorerait accumulerait une dizaine de kilomètres d’erreur par jour.</p>
+    <p class="eth-p" data-i18n="eth.8">De même, calculer une canicule « centennale » en supposant le climat stable était légitime en 1960 ; le faire aujourd’hui sans le dire, c’est écarter une dérive établie que l’on sait modéliser.</p>
+    <div class="mx-cross loi-x"><button onclick="openLoi()" data-i18n="th.loi">→ Lire la loi de filiation</button><button onclick="openPrincipe()" data-i18n="dc.b1">→ Principe de sincérité</button></div>
+  </div>
+</div>
+
 <div class="view" id="view-loi">
   <div class="ps-wrap loi-w">
     <div class="ps-eyebrow" data-i18n="loi.eyebrow">Forme normative du Théorème de Filiation Causale et Naturelle</div>
@@ -1469,7 +1490,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     <section class="loi-v"><h3 data-i18n="loi.v.t">Verdict</h3><p data-i18n="loi.v">Un modèle est <strong>morpho-adapté</strong> s’il respecte les articles 1 à 4 et 7, et <strong>dysmorphique</strong> s’il en enfreint un seul. Il est <strong>conforme</strong> s’il respecte les dix articles.</p></section>
     <p class="loi-def" data-i18n="loi.def">Je nomme <em>physique mathématique financière</em> l’étude des coûts dont le domaine de définition est celui où le retour reste possible.</p>
     <p class="loi-sig" data-i18n="loi.sig">Thibault Njeckil, décembre 2026</p>
-    <div class="mx-cross loi-x"><button onclick="openPrincipe()" data-i18n="dc.b1">→ Principe de sincérité</button><button onclick="openMatrices()" data-i18n="dc.b2">→ Matrices</button><button onclick="openCalc()" data-i18n="dc.b3">→ Calculateur du Facteur N</button><button onclick="openDisc()" data-i18n="loi.b4">→ Disciplines</button></div>
+    <div class="mx-cross loi-x"><button onclick="openPrincipe()" data-i18n="dc.b1">→ Principe de sincérité</button><button onclick="openMatrices()" data-i18n="dc.b2">→ Matrices</button><button onclick="openCalc()" data-i18n="dc.b3">→ Calculateur du Facteur N</button><button onclick="openEthique()" data-i18n="eth.b">→ Éthique épistémique</button><button onclick="openDisc()" data-i18n="loi.b4">→ Disciplines</button></div>
   </div>
 </div>
 
@@ -2373,6 +2394,7 @@ function openPolycrise() {
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-loi').classList.remove('active');
+  document.getElementById('view-ethique').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-polycrise').classList.add('active');
@@ -2489,6 +2511,7 @@ function openRecits() {
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-loi').classList.remove('active');
+  document.getElementById('view-ethique').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-recits').classList.add('active');
@@ -2556,6 +2579,7 @@ function openBoucle() {
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-loi').classList.remove('active');
+  document.getElementById('view-ethique').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-boucle').classList.add('active');
@@ -2610,6 +2634,7 @@ function openRegime() {
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-loi').classList.remove('active');
+  document.getElementById('view-ethique').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-regime').classList.add('active');
@@ -2632,6 +2657,7 @@ function openEcart() {
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-loi').classList.remove('active');
+  document.getElementById('view-ethique').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('crumb-home').classList.remove('active');
   document.getElementById('crumb-inst').textContent = 'Écart structurel';
@@ -2650,6 +2676,7 @@ function openPrincipe() {
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-loi').classList.remove('active');
+  document.getElementById('view-ethique').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.add('active');
   document.getElementById('crumb-home').classList.remove('active');
@@ -2712,6 +2739,7 @@ function goHome() {
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-loi').classList.remove('active');
+  document.getElementById('view-ethique').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('crumb-home').classList.add('active');
@@ -2754,6 +2782,7 @@ function openInstance(id) {
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
   document.getElementById('view-loi').classList.remove('active');
+  document.getElementById('view-ethique').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-instance').classList.add('active');
@@ -2974,7 +3003,7 @@ const I18N = {
     'card.principe.cat': 'Principe de méthode',
     'card.principe.n': 'Sincérité de coûtenance',
     'card.principe.d': "Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Sept déclarations conditionnent la sincérité.",
-    'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), la <strong>loi de filiation</strong>, un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.',
+    'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), la <strong>loi de filiation</strong>, une <strong>éthique épistémique</strong>, un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.',
     // Demo prompt
     'prompt.text': '<b>Démo guidée</b> — parcourt les 10 vues en ~2 minutes. Démarrage automatique dans <span id="demo-countdown">10</span>s, ou explorez librement ci-dessous.',
     'prompt.cancel': 'Annuler',
@@ -3188,6 +3217,21 @@ const I18N = {
     "loi.v": "Un modèle est <strong>morpho-adapté</strong> s’il respecte les articles 1 à 4 et 7, et <strong>dysmorphique</strong> s’il en enfreint un seul. Il est <strong>conforme</strong> s’il respecte les dix articles.",
     "loi.def": "Je nomme <em>physique mathématique financière</em> l’étude des coûts dont le domaine de définition est celui où le retour reste possible.",
     "loi.sig": "Thibault Njeckil, décembre 2026",
+    "card.eth.cat": "Responsabilité",
+    "card.eth.n": "Éthique épistémique",
+    "card.eth.d": "Ce que l’on n’a plus le droit d’ignorer.",
+    "card.eth.p": "3 cas · 2 exemples",
+    "eth.eyebrow": "Responsabilité",
+    "eth.title": "Éthique épistémique",
+    "eth.b": "→ Éthique épistémique",
+    "eth.1": "L’éthique épistémique d’un modèle dépend de ce que l’on pouvait savoir au moment de le construire.",
+    "eth.2": "Si une propriété du système n’est pas encore établie, nul ne peut reprocher au modèle de l’ignorer.",
+    "eth.3": "Si elle est établie mais que l’outil mathématique pour la représenter n’existe pas encore, la limite est celle de la science : le devoir est alors de la déclarer, sans la masquer par un outil inadapté ni la compter pour zéro.",
+    "eth.4": "Si la propriété est établie et que l’outil existe, l’écarter devient un choix, et ce choix engage celui qui le fait : il doit le nommer, le justifier et montrer que son effet est négligeable ; s’il ne peut pas le mesurer, il doit le dire. Ne pas connaître l’outil n’excuse que celui qui l’a cherché.",
+    "eth.5": "Cette frontière se déplace avec le savoir : un même modèle peut être un progrès à une époque et une faute à une autre.",
+    "eth.6": "L’épistémologie dit ce que l’on peut savoir ; l’éthique épistémique dit ce que l’on n’a plus le droit d’ignorer.",
+    "eth.7": "La mécanique de Newton suffit encore pour calculer un pont, où l’effet de la relativité est négligeable ; un GPS qui l’ignorerait accumulerait une dizaine de kilomètres d’erreur par jour.",
+    "eth.8": "De même, calculer une canicule « centennale » en supposant le climat stable était légitime en 1960 ; le faire aujourd’hui sans le dire, c’est écarter une dérive établie que l’on sait modéliser.",
     "loi.b4": "→ Disciplines",
     "cx.demo.b": "Lire la loi",
     "loi.1.t": "Système",
@@ -3439,7 +3483,7 @@ const I18N = {
     'card.principe.cat': 'Principle of method',
     'card.principe.n': 'Costing Sincerity',
     'card.principe.d': 'A figure is sincere if it neither understates costs nor overstates coverages. Seven declarations condition sincerity.',
-    'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit), five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach, two <strong>method complements</strong> (the Sincerity Principle and the Morpho-adaptation matrices), the <strong>law of filiation</strong>, a Factor N <strong>calculator</strong>, and a map of the <strong>disciplines</strong>.',
+    'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit), five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach, two <strong>method complements</strong> (the Sincerity Principle and the Morpho-adaptation matrices), the <strong>law of filiation</strong>, an <strong>epistemic ethics</strong>, a Factor N <strong>calculator</strong>, and a map of the <strong>disciplines</strong>.',
     // Demo prompt
     'prompt.text': '<b>Guided demo</b> — walks through the 10 views in ~2 minutes. Auto-starts in <span id="demo-countdown">10</span>s, or explore freely below.',
     'prompt.cancel': 'Cancel',
@@ -3642,6 +3686,21 @@ const I18N = {
     "loi.v": "A model is <strong>morpho-adapted</strong> if it complies with Articles 1 to 4 and 7, and <strong>dysmorphic</strong> if it breaches any one of them. It is <strong>compliant</strong> if it complies with all ten articles.",
     "loi.def": "I call <em>financial mathematical physics</em> the study of costs whose domain of definition is the one where return remains possible.",
     "loi.sig": "Thibault Njeckil, December 2026",
+    "card.eth.cat": "Responsibility",
+    "card.eth.n": "Epistemic ethics",
+    "card.eth.d": "What we no longer have the right to ignore.",
+    "card.eth.p": "3 cases · 2 examples",
+    "eth.eyebrow": "Responsibility",
+    "eth.title": "Epistemic ethics",
+    "eth.b": "→ Epistemic ethics",
+    "eth.1": "The epistemic ethics of a model depends on what could be known at the time it was built.",
+    "eth.2": "If a property of the system is not yet established, no one can blame the model for ignoring it.",
+    "eth.3": "If it is established but the mathematical tool to represent it does not yet exist, the limit is that of science: the duty is then to declare it, without hiding it behind an unsuitable tool or counting it as zero.",
+    "eth.4": "If the property is established and the tool exists, setting it aside becomes a choice, and that choice commits whoever makes it: they must name it, justify it and show that its effect is negligible; if they cannot measure it, they must say so. Not knowing the tool excuses only those who have looked for it.",
+    "eth.5": "This boundary moves with knowledge: the same model can be progress in one era and a fault in another.",
+    "eth.6": "Epistemology says what we can know; epistemic ethics says what we no longer have the right to ignore.",
+    "eth.7": "Newton’s mechanics is still enough to design a bridge, where the effect of relativity is negligible; a GPS that ignored it would accumulate some ten kilometres of error per day.",
+    "eth.8": "Likewise, computing a “100-year” heatwave while assuming a stable climate was legitimate in 1960; doing so today without saying it means setting aside an established drift that we know how to model.",
     "loi.b4": "→ Disciplines",
     "cx.demo.b": "Read the law",
     "loi.1.t": "System",
@@ -4117,6 +4176,16 @@ function openLoi(){
   document.getElementById('sep-inst').style.display = 'inline';
   const w = document.querySelector('#view-loi .ps-wrap'); if (w) w.scrollTop = 0;
 }
+function I18N_ETH(){ return CURRENT_LANG === 'en' ? 'Epistemic ethics' : 'Éthique épistémique'; }
+function openEthique(){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-ethique').classList.add('active');
+  document.getElementById('crumb-home').classList.remove('active');
+  const ci = document.getElementById('crumb-inst');
+  ci.textContent = I18N_ETH(); ci.style.display = 'inline';
+  document.getElementById('sep-inst').style.display = 'inline';
+  const w = document.querySelector('#view-ethique .ps-wrap'); if (w) w.scrollTop = 0;
+}
 function I18N_LOI(){ return CURRENT_LANG === 'en' ? 'Law of filiation' : 'Loi de filiation'; }
 function openDisc(){
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -4129,7 +4198,7 @@ function openDisc(){
   const w = document.querySelector('#view-disc .ps-wrap'); if (w) w.scrollTop = 0;
 }
 // Sur mobile la page entière défile : chaque vue s'ouvre en haut
-['openInstance','openPolycrise','openRecits','openBoucle','openRegime','openEcart','openPrincipe','openMatrices','openCalc','openDisc','openLoi','goHome'].forEach(n => {
+['openInstance','openPolycrise','openRecits','openBoucle','openRegime','openEcart','openPrincipe','openMatrices','openCalc','openDisc','openLoi','openEthique','goHome'].forEach(n => {
   const f = window[n]; if (typeof f !== 'function') return;
   window[n] = function(){ const x = f.apply(this, arguments); window.scrollTo(0, 0); document.body.scrollTop = 0; return x; };
 });
@@ -5044,6 +5113,7 @@ function setLang(lang) {
   renderDisc();
   if (polyCharts.clim && document.getElementById('poly-diag-text').textContent !== '—') updatePolycrise();
   if (document.getElementById('view-loi').classList.contains('active')) document.getElementById('crumb-inst').textContent = I18N_LOI();
+  if (document.getElementById('view-ethique').classList.contains('active')) document.getElementById('crumb-inst').textContent = I18N_ETH();
   cxRefresh();
   if (document.getElementById('view-matrices').classList.contains('active')) {
     document.getElementById('crumb-inst').textContent = MX_UI[lang].crumb;
