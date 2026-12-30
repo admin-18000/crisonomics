@@ -266,6 +266,7 @@ main{overflow:hidden;position:relative}
 .poly-cc{position:relative;height:200px}
 .poly-cc-sec{position:relative;height:130px}
 .poly-cc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.poly-content,.poly-cc-row>*{min-width:0}
 
 .poly-kpis{background:var(--panel);padding:12px 10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
 
@@ -576,6 +577,31 @@ footer{background:var(--bg);border-top:1px solid var(--bord);padding:7px 20px;di
 /* ========= Matrices de morpho-adaptation ========= */
 #view-matrices{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--bg)}
 #view-matrices.active{display:grid}
+#view-loi{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--bg)}
+#view-loi.active{display:grid}
+.ps-wrap.loi-w{max-width:860px}
+.loi-pre{font-size:14.5px;color:var(--t1);line-height:1.7;margin:14px 0 30px}
+.loi-pre strong{font-weight:500}
+.loi-s{margin-bottom:28px}
+.loi-s h3{font-size:16px;font-weight:500;color:var(--r2);padding-bottom:8px;border-bottom:1px solid var(--bord2)}
+.loi-a{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--bord)}
+.loi-a .nb{font-family:'Roboto Mono',monospace;font-size:11.5px;color:var(--t2);padding-top:3px}
+.loi-a h4{font-size:14.5px;font-weight:500;color:var(--t1);margin-bottom:3px}
+.loi-a p{font-size:14px;color:var(--t1);line-height:1.65}
+.loi-v{background:var(--panel);border:1px solid var(--r2);border-radius:4px;padding:20px 22px;margin:6px 0 26px}
+.loi-v h3{font-size:12.5px;font-weight:500;color:var(--r2);margin-bottom:6px}
+.loi-v p{font-size:15.5px;color:var(--t1);line-height:1.65}
+.loi-v strong{font-weight:500}
+.loi-def{font-size:15.5px;color:var(--t1);line-height:1.65}
+.loi-def em{font-style:italic}
+.loi-sig{font-size:12px;color:var(--t2);margin-top:12px}
+.mx-cross.loi-x{flex-wrap:wrap;gap:8px;margin-top:26px}
+.inst-card.loi-card{border-color:var(--r2)}
+.loi-card .ico{color:var(--r2)}
+.mx-cross.th-loi{justify-content:center;margin:14px 0 2px}
+.cx-demo{font-size:12.5px;color:var(--t2);line-height:1.6;margin-top:12px}
+.cx-demo button{font:inherit;background:none;border:0;padding:0;color:var(--r2);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+@media(max-width:560px){.loi-a{grid-template-columns:1fr;gap:2px}}
 #view-disc{display:none;height:100%;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--bg)}
 #view-disc.active{display:grid}
 .th-motto{font-size:17px;color:var(--t1);text-align:center;line-height:1.4;margin:4px 0 2px;font-weight:500}
@@ -891,7 +917,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     <div class="hero">
       <div class="kicker" data-i18n="hero.kicker2">Loi mathématique constitutive du coût du risque</div>
       <h2 data-i18n="hero.title">Le coût financier hérite de la forme du système qui le produit</h2>
-      <p class="lead" data-i18n-html="hero.lead">Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés structurelles pertinentes du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur trois substrats naturels — et sur leur couplage polycrise.</p>
+      <p class="lead" data-i18n-html="hero.lead">Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés établies du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur quatre substrats — et sur leur couplage polycrise.</p>
     </div>
     <div class="theorem-box">
       <div class="label" data-i18n="theorem.label">Énoncé — Théorème de filiation causale et naturelle</div>
@@ -900,6 +926,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <p class="desc" data-i18n-html="theorem.desc">où <strong>F</strong> est un opérateur de filiation dont la forme est <em>morpho-adaptée</em> au générateur X(t) — c'est-à-dire dont la morphologie mathématique préserve <strong>l'ensemble</strong> des propriétés dynamiques du système naturel producteur. Un modèle qui trahit cette filiation sur une ou plusieurs propriétés est <strong style="color:var(--dy)">dysmorphique</strong>.</p>
       <div class="th-chain"><div class="b"><b>S</b><span data-i18n="th.c1">le système générateur</span></div><div class="a"><span data-i18n="th.l1">filiation du modèle</span><i>→</i></div><div class="b"><b>X(t)</b><span data-i18n="th.c2">son phénomène</span></div><div class="a"><span data-i18n="th.l2">filiation du coût</span><i>→</i></div><div class="b"><b>C(t)</b><span data-i18n="th.c3">son coût</span></div></div>
       <p class="desc" data-i18n="th.chain">La chaîne peut rompre à deux endroits : entre le système et son phénomène, puis entre le phénomène et son coût. <strong>Le théorème exige que les propriétés survivent jusqu’au coût.</strong></p>
+      <div class="mx-cross th-loi"><button onclick="openLoi()" data-i18n="th.loi">→ Lire la loi de filiation</button></div>
     </div>
     <div class="video-section">
       <div class="video-label" data-i18n="video.label">La loi en 80 secondes</div>
@@ -909,7 +936,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div class="video-caption" data-i18n="video.caption">Démo CRISOnomics · activez le son pour la narration musicale</div>
     </div>
     <div class="corollaries">
-      <div class="corol"><div class="n" data-i18n="corol.1.n">COROLLAIRE 1</div><div class="t" data-i18n="corol.1.t">Démarcation</div><div class="d" data-i18n="corol.1.d">La filiation cesse dès qu'un maillon devient conventionnel (contrat, plafond) — introduisant un point de bascule.</div></div>
+      <div class="corol"><div class="n" data-i18n="corol.1.n">COROLLAIRE 1</div><div class="t" data-i18n="corol.1.t">Démarcation</div><div class="d" data-i18n="corol.1.d">Un modèle statistique non-filial n'est pas un modèle du système — il modélise un autre objet qu'il appelle du même nom.</div></div>
       <div class="corol"><div class="n" data-i18n="corol.2.n">COROLLAIRE 2</div><div class="t" data-i18n="corol.2.t">Audit morpho-compatibilité</div><div class="d" data-i18n="corol.2.d">Six dimensions : ontologique, causale, dynamique, temporelle, spatiale, épistémique.</div></div>
       <div class="corol"><div class="n" data-i18n="corol.3.n">COROLLAIRE 3</div><div class="t" data-i18n="corol.3.t">Synchronie ontologique</div><div class="d" data-i18n="corol.3.d">Un modèle morpho-adapté est synchrone avec son générateur par construction, non par méthode.</div></div>
     </div>
@@ -930,13 +957,14 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div class="inst-card" onclick="openRecits()" style="border-color:var(--r2)"><span class="ico">🔭</span><div class="cat" data-i18n="card.recits.cat">Trichotomie</div><div class="n" data-i18n="card.recits.n">Récits climat</div><div class="desc" data-i18n="card.recits.d">Split-screen isomorphique. Quatre récits : inaction, à temps, tardive, mal-action.</div><div class="props" data-i18n-html="card.recits.p">Triplet<br>montant × timing × espace</div></div>
       <div class="inst-card" onclick="openBoucle()" style="border-color:var(--mo)"><span class="ico">⟲</span><div class="cat" data-i18n="card.boucle.cat">Fermeture causale</div><div class="n" data-i18n="card.boucle.n">Boucle d'action</div><div class="desc" data-i18n="card.boucle.d">L'action informée par le coût rétroagit sur le générateur. Cinq exemples empiriques.</div><div class="props" data-i18n-html="card.boucle.p">C(t) → Action → X(t)<br>théorème étendu</div></div>
       <div class="inst-card" onclick="openRegime()" style="border-color:var(--th)"><span class="ico">⏱</span><div class="cat" data-i18n="card.regime.cat">Diagnostic présent</div><div class="n" data-i18n="card.regime.n">Régime déjà là</div><div class="desc" data-i18n="card.regime.d">Dette prudentielle cachée — même mécanisme sur climat et cyber.</div><div class="props" data-i18n-html="card.regime.p">Dette cachée<br>cas documentés</div></div>
-      <div class="inst-card" onclick="openEcart()" style="border-color:var(--dy)"><span class="ico">⇅</span><div class="cat" data-i18n="card.ecart.cat">Écart structurel</div><div class="n" data-i18n="card.ecart.n">Facteur N</div><div class="desc" data-i18n="card.ecart.d">Le coût morpho-adapté est de l'ordre de N fois le coût standard. Pas une marge, un facteur.</div><div class="props" data-i18n-html="card.ecart.p">C_filial ≈ N × C_standard<br>N &gt; 1 structurellement</div></div>
+      <div class="inst-card" onclick="openEcart()" style="border-color:var(--dy)"><span class="ico">⇅</span><div class="cat" data-i18n="card.ecart.cat">Écart structurel</div><div class="n" data-i18n="card.ecart.n">Facteur N</div><div class="desc" data-i18n="card.ecart.d">Le coût morpho-adapté vaut N fois le coût standard. Pas une marge, un facteur.</div><div class="props" data-i18n-html="card.ecart.p">C_filial = N × C_standard<br>N ≠ 1 : une propriété manque</div></div>
       <div class="inst-card" onclick="openPrincipe()" style="border-color:var(--r2)"><span class="ico">⚖</span><div class="cat" data-i18n="card.principe.cat">Principe de méthode</div><div class="n" data-i18n="card.principe.n">Sincérité de coûtenance</div><div class="desc" data-i18n="card.principe.d">Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Sept déclarations conditionnent la sincérité.</div><div class="props" data-i18n-html="card.principe.p">Ni sous-estimer<br>ni surestimer</div></div>
       <div class="inst-card" onclick="openMatrices()" style="border-color:var(--mo)"><span class="ico">▦</span><div class="cat" data-i18n="card.matrices.cat">Outillage du théorème</div><div class="n" data-i18n="card.matrices.n">Matrices de morpho-adaptation</div><div class="desc" data-i18n="card.matrices.d">Pour chaque propriété du système générateur, l'outil mathématique qui la préserve et celui qui la perd. Huit matrices, trois familles.</div><div class="props" data-i18n-html="card.matrices.p">8 matrices · 55 propriétés<br>morpho-adapté ↔ dysmorphique</div></div>
       <div class="inst-card" onclick="openCalc()" style="border-color:var(--r2)"><span class="ico">⚖︎</span><div class="cat" data-i18n="card.calc.cat">Démonstrateur</div><div class="n" data-i18n="card.calc.n">Calculateur du Facteur N</div><div class="desc" data-i18n="card.calc.d">Du coût standard au coût morpho-adapté, opérateur par opérateur, pour chacun des quatre systèmes.</div><div class="props" data-i18n-html="card.calc.p">4 systèmes · propriétés propres à chacun<br>formules visibles</div></div>
+      <div class="inst-card dc-card loi-card" onclick="openLoi()"><span class="ico">§</span><div class="dc-cb"><div class="cat" data-i18n="card.loi.cat">Forme normative du théorème</div><div class="n" data-i18n="card.loi.n">La loi de filiation</div><div class="desc" data-i18n="card.loi.d">Ce que le théorème impose à un modèle de coût, en dix articles et un verdict.</div></div><div class="props" data-i18n="card.loi.p">3 parties · 10 articles<br>1 verdict</div></div>
       <div class="inst-card dc-card" onclick="openDisc()"><span class="ico">🧭</span><div class="dc-cb"><div class="cat" data-i18n="card.disc.cat">Situer la démarche</div><div class="n" data-i18n="card.disc.n">Disciplines</div><div class="desc" data-i18n="card.disc.d">Les principales disciplines qui relient lois de la nature et économie, et la place de la physique mathématique financière parmi elles.</div></div><div class="props" data-i18n="card.disc.p">25 disciplines · 4 familles<br>+ 1 programme de recherche</div></div>
     </div>
-    <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.</div>
+    <div class="home-footer" data-i18n="home.footer">Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), la <strong>loi de filiation</strong>, un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.</div>
   </div>
 </div>
 
@@ -1092,7 +1120,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div class="kpi crit"><div class="kpi-l" data-i18n="poly.cumCpl">Cumul couplé</div><div class="kpi-v" id="k-poly-cpl">— <span class="kpi-u">×</span></div><div class="kpi-s" data-i18n="poly.wCpl">avec couplages</div></div>
       <div class="kpi-sec" data-i18n="poly.sur">Surcharge</div>
       <div class="kpi warn"><div class="kpi-l" data-i18n="poly.surLbl">Surcharge polycrise</div><div class="kpi-v" id="k-poly-over">— <span class="kpi-u">%</span></div><div class="kpi-s" data-i18n="poly.nonAdd">non-additivité</div></div>
-      <div class="kpi" style="margin-top:8px;background:var(--inset);border-left:2px solid var(--st);padding:10px 12px"><div style="font-size:10px;color:var(--t2);line-height:1.5"><strong style="color:var(--st)" data-i18n="poly.noteStrong">Note :</strong> <span data-i18n="poly.noteText">le coût polycrise n'est <em>jamais</em> la somme des coûts isolés. Les couplages amplifient — c'est ce que ta théorie de la coûtenance formalise.</span></div></div>
+      <div class="kpi" style="margin-top:8px;background:var(--inset);border-left:2px solid var(--st);padding:10px 12px"><div style="font-size:10px;color:var(--t2);line-height:1.5"><strong style="color:var(--st)" data-i18n="poly.noteStrong">Note :</strong> <span data-i18n="poly.noteText">C(X₁, …, Xₙ) = C(X₁) + … + C(Xₙ) seulement si l’additivité est démontrée.</span></div></div>
     </aside>
   </div>
 </div>
@@ -1137,7 +1165,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     <div style="width:80px"></div>
   </div>
   <div class="boucle-body">
-    <div class="boucle-intro" data-i18n="boucle.intro"><strong>Portée politique du théorème.</strong> Lorsque le maillon terminal de la chaîne causale — la décision informée par le coût — exerce une influence en retour sur le système générateur, la filiation se ferme en <em>boucle</em>. Cette fermeture rend possible un pilotage informé <strong>si et seulement si</strong> le modèle est morpho-adapté. Un modèle dysmorphique produit une action désynchronisée qui manque son objet ou l'aggrave (mal-action).</div>
+    <div class="boucle-intro" data-i18n="boucle.intro"><strong>Portée du théorème.</strong> Lorsque le maillon terminal de la chaîne causale — la décision informée par le coût — exerce une influence en retour sur le système générateur, la filiation se ferme en <em>boucle</em>. Cette fermeture rend possible un pilotage informé <strong>seulement si</strong> le modèle est morpho-adapté. Un modèle dysmorphique produit une action désynchronisée qui manque son objet ou l'aggrave (mal-action).</div>
     <div class="boucle-diagram">
       <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -1199,19 +1227,19 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:var(--r2);text-transform:uppercase;letter-spacing:.1em;margin:20px 0 8px;font-weight:500;border-bottom:1px solid var(--bord);padding-bottom:5px">💻 Substrat cyber</div>
       <div class="regime-events" id="regime-events-cyber"></div>
     </div>
-    <div class="regime-summary" data-i18n="reg.summ"><strong>Diagnostic transversal.</strong> Le même mécanisme structurel opère sur les deux substrats : bascule R1→R2 physique documentée, comptabilisation prudentielle inchangée, dette qui migre silencieusement vers l'État. La <em>dette prudentielle cachée</em> n'est ni une fatalité climatique ni une exception cyber — c'est une <em>conséquence morphologique</em> qui traverse les substrats dès que le modèle est dysmorphique. C'est exactement ce que Caroline Hillairet nomme "corrélation extrême qui fragilise le fondement mutualisant de l'assurance" (Caisse des Dépôts, mars 2026).</div>
+    <div class="regime-summary" data-i18n="reg.summ"><strong>Diagnostic transversal.</strong> Le même mécanisme structurel opère sur les deux substrats : bascule R1→R2 physique documentée, comptabilisation prudentielle inchangée, dette qui migre silencieusement vers l'État. La <em>dette prudentielle cachée</em> n'est ni une fatalité climatique ni une exception cyber — c'est une <em>conséquence morphologique</em> qui traverse les substrats dès que le modèle est dysmorphique.</div>
   </div>
 </div>
 
 <!-- ÉCART STRUCTUREL -->
 <div class="view" id="view-ecart">
   <div class="regime-header">
-    <div class="regime-title"><span class="ic">⇅</span><div class="txt"><div class="cat" data-i18n="ec.cat">Écart structurel</div><div class="nm" data-i18n="ec.nm">Coût morpho-adapté ≈ N × Coût standard</div></div></div>
-    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic" data-i18n="ec.sub">Le facteur N déplace la décision — l'anomalie en pourcentage ne la déplace pas</div>
+    <div class="regime-title"><span class="ic">⇅</span><div class="txt"><div class="cat" data-i18n="ec.cat">Écart structurel</div><div class="nm" data-i18n="ec.nm">Coût morpho-adapté = N × Coût standard</div></div></div>
+    <div style="text-align:center;font-size:11px;color:var(--t2);font-style:italic" data-i18n="ec.sub">N = C<sub>filial</sub> / C<sub>standard</sub></div>
     <div style="width:80px"></div>
   </div>
   <div class="regime-body">
-    <div class="regime-intro" data-i18n="ec.intro"><strong>L'écart entre la voie standard et la voie morpho-adaptée est un <em>facteur multiplicatif</em>, pas une marge de correction.</strong> Les débats actuels sur les anomalies des modèles standards (sous-estimation de X%, biais de Y%, erreurs de calibration) supposent implicitement que si l'anomalie était corrigée, la décision changerait. C'est faux dans beaucoup de cas pratiques : une anomalie en pourcentage se dissout dans les grandes sommes. Un facteur multiplicatif, lui, <em>change la nature de la décision</em>.</div>
+    <div class="regime-intro" data-i18n="ec.intro"><strong>L'écart entre la voie standard et la voie morpho-adaptée est un <em>facteur multiplicatif</em>, pas une marge de correction.</strong></div>
 
     <!-- Visualisation centrale : 2 barres + ×N -->
     <div class="ecart-viz">
@@ -1234,38 +1262,38 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     </div>
 
     <div class="ecart-formula">
-      <div class="ecart-formula-eq">C<sub>filial</sub> ≈ N × C<sub>standard</sub></div>
-      <div class="ecart-formula-sub" data-i18n="ec.formSub">N &gt; 1 structurellement — la voie standard sous-évalue systématiquement</div>
+      <div class="ecart-formula-eq">C<sub>filial</sub> = N × C<sub>standard</sub></div>
+      <div class="ecart-formula-sub" data-i18n="ec.formSub">À paramètres identiques : N ≠ 1 ⇒ une propriété établie manque au modèle standard.</div>
     </div>
 
     <!-- Grille 4 implications -->
     <div class="ecart-impl-grid">
       <div class="ecart-impl">
         <div class="ecart-impl-num">01</div>
-        <div class="ecart-impl-title" data-i18n="ec.i1t">Sous-évaluation structurelle</div>
-        <div class="ecart-impl-text" data-i18n="ec.i1d">Le coût réel du risque dérivé d'un système naturel est structurellement sous-évalué par la voie standard.</div>
+        <div class="ecart-impl-title" data-i18n="ec.i1t">Sous-évaluation</div>
+        <div class="ecart-impl-text" data-i18n="ec.i1d">N &gt; 1 ⇒ C<sub>standard</sub> &lt; C<sub>filial</sub>.</div>
       </div>
       <div class="ecart-impl">
         <div class="ecart-impl-num">02</div>
         <div class="ecart-impl-title" data-i18n="ec.i2t">Arbitrages faussés</div>
-        <div class="ecart-impl-text" data-i18n="ec.i2d">Les arbitrages économiques entre action et inaction sont faussés en faveur de l'inaction.</div>
+        <div class="ecart-impl-text" data-i18n="ec.i2d">N &gt; 1 ⇒ le coût de l’inaction entre dans l’arbitrage divisé par N.</div>
       </div>
       <div class="ecart-impl">
         <div class="ecart-impl-num">03</div>
         <div class="ecart-impl-title" data-i18n="ec.i3t">Capital prudentiel insuffisant</div>
-        <div class="ecart-impl-text" data-i18n="ec.i3d">Le capital prudentiel mobilisé couvre une fraction du risque effectif.</div>
+        <div class="ecart-impl-text" data-i18n="ec.i3d">N &gt; 1 ⇒ un capital calé sur C<sub>standard</sub> couvre 1/N de C<sub>filial</sub>.</div>
       </div>
       <div class="ecart-impl">
         <div class="ecart-impl-num">04</div>
         <div class="ecart-impl-title" data-i18n="ec.i4t">Dette systémique cachée</div>
-        <div class="ecart-impl-text" data-i18n="ec.i4d">La dette systémique cachée s'accumule au rythme du régime installé, jusqu'à devenir brutalement visible.</div>
+        <div class="ecart-impl-text" data-i18n="ec.i4d">N &gt; 1 ⇒ D = C<sub>filial</sub> − C<sub>standard</sub> = (N − 1) × C<sub>standard</sub>.</div>
       </div>
     </div>
 
     <!-- Trois sources d'amplification — exemple climat -->
     <div class="ecart-sources">
       <div class="ecart-sources-title" data-i18n="ec.srcT">Les trois sources d'amplification — exemple climat</div>
-      <div class="ecart-sources-sub" data-i18n="ec.srcSub">D'où vient structurellement le facteur N ? Trois propriétés mathématiquement distinctes, qui convergent toutes dans le sens d'une amplification.</div>
+      <div class="ecart-sources-sub" data-i18n="ec.srcSub">Trois propriétés mathématiquement distinctes.</div>
       <div class="ecart-sources-grid">
         <div class="ecart-src">
           <div class="ecart-src-name" data-i18n="ec.nlT">Non-linéarité</div>
@@ -1275,7 +1303,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
         <div class="ecart-src">
           <div class="ecart-src-name" data-i18n="ec.nsT">Non-stationnarité</div>
           <div class="ecart-src-def" data-i18n="ec.nsD">Les propriétés statistiques du processus dépendent du temps : moyenne, variance, extrêmes dérivent.</div>
-          <ul class="ecart-src-list" data-i18n-html="ec.nsList"><li>Moyenne mondiale de température qui dérive</li><li>Fréquence des ouragans de catégorie 4-5 qui augmente</li><li>Canicules dépassant plus souvent les records</li><li>Échantillon 1961-1990 non représentatif du présent</li><li>Notion de "période de retour" qui perd son sens</li></ul>
+          <ul class="ecart-src-list" data-i18n-html="ec.nsList"><li>Moyenne mondiale de température qui dérive</li><li>Proportion de cyclones tropicaux majeurs (catégories 3 à 5) qui augmente</li><li>Canicules dépassant plus souvent les records</li><li>Échantillon 1961-1990 non représentatif du présent</li><li>Notion de "période de retour" qui perd son sens</li></ul>
         </div>
         <div class="ecart-src">
           <div class="ecart-src-name" data-i18n="ec.insT">Instabilité</div>
@@ -1283,11 +1311,11 @@ details.cx-calcd[open] summary::before{content:"▾ "}
           <ul class="ecart-src-list" data-i18n-html="ec.insList"><li>Tipping points (AMOC, Amazonie, permafrost, Groenland)</li><li>Hystérèse marquée, irréversibilité à échelle humaine</li><li>Bassins d'attraction multiples (Hothouse Earth)</li><li>Retrait assurantiel brutal (Californie, Gironde, Var)</li><li>Effondrement possible de branches d'assurance</li></ul>
         </div>
       </div>
-      <div class="ecart-sources-conv" data-i18n="ec.conv">Les trois propriétés sont <strong>analytiquement distinctes</strong> mais convergent toutes dans le même sens — <strong>amplification</strong>. Chacune ajoute au facteur N ; leur combinaison compose les amplifications. Un modèle qui en manque une rate une source d'amplification ; un modèle qui les manque toutes trois rate tout.</div>
+      <div class="ecart-sources-conv" data-i18n="ec.conv">Les trois propriétés sont <strong>analytiquement distinctes</strong>. Leurs contributions à N se <strong>multiplient</strong>.</div>
       <div class="ecart-sources-synth" data-i18n="ec.synth">Dans un modèle de coût financier du risque physique climatique, la <strong>non-linéarité</strong> porte sur la dynamique climatique et la relation aléa-dommage, la <strong>non-stationnarité</strong> porte sur le processus aléa-exposition et ses structures de dépendance dans le temps, et l'<strong>instabilité</strong> porte sur la trajectoire du système financier exposé.</div>
     </div>
 
-    <div class="regime-summary" data-i18n="ec.summ"><strong>L'écart n'est pas une marge d'incertitude — c'est un décalage d'objet.</strong> Un modèle qui ne préserve pas les propriétés du générateur ne modélise pas ce générateur ; il modélise un autre objet qu'il appelle du même nom. Ce décalage ne se résorbe pas par calibration fine — il exige un changement de cadre. <em>On ne peut pas être responsable de ce qu'on ne mesure pas.</em></div>
+    <div class="regime-summary" data-i18n="ec.summ"><strong>L'écart n'est pas une marge d'incertitude — c'est un décalage d'objet.</strong> Un modèle qui ne préserve pas les propriétés du générateur ne modélise pas ce générateur ; il modélise un autre objet qu'il appelle du même nom. Ce décalage ne se résorbe pas par calibration fine — il exige un changement de cadre.</div>
   </div>
 </div>
 
@@ -1303,13 +1331,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       Le Principe de sincérité dit <em>ce qui doit être déclaré</em> pour qu'un
       chiffre de coût de risque soit recevable comme sincère.</p>
 
-    <div class="ps-enonce" data-i18n="ps.enonce"><strong>Énoncé.</strong> Le principe de sincérité de coûtenance définit la
-      sincérité d'un chiffre de coût de risque par deux conditions :
-      <span class="ps-accent">ne pas sous-estimer les coûts attendus</span>, et
-      <span class="ps-accent">ne pas surestimer les couvertures disponibles</span>
-      pour les absorber. L'application de bonne foi d'une méthode statistique n'est
-      pas suffisante : la méthode doit être adaptée au système qui produit le coût,
-      et ses limites doivent être déclarées.</div>
+    <div class="ps-enonce" data-i18n="ps.enonce"><strong>Énoncé.</strong> Le <strong>Principe de sincérité de coûtenance</strong> définit la sincérité d'un chiffre de coût de risque par deux conditions : <span class="ps-accent">ne pas sous-estimer les coûts attendus</span>, et <span class="ps-accent">ne pas surestimer les couvertures disponibles</span> pour les absorber. L'application de bonne foi d'une méthode statistique n'est pas suffisante : la méthode doit être adaptée au système qui produit le coût, et ses limites doivent être déclarées.</div>
 
     <div class="ps-formes">
       <article class="ps-forme"><h3 data-i18n="ps.forme1.t">Sous-estimation du coût</h3><p data-i18n="ps.forme1.d">Survient quand le modèle traite comme stationnaire un système en dérive,
@@ -1333,7 +1355,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
       <li><span class="ps-num">04</span><h4 data-i18n="ps.d4.t">Périmètre déjà retranché</h4><p data-i18n="ps.d4.d">Brut, net ou cible ? Si net : net de résilience, d'assurance, d'aides publiques, de protections juridiques ?</p></li>
       <li><span class="ps-num">05</span><h4 data-i18n="ps.d5.t">Angles morts assumés</h4><p data-i18n="ps.d5.d">Quels mécanismes connus sont laissés hors du modèle ? Usure cumulée, couplages, effets de seuil, rétroactions ?</p></li>
       <li><span class="ps-num">06</span><h4 data-i18n="ps.d6.t">Scénario de référence</h4><p data-i18n="ps.d6.d">Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050 ? Un chiffre n'a de sens que rapporté à son scénario.</p></li>
-      <li class="ps-d7"><span class="ps-num">07</span><h4 data-i18n="ps.d7.t">Paradigme de soutenabilité</h4><p data-i18n="ps.d7.d">Faible ou forte ? En faible, toute perte reste compensable et le chiffre se lit en coût-bénéfice. En forte, au-delà de la distance d’état, la perte ne se compense plus : le chiffre n’en est qu’une borne inférieure, et la décision suit d’abord la contrainte physique.</p></li>
+      <li class="ps-d7"><span class="ps-num">07</span><h4 data-i18n="ps.d7.t">Paradigme de soutenabilité</h4><p data-i18n="ps.d7.d">Faible ou forte ? En faible, toute perte est compensable. En forte, au-delà de la distance d’état, la perte ne se compense plus : le chiffre est une borne inférieure.</p></li>
     </ol>
 
     <div class="ps-articulation" data-i18n="ps.art"><strong>Articulation avec le théorème.</strong> Le Théorème de Filiation Naturelle est <em>ontologique</em> :
@@ -1435,6 +1457,22 @@ details.cx-calcd[open] summary::before{content:"▾ "}
   </div>
 </div>
 
+<!-- LOI DE FILIATION -->
+<div class="view" id="view-loi">
+  <div class="ps-wrap loi-w">
+    <div class="ps-eyebrow" data-i18n="loi.eyebrow">Forme normative du Théorème de Filiation Causale et Naturelle</div>
+    <h2 class="ps-title" data-i18n="loi.title">La loi de filiation</h2>
+    <p class="loi-pre" data-i18n="loi.pre"><strong>Préambule.</strong> Les propriétés des systèmes dynamiques sont connues : mémoire, seuils, hystérèse, dérive, sauts, extrêmes, rétroactions, délais, couplages. Pour un système donné, la recherche établit lesquelles il porte.</p>
+    <section class="loi-s"><h3 data-i18n="loi.p1">I. Filiation</h3><div class="loi-a" id="loi-a1"><div class="nb"><span data-i18n="loi.art">Article</span> 1</div><div><h4 data-i18n="loi.1.t">Système</h4><p data-i18n="loi.1.d">Le système se définit avec ses couplages.</p></div></div><div class="loi-a" id="loi-a2"><div class="nb"><span data-i18n="loi.art">Article</span> 2</div><div><h4 data-i18n="loi.2.t">Propriétés</h4><p data-i18n="loi.2.d">Elles sont établies avant tout calcul de coût, et indépendamment de lui.</p></div></div><div class="loi-a" id="loi-a3"><div class="nb"><span data-i18n="loi.art">Article</span> 3</div><div><h4 data-i18n="loi.3.t">Conservation</h4><p data-i18n="loi.3.d">Le coût reproduit chaque propriété établie, sauf omission justifiée selon l’article 7. Il n’en invente aucune.</p></div></div><div class="loi-a" id="loi-a4"><div class="nb"><span data-i18n="loi.art">Article</span> 4</div><div><h4 data-i18n="loi.4.t">Composition</h4><p data-i18n="loi.4.d">Le coût d’un ensemble se calcule sur l’ensemble. Il n’est égal à la somme des coûts que si l’additivité est démontrée.</p></div></div></section>
+    <section class="loi-s"><h3 data-i18n="loi.p2">II. Sincérité</h3><div class="loi-a" id="loi-a5"><div class="nb"><span data-i18n="loi.art">Article</span> 5</div><div><h4 data-i18n="loi.5.t">Mesure</h4><p data-i18n="loi.5.d">Les paramètres sont mesurés, avec leur incertitude.</p></div></div><div class="loi-a" id="loi-a6"><div class="nb"><span data-i18n="loi.art">Article</span> 6</div><div><h4 data-i18n="loi.6.t">Convention</h4><p data-i18n="loi.6.d">Elle vient en dernier, se déclare, et n’efface aucune propriété.</p></div></div><div class="loi-a" id="loi-a7"><div class="nb"><span data-i18n="loi.art">Article</span> 7</div><div><h4 data-i18n="loi.7.t">Omission</h4><p data-i18n="loi.7.d">Une propriété n’est écartée que si son effet, seul et cumulé aux autres omissions, est démontré inférieur à un seuil déclaré avant le calcul, sur l’horizon et le périmètre retenus. Elle est nommée. Ce qui ne se mesure pas n’est jamais compté pour zéro : il est reporté en intervalle ou signalé comme non mesuré.</p></div></div><div class="loi-a" id="loi-a8"><div class="nb"><span data-i18n="loi.art">Article</span> 8</div><div><h4 data-i18n="loi.8.t">Observateur</h4><p data-i18n="loi.8.d">L’effet du résultat publié fait partie du système.</p></div></div></section>
+    <section class="loi-s"><h3 data-i18n="loi.p3">III. Domaine</h3><div class="loi-a" id="loi-a9"><div class="nb"><span data-i18n="loi.art">Article</span> 9</div><div><h4 data-i18n="loi.9.t">Frontière</h4><p data-i18n="loi.9.d">Le domaine est l’ensemble des états d’où un retour au régime de référence reste possible. Ce régime est déclaré. Le coût est défini dans ce domaine. Au-delà, il est déclaré non défini, ni nul ni infini.</p></div></div><div class="loi-a" id="loi-a10"><div class="nb"><span data-i18n="loi.art">Article</span> 10</div><div><h4 data-i18n="loi.10.t">Priorité</h4><p data-i18n="loi.10.d">La contrainte précède le critère.</p></div></div></section>
+    <section class="loi-v"><h3 data-i18n="loi.v.t">Verdict</h3><p data-i18n="loi.v">Un modèle est <strong>morpho-adapté</strong> s’il respecte les articles 1 à 4 et 7, et <strong>dysmorphique</strong> s’il en enfreint un seul. Il est <strong>conforme</strong> s’il respecte les dix articles.</p></section>
+    <p class="loi-def" data-i18n="loi.def">Je nomme <em>physique mathématique financière</em> l’étude des coûts dont le domaine de définition est celui où le retour reste possible.</p>
+    <p class="loi-sig" data-i18n="loi.sig">Thibault Njeckil, décembre 2026</p>
+    <div class="mx-cross loi-x"><button onclick="openPrincipe()" data-i18n="dc.b1">→ Principe de sincérité</button><button onclick="openMatrices()" data-i18n="dc.b2">→ Matrices</button><button onclick="openCalc()" data-i18n="dc.b3">→ Calculateur du Facteur N</button><button onclick="openDisc()" data-i18n="loi.b4">→ Disciplines</button></div>
+  </div>
+</div>
+
 <!-- DISCIPLINES -->
 <div class="view" id="view-disc">
   <div class="ps-wrap">
@@ -1442,16 +1480,16 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     <h2 class="ps-title" data-i18n="dc.title">Lois de la nature et économie : les disciplines</h2>
     <p class="ps-lede" data-i18n="dc.lede">Plusieurs disciplines relient déjà les lois de la nature et l’économie. Chacune pose sa question et s’arrête à un endroit différent : le <em>phénomène</em>, la <em>décision</em>, ou le <em>coût</em>.</p>
     <div class="mx-cross dc-jump"><button onclick="discMine()" data-i18n="dc.jump">↓ Aller à la physique mathématique financière</button></div>
-    <div class="dc-upb"><h3 data-i18n="dc.up.t">Sciences amont</h3><p data-i18n="dc.up.d">Elles décrivent le système, ou fournissent les outils pour le décrire, sans parler de coût. C’est d’elles que viennent les propriétés que le coût devra conserver.</p><div id="dc-up"></div></div>
+    <div class="dc-upb"><h3 data-i18n="dc.up.t">Sciences amont</h3><p data-i18n="dc.up.d">Elles décrivent le système, ou fournissent les outils pour le décrire, sans parler de coût. C’est d’elles que viennent les propriétés que le coût devra reproduire.</p><div id="dc-up"></div></div>
     <div id="dc-root"></div>
     <div class="ps-note" data-i18n="dc.note">Liste des principales disciplines, non close. Une référence repère est donnée pour chacune ; ce n’est pas toujours le texte fondateur. La sortie indiquée est la sortie principale, à titre indicatif : les frontières entre disciplines se recouvrent.</div>
     <section class="dc-mine" id="dc-mine">
       <div class="ps-eyebrow" data-i18n="dc.m.eyebrow">Programme de recherche proposé par Thibault Njeckil</div>
       <h2 class="ps-title" data-i18n="dc.m.title">Physique mathématique financière</h2>
-      <p class="dc-def" data-i18n="dc.m.def">Étudie comment les propriétés d’un système générateur se transmettent à son coût.</p>
-      <div class="dc-mg"><div><h4 data-i18n="dc.m1.t">Sa loi</h4><p data-i18n="dc.m1.d">Le Théorème de Filiation Causale et Naturelle : C(t) = F[X(t)]. Le coût conserve les propriétés du système établies par l’état de la recherche.</p></div><div><h4 data-i18n="dc.m2.t">Sa mesure</h4><p data-i18n="dc.m2.d">Le Facteur N : l’écart entre le coût qui conserve ces propriétés et celui qui les perd.</p></div><div><h4 data-i18n="dc.m3.t">Sa règle de déclaration</h4><p data-i18n="dc.m3.d">Le Principe de sincérité : aucune propriété n’est écartée en silence.</p></div><div><h4 data-i18n="dc.m4.t">Ce qui la distingue</h4><p data-i18n="dc.m4.d">À la connaissance de l’auteur, aucune autre discipline ne fait de cette transmission une obligation.</p></div></div>
+      <p class="dc-def" data-i18n="dc.m.def">Étude des coûts dont le domaine de définition est celui où le retour reste possible.</p>
+      <div class="dc-mg"><div><h4 data-i18n="dc.m1.t">Sa loi</h4><p data-i18n="dc.m1.d">La loi de filiation, forme normative du Théorème de Filiation Causale et Naturelle : C(t) = F[X(t)]. Le coût reproduit chaque propriété établie du système.</p></div><div><h4 data-i18n="dc.m2.t">Sa mesure</h4><p data-i18n="dc.m2.d">Le Facteur N : l’écart entre le coût qui reproduit ces propriétés et celui qui les perd.</p></div><div><h4 data-i18n="dc.m3.t">Sa règle de déclaration</h4><p data-i18n="dc.m3.d">Le Principe de sincérité : aucune propriété n’est écartée en silence.</p></div><div><h4 data-i18n="dc.m4.t">Ce qui la distingue</h4><p data-i18n="dc.m4.d">À la connaissance de l’auteur, aucune autre discipline ne fait de cette transmission une obligation.</p></div></div>
       <p class="dc-why" data-i18n="dc.m.why">Personne ne peut l’écrire seul : <strong>le physicien décrit, le mathématicien traduit, le financier chiffre.</strong> Elle ne remplace aucune des disciplines ci-dessus ; elle relie leurs résultats jusqu’au coût.</p>
-      <div class="mx-cross"><button onclick="openPrincipe()" data-i18n="dc.b1">→ Principe de sincérité</button><button onclick="openMatrices()" data-i18n="dc.b2">→ Matrices</button><button onclick="openCalc()" data-i18n="dc.b3">→ Calculateur du Facteur N</button></div>
+      <div class="mx-cross"><button onclick="openLoi()" data-i18n="th.loi">→ Lire la loi de filiation</button><button onclick="openPrincipe()" data-i18n="dc.b1">→ Principe de sincérité</button><button onclick="openMatrices()" data-i18n="dc.b2">→ Matrices</button><button onclick="openCalc()" data-i18n="dc.b3">→ Calculateur du Facteur N</button></div>
     </section>
   </div>
 </div>
@@ -1464,6 +1502,7 @@ details.cx-calcd[open] summary::before{content:"▾ "}
     <h2 class="cx-title" id="cx-title"></h2>
     <p class="cx-lede" id="cx-lede"></p>
     <span class="cx-warn" id="cx-warn"></span>
+    <p class="cx-demo"><button onclick="openLoi()" data-i18n="cx.demo.b">Lire la loi</button></p>
     <div class="cx-exp"><button id="cx-exp-btn" onclick="cxExport()"></button><span id="cx-exp-note"></span></div>
     <div class="cx-dom" id="cx-dom" style="display:none"></div>
     <div class="cx-base" id="cx-base"></div>
@@ -2298,9 +2337,12 @@ function updatePolycrise() {
 
   const totalCoup = polyState.cpl_clim_epi + polyState.cpl_clim_bio + polyState.cpl_epi_clim + polyState.cpl_bio_epi + polyState.cpl_cyber_clim + polyState.cpl_cyber_epi;
   let msg;
-  if (totalCoup < 0.5) msg = `<strong>Couplages faibles.</strong> Surcharge polycrise limitée à <strong>+${overPct}%</strong>. Les instances restent quasi-additives.`;
-  else if (totalCoup < 1.5) msg = `<strong>Couplages significatifs.</strong> Surcharge polycrise <strong>+${overPct}%</strong>. La somme des risques isolés sous-estime la réalité couplée.`;
-  else msg = `<strong>Couplages forts.</strong> Surcharge polycrise <strong>+${overPct}%</strong> — les interdépendances amplifient massivement. Une approche silo par risque manque l'essentiel.`;
+  const frL = CURRENT_LANG !== 'en';
+  const lvl = totalCoup < 0.5 ? (frL ? 'Couplages faibles.' : 'Weak couplings.') : totalCoup < 1.5 ? (frL ? 'Couplages significatifs.' : 'Significant couplings.') : (frL ? 'Couplages forts.' : 'Strong couplings.');
+  const sgn = (overPct >= 0 ? '+' : '−') + Math.abs(overPct);
+  msg = frL
+    ? `<strong>${lvl}</strong> Coût couplé / somme des coûts isolés − 1 = <strong>${sgn}\u00a0%</strong>.`
+    : `<strong>${lvl}</strong> Coupled cost / sum of isolated costs − 1 = <strong>${sgn}%</strong>.`;
   document.getElementById('poly-diag-text').innerHTML = msg;
 }
 
@@ -2330,6 +2372,7 @@ function openPolycrise() {
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
+  document.getElementById('view-loi').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-polycrise').classList.add('active');
@@ -2445,6 +2488,7 @@ function openRecits() {
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
+  document.getElementById('view-loi').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-recits').classList.add('active');
@@ -2511,6 +2555,7 @@ function openBoucle() {
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
+  document.getElementById('view-loi').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-boucle').classList.add('active');
@@ -2564,6 +2609,7 @@ function openRegime() {
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
+  document.getElementById('view-loi').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-regime').classList.add('active');
@@ -2585,6 +2631,7 @@ function openEcart() {
   document.getElementById('view-ecart').classList.add('active');
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
+  document.getElementById('view-loi').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('crumb-home').classList.remove('active');
   document.getElementById('crumb-inst').textContent = 'Écart structurel';
@@ -2602,6 +2649,7 @@ function openPrincipe() {
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
+  document.getElementById('view-loi').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.add('active');
   document.getElementById('crumb-home').classList.remove('active');
@@ -2663,6 +2711,7 @@ function goHome() {
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
+  document.getElementById('view-loi').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('crumb-home').classList.add('active');
@@ -2704,6 +2753,7 @@ function openInstance(id) {
   document.getElementById('view-ecart').classList.remove('active');
   document.getElementById('view-calc').classList.remove('active');
   document.getElementById('view-disc').classList.remove('active');
+  document.getElementById('view-loi').classList.remove('active');
   document.getElementById('view-matrices').classList.remove('active');
   document.getElementById('view-principe').classList.remove('active');
   document.getElementById('view-instance').classList.add('active');
@@ -2920,11 +2970,11 @@ const I18N = {
     'card.regime.d': 'Dette prudentielle cachée — même mécanisme sur climat et cyber.',
     'card.ecart.cat': 'Écart structurel',
     'card.ecart.n': 'Facteur N',
-    'card.ecart.d': "Le coût morpho-adapté est de l'ordre de N fois le coût standard. Pas une marge, un facteur.",
+    'card.ecart.d': "Le coût morpho-adapté vaut N fois le coût standard. Pas une marge, un facteur.",
     'card.principe.cat': 'Principe de méthode',
     'card.principe.n': 'Sincérité de coûtenance',
     'card.principe.d': "Un chiffre est sincère s'il ne sous-estime pas les coûts et ne surestime pas les couvertures. Sept déclarations conditionnent la sincérité.",
-    'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.',
+    'home.footer': 'Quatre <strong>substrats</strong> instanciés (Forme · Dynamique · Audit), cinq <strong>vues transversales</strong> qui démontrent la portée générique du théorème, deux <strong>compléments de méthode</strong> (le Principe de sincérité et les Matrices de morpho-adaptation), la <strong>loi de filiation</strong>, un <strong>calculateur</strong> du Facteur N, et une carte des <strong>disciplines</strong>.',
     // Demo prompt
     'prompt.text': '<b>Démo guidée</b> — parcourt les 10 vues en ~2 minutes. Démarrage automatique dans <span id="demo-countdown">10</span>s, ou explorez librement ci-dessous.',
     'prompt.cancel': 'Annuler',
@@ -2940,17 +2990,17 @@ const I18N = {
     'tab.forme': 'Forme',
     'tab.dyn': 'Dynamique',
     'tab.audit': 'Audit',
-    'forme.explain': '<strong>Vérification du théorème.',
+    'forme.explain': "<strong>Vérification du théorème.</strong> Les six dimensions du <em>Corollaire 2</em> sont instanciées pour ce générateur. Pour chacune, deux courbes : la forme <em>vraie</em> du système (orange) et celle du modèle statistique (bleu). Un modèle <em>morpho-adapté</em> les fait coïncider sur <strong>toutes</strong> les dimensions.",
     'forme.morphoLbl': 'Morpho-adaptation du modèle',
-    'forme.ends': '<span>DYSMORPHIQUE',
-    'forme.legGen': '<span class="dot" style="background:var(--r2)">',
-    'forme.legMod': '<span class="dot" style="background:var(--r1)">',
+    'forme.ends': "<span>DYSMORPHIQUE</span><span>MORPHO-ADAPTÉ</span>",
+    'forme.legGen': "<span class=\"dot\" style=\"background:var(--r2)\"></span>Générateur — forme naturelle",
+    'forme.legMod': "<span class=\"dot\" style=\"background:var(--r1)\"></span>Modèle — représentation statistique",
     'forme.score': 'Score par dim = recouvrement L¹. Score global = moyenne.',
     'forme.sixDims': 'Six dimensions du Corollaire 2',
     'forme.dimList': 'Ontologique · Causale · Dynamique · Temporelle · Spatiale · Épistémique',
     'forme.globOv': 'Recouvrement global',
     'forme.verdict': 'Filiation trahie',
-    'forme.diag': '<strong>Diagnostic :',
+    'forme.diag': "<strong>Diagnostic :</strong> Le modèle actuel trahit la filiation.",
     'dyn.gen': 'Générateur',
     'dyn.fil': 'Filiation',
     'dyn.opF': 'Opérateur F',
@@ -2959,8 +3009,8 @@ const I18N = {
     'dyn.diagLbl': 'Diagnostic dynamique',
     'dyn.ctT': 'Coût C(t) — unités relatives',
     'dyn.ctS': 'Espéré, P95, P99 (rapportés à R1)',
-    'dyn.legCap': '<span class="dot" style="background:var(--th)">',
-    'dyn.legTr': '<span class="dot" style="background:var(--st)">',
+    'dyn.legCap': "<span class=\"dot\" style=\"background:var(--th)\"></span>Capacité",
+    'dyn.legTr': "<span class=\"dot\" style=\"background:var(--st)\"></span>Transféré",
     'dyn.trajT': 'Trajectoire X(t)',
     'dyn.cumT': 'Cumul relatif',
     'dyn.cumS': 'Morpho vs dysmorphique',
@@ -2986,7 +3036,7 @@ const I18N = {
     'poly.cat': 'Théorème étendu',
     'poly.nm': 'Polycrise couplée',
     'poly.sub': 'Extension multi-générateurs : C(t) = G[X_climat, X_épid, X_bio, couplages]',
-    'poly.explain': '<strong>Filiation multi-générateurs.',
+    'poly.explain': "<strong>Filiation multi-générateurs.</strong> Le théorème étendu pose qu'en polycrise, le coût total dépend non seulement des générateurs individuels mais de leurs <em>couplages causaux</em>. Ajustez l'intensité de chaque couplage pour voir l'écart entre coût couplé et somme des coûts isolés.",
     'poly.c1h': 'Climat → Épidémie',
     'poly.c1s': 'Réchauffement libère nouveaux vecteurs (zoonoses, arboviroses)',
     'poly.c2h': 'Climat → Bioaccumulation',
@@ -3002,9 +3052,9 @@ const I18N = {
     'poly.diag': 'Diagnostic polycrise',
     'poly.chT': 'Coût total polycrise vs somme des coûts isolés',
     'poly.chS': 'L\'écart mesure la surcharge polycrise — non-additivité des risques couplés',
-    'poly.legCpl': '<span class="dot" style="background:var(--st)">',
-    'poly.legIso': '<span class="dot" style="background:var(--t2)">',
-    'poly.legSur': '<span class="dot" style="background:var(--dy)">',
+    'poly.legCpl': "<span class=\"dot\" style=\"background:var(--st)\"></span>Coût couplé",
+    'poly.legIso': "<span class=\"dot\" style=\"background:var(--t2)\"></span>Somme isolée",
+    'poly.legSur': "<span class=\"dot\" style=\"background:var(--dy)\"></span>Surcharge polycrise",
     'poly.climT': 'Climat',
     'poly.wWo': 'avec/sans couplages',
     'poly.epiT': 'Épidémie',
@@ -3021,13 +3071,13 @@ const I18N = {
     'poly.surLbl': 'Surcharge polycrise',
     'poly.nonAdd': 'non-additivité',
     'poly.noteStrong': 'Note :',
-    'poly.noteText': 'le coût polycrise n\'est <em>jamais</em> la somme des coûts isolés. Les couplages amplifient — c\'est ce que ta théorie de la coûtenance formalise.',
+    'poly.noteText': "C(X₁, …, Xₙ) = C(X₁) + … + C(Xₙ) seulement si l’additivité est démontrée.",
     'recits.cat': 'Trichotomie temporelle',
     'recits.nm': 'Récits climat — Invertoscope',
-    'recits.t1': '<div class="num">RÉCIT 1',
-    'recits.t2': '<div class="num">RÉCIT 2',
-    'recits.t3': '<div class="num">RÉCIT 3',
-    'recits.t4': '<div class="num">RÉCIT 4',
+    'recits.t1': "<div class=\"num\">RÉCIT 1</div><div class=\"lbl\">Inaction</div><div class=\"sub\">on n'agit jamais</div>",
+    'recits.t2': "<div class=\"num\">RÉCIT 2</div><div class=\"lbl\">Action à temps</div><div class=\"sub\">avant le seuil S</div>",
+    'recits.t3': "<div class=\"num\">RÉCIT 3</div><div class=\"lbl\">Action tardive</div><div class=\"sub\">après la bascule</div>",
+    'recits.t4': "<div class=\"num\">RÉCIT 4</div><div class=\"lbl\">Mal-action</div><div class=\"sub\">τ_eff devient négatif</div>",
     'recits.eq': '<b>C(t) ≡ F[X(t)]</b> — même physique, deux mondes',
     'recits.lClim': 'CLIMAT',
     'recits.lForc': 'physique du forçage',
@@ -3036,50 +3086,50 @@ const I18N = {
     'boucle.cat': 'Fermeture causale',
     'boucle.nm': 'Boucle d\'action — C(t) → Action → X(t)',
     'boucle.sub': 'Théorème étendu : l\'action informée par le coût rétroagit sur le générateur',
-    'boucle.intro': '<strong>Portée politique du théorème.',
-    'boucle.b1': '<div class="ex">EXEMPLE 1',
-    'boucle.b2': '<div class="ex">EXEMPLE 2',
-    'boucle.b3': '<div class="ex">EXEMPLE 3',
-    'boucle.b4': '<div class="ex">EXEMPLE 4',
-    'boucle.b5': '<div class="ex">EXEMPLE 5',
+    'boucle.intro': "<strong>Portée du théorème.</strong> Lorsque le maillon terminal de la chaîne causale — la décision informée par le coût — exerce une influence en retour sur le système générateur, la filiation se ferme en <em>boucle</em>. Cette fermeture rend possible un pilotage informé <strong>seulement si</strong> le modèle est morpho-adapté. Un modèle dysmorphique produit une action désynchronisée qui manque son objet ou l'aggrave (mal-action).",
+    'boucle.b1': "<div class=\"ex\">EXEMPLE 1</div><div class=\"lbl\">Chine — reboisement</div><div class=\"flx\">Loess Plateau, Grande Muraille Verte</div>",
+    'boucle.b2': "<div class=\"ex\">EXEMPLE 2</div><div class=\"lbl\">Prix du carbone</div><div class=\"flx\">Réglementation ETS-UE</div>",
+    'boucle.b3': "<div class=\"ex\">EXEMPLE 3</div><div class=\"lbl\">Retrait assurantiel</div><div class=\"flx\">California FAIR, France CAT NAT</div>",
+    'boucle.b4': "<div class=\"ex\">EXEMPLE 4</div><div class=\"lbl\">Dépollution PFAS</div><div class=\"flx\">Rumilly, Lyon, régulation EU</div>",
+    'boucle.b5': "<div class=\"ex\">EXEMPLE 5</div><div class=\"lbl\">Durcissement cyber-assurance</div><div class=\"flx\">Marché US 2020-2023, LOPMI France</div>",
     'reg.cat': 'Diagnostic présent',
     'reg.nm': 'Régime déjà là — dette prudentielle cachée',
     'reg.sub': 'Même mécanisme structurel sur plusieurs substrats — décalage entre régime R2 physique observé et comptabilisation R1 institutionnelle',
-    'reg.intro': '<strong>Le régime 2 est déjà activé sur plusieurs substrats.',
-    'reg.lgR2': '<span class="dot" style="background:var(--r2)">',
-    'reg.lgR1': '<span class="dot" style="background:var(--r1)">',
-    'reg.lgDet': '<span class="dot" style="background:var(--st)">',
-    'reg.summ': '<strong>Diagnostic transversal.',
+    'reg.intro': "<strong>Le régime 2 est déjà activé sur plusieurs substrats.</strong> La physique du générateur — climat, cyber, épidémie, bioaccumulation — a franchi ses seuils localement. Les cadres institutionnels prudentiels et budgétaires continuent pourtant à comptabiliser les événements comme si nous étions en régime R1 — <em>stationnaires, gaussiens, non corrélés, réversibles</em>. L'écart constitue une <em>dette prudentielle cachée</em> qui bascule silencieusement du privé vers l'État. Le théorème de filiation naturelle formalise cette dette comme <em>conséquence structurelle</em> d'une modélisation dysmorphique — indépendamment du substrat.",
+    'reg.lgR2': "<span class=\"dot\" style=\"background:var(--r2)\"></span>R2 observé — physique réelle",
+    'reg.lgR1': "<span class=\"dot\" style=\"background:var(--r1)\"></span>R1 comptabilisé — cadre institutionnel",
+    'reg.lgDet': "<span class=\"dot\" style=\"background:var(--st)\"></span>Dette cachée — bascule silencieuse",
+    'reg.summ': "<strong>Diagnostic transversal.</strong> Le même mécanisme structurel opère sur les deux substrats : bascule R1→R2 physique documentée, comptabilisation prudentielle inchangée, dette qui migre silencieusement vers l'État. La <em>dette prudentielle cachée</em> n'est ni une fatalité climatique ni une exception cyber — c'est une <em>conséquence morphologique</em> qui traverse les substrats dès que le modèle est dysmorphique.",
     'ec.cat': 'Écart structurel',
-    'ec.nm': 'Coût morpho-adapté ≈ N × Coût standard',
-    'ec.sub': 'Le facteur N déplace la décision — l\'anomalie en pourcentage ne la déplace pas',
-    'ec.intro': '<strong>L\'écart entre la voie standard et la voie morpho-adaptée est un <em>facteur multiplicatif</em>, pas une marge de correction.',
+    'ec.nm': "Coût morpho-adapté = N × Coût standard",
+    'ec.sub': "N = C<sub>filial</sub> / C<sub>standard</sub>",
+    'ec.intro': "<strong>L'écart entre la voie standard et la voie morpho-adaptée est un <em>facteur multiplicatif</em>, pas une marge de correction.</strong>",
     'ec.cStd': 'C_standard',
     'ec.cStdSub': 'voie actuarielle classique',
     'ec.factSub': 'facteur structurel',
     'ec.cFil': 'C_filial',
     'ec.cFilSub': 'voie morpho-adaptée',
-    'ec.formSub': 'N &gt; 1 structurellement — la voie standard sous-évalue systématiquement',
-    'ec.i1t': 'Sous-évaluation structurelle',
-    'ec.i1d': 'Le coût réel du risque dérivé d\'un système naturel est structurellement sous-évalué par la voie standard.',
+    'ec.formSub': "À paramètres identiques : N ≠ 1 ⇒ une propriété établie manque au modèle standard.",
+    'ec.i1t': "Sous-évaluation",
+    'ec.i1d': "N &gt; 1 ⇒ C<sub>standard</sub> &lt; C<sub>filial</sub>.",
     'ec.i2t': 'Arbitrages faussés',
-    'ec.i2d': 'Les arbitrages économiques entre action et inaction sont faussés en faveur de l\'inaction.',
+    'ec.i2d': "N &gt; 1 ⇒ le coût de l’inaction entre dans l’arbitrage divisé par N.",
     'ec.i3t': 'Capital prudentiel insuffisant',
-    'ec.i3d': 'Le capital prudentiel mobilisé couvre une fraction du risque effectif.',
+    'ec.i3d': "N &gt; 1 ⇒ un capital calé sur C<sub>standard</sub> couvre 1/N de C<sub>filial</sub>.",
     'ec.i4t': 'Dette systémique cachée',
-    'ec.i4d': 'La dette systémique cachée s\'accumule au rythme du régime installé, jusqu\'à devenir brutalement visible.',
+    'ec.i4d': "N &gt; 1 ⇒ D = C<sub>filial</sub> − C<sub>standard</sub> = (N − 1) × C<sub>standard</sub>.",
     'ec.srcT': 'Les trois sources d\'amplification — exemple climat',
-    'ec.srcSub': 'D\'où vient structurellement le facteur N ? Trois propriétés mathématiquement distinctes, qui convergent toutes dans le sens d\'une amplification.',
+    'ec.srcSub': "Trois propriétés mathématiquement distinctes.",
     'ec.nlT': 'Non-linéarité',
     'ec.nlD': 'Les équations de la dynamique ne respectent pas l\'additivité : la réponse n\'est pas proportionnelle à la cause.',
     'ec.nsT': 'Non-stationnarité',
     'ec.nsD': 'Les propriétés statistiques du processus dépendent du temps : moyenne, variance, extrêmes dérivent.',
     'ec.insT': 'Instabilité',
     'ec.insD': 'Des équilibres ou trajectoires ne résistent pas aux petites perturbations : bifurcations, bascules, hystérèse.',
-    'ec.conv': 'Les trois propriétés sont <strong>analytiquement distinctes',
-    'ec.synth': 'Dans un modèle de coût financier du risque physique climatique, la <strong>non-linéarité',
-    'ec.summ': '<strong>L\'écart n\'est pas une marge d\'incertitude — c\'est un décalage d\'objet.',
-    'foot.discl': '<strong>Vérification visuelle du théorème.',
+    'ec.conv': "Les trois propriétés sont <strong>analytiquement distinctes</strong>. Leurs contributions à N se <strong>multiplient</strong>.",
+    'ec.synth': "Dans un modèle de coût financier du risque physique climatique, la <strong>non-linéarité</strong> porte sur la dynamique climatique et la relation aléa-dommage, la <strong>non-stationnarité</strong> porte sur le processus aléa-exposition et ses structures de dépendance dans le temps, et l'<strong>instabilité</strong> porte sur la trajectoire du système financier exposé.",
+    'ec.summ': "<strong>L'écart n'est pas une marge d'incertitude — c'est un décalage d'objet.</strong> Un modèle qui ne préserve pas les propriétés du générateur ne modélise pas ce générateur ; il modélise un autre objet qu'il appelle du même nom. Ce décalage ne se résorbe pas par calibration fine — il exige un changement de cadre.",
+    'foot.discl': "<strong>Vérification visuelle du théorème.</strong> Distributions statistiques calibrées sur références documentées (voir Sources). Aucune projection monétaire.",
     // === Démo narration (FR) ===
     'demo.d1': 'Théorème de Filiation Naturelle : C(t) = F[X(t)]',
     'demo.d2': 'Trois substrats naturels — une seule loi mathématique',
@@ -3093,7 +3143,7 @@ const I18N = {
     'demo.bou1': "Boucle d'action — l'action informée par le coût rétroagit sur le générateur",
     'demo.exPrefix': 'Exemple : ',
     'demo.reg': 'Régime déjà là — la dette prudentielle cachée est empirique, sur climat et cyber',
-    'demo.ec': 'Écart structurel — le coût morpho-adapté est de l\'ordre de N fois le coût standard',
+    'demo.ec': "Écart structurel — le coût morpho-adapté vaut N fois le coût standard",
     'demo.final': 'Théorème de Filiation Naturelle — vérifié sur toutes ses conséquences',
     // Principe
     'ps.eyebrow': 'Principe de méthode · complément au théorème',
@@ -3119,9 +3169,47 @@ const I18N = {
     'ps.d6.t': 'Scénario de référence',
     'ps.d6.d': "Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050 ? Un chiffre n'a de sens que rapporté à son scénario.",
     'ps.d7.t': 'Paradigme de soutenabilité',
-    'ps.d7.d': "Faible ou forte ? En faible, toute perte reste compensable et le chiffre se lit en coût-bénéfice. En forte, au-delà de la distance d’état, la perte ne se compense plus : le chiffre n’en est qu’une borne inférieure, et la décision suit d’abord la contrainte physique.",
+    'ps.d7.d': "Faible ou forte ? En faible, toute perte est compensable. En forte, au-delà de la distance d’état, la perte ne se compense plus : le chiffre est une borne inférieure.",
     'ps.art': "<strong>Articulation avec le théorème.</strong> Le <strong>Théorème de Filiation Naturelle</strong> est <em>ontologique</em> : il dit que le coût hérite de la forme du système générateur. Le <strong>Principe de sincérité de coûtenance</strong> est <em>épistémique</em> : il dit que toute publication d'un coût doit déclarer la généalogie méthodologique qui l'a produite. Les deux ensemble forment une discipline de <strong>coûtenance</strong> : ce qui doit être représenté, et ce qui doit être déclaré de ce que l'on représente.",
     'ps.note': "Une déclaration manquante parmi les sept suffit à placer le chiffre hors du cadre de sincérité ici défini, indépendamment de la rigueur statistique du calcul qui l'a produit. Un chiffre sans généalogie méthodologique reste évaluable, mais pas tenu pour sincère au sens de la <strong>coûtenance</strong> : l'écart entre ce que le chiffre présente et ce que sa méthode voit effectivement reste à la charge de celui qui le publie.",
+    "card.loi.cat": "Forme normative du théorème",
+    "card.loi.n": "La loi de filiation",
+    "card.loi.d": "Ce que le théorème impose à un modèle de coût, en dix articles et un verdict.",
+    "card.loi.p": "3 parties · 10 articles<br>1 verdict",
+    "th.loi": "→ Lire la loi de filiation",
+    "loi.eyebrow": "Forme normative du Théorème de Filiation Causale et Naturelle",
+    "loi.title": "La loi de filiation",
+    "loi.pre": "<strong>Préambule.</strong> Les propriétés des systèmes dynamiques sont connues : mémoire, seuils, hystérèse, dérive, sauts, extrêmes, rétroactions, délais, couplages. Pour un système donné, la recherche établit lesquelles il porte.",
+    "loi.p1": "I. Filiation",
+    "loi.p2": "II. Sincérité",
+    "loi.p3": "III. Domaine",
+    "loi.art": "Article",
+    "loi.v.t": "Verdict",
+    "loi.v": "Un modèle est <strong>morpho-adapté</strong> s’il respecte les articles 1 à 4 et 7, et <strong>dysmorphique</strong> s’il en enfreint un seul. Il est <strong>conforme</strong> s’il respecte les dix articles.",
+    "loi.def": "Je nomme <em>physique mathématique financière</em> l’étude des coûts dont le domaine de définition est celui où le retour reste possible.",
+    "loi.sig": "Thibault Njeckil, décembre 2026",
+    "loi.b4": "→ Disciplines",
+    "cx.demo.b": "Lire la loi",
+    "loi.1.t": "Système",
+    "loi.1.d": "Le système se définit avec ses couplages.",
+    "loi.2.t": "Propriétés",
+    "loi.2.d": "Elles sont établies avant tout calcul de coût, et indépendamment de lui.",
+    "loi.3.t": "Conservation",
+    "loi.3.d": "Le coût reproduit chaque propriété établie, sauf omission justifiée selon l’article 7. Il n’en invente aucune.",
+    "loi.4.t": "Composition",
+    "loi.4.d": "Le coût d’un ensemble se calcule sur l’ensemble. Il n’est égal à la somme des coûts que si l’additivité est démontrée.",
+    "loi.5.t": "Mesure",
+    "loi.5.d": "Les paramètres sont mesurés, avec leur incertitude.",
+    "loi.6.t": "Convention",
+    "loi.6.d": "Elle vient en dernier, se déclare, et n’efface aucune propriété.",
+    "loi.7.t": "Omission",
+    "loi.7.d": "Une propriété n’est écartée que si son effet, seul et cumulé aux autres omissions, est démontré inférieur à un seuil déclaré avant le calcul, sur l’horizon et le périmètre retenus. Elle est nommée. Ce qui ne se mesure pas n’est jamais compté pour zéro : il est reporté en intervalle ou signalé comme non mesuré.",
+    "loi.8.t": "Observateur",
+    "loi.8.d": "L’effet du résultat publié fait partie du système.",
+    "loi.9.t": "Frontière",
+    "loi.9.d": "Le domaine est l’ensemble des états d’où un retour au régime de référence reste possible. Ce régime est déclaré. Le coût est défini dans ce domaine. Au-delà, il est déclaré non défini, ni nul ni infini.",
+    "loi.10.t": "Priorité",
+    "loi.10.d": "La contrainte précède le critère.",
     "card.disc.cat": "Situer la démarche",
     "card.disc.n": "Disciplines",
     "card.disc.d": "Les principales disciplines qui relient lois de la nature et économie, et la place de la physique mathématique financière parmi elles.",
@@ -3138,15 +3226,15 @@ const I18N = {
     "dc.lede": "Plusieurs disciplines relient déjà les lois de la nature et l’économie. Chacune pose sa question et s’arrête à un endroit différent : le <em>phénomène</em>, la <em>décision</em>, ou le <em>coût</em>.",
     "dc.jump": "↓ Aller à la physique mathématique financière",
     "dc.up.t": "Sciences amont",
-    "dc.up.d": "Elles décrivent le système, ou fournissent les outils pour le décrire, sans parler de coût. C’est d’elles que viennent les propriétés que le coût devra conserver.",
+    "dc.up.d": "Elles décrivent le système, ou fournissent les outils pour le décrire, sans parler de coût. C’est d’elles que viennent les propriétés que le coût devra reproduire.",
     "dc.note": "Liste des principales disciplines, non close. Une référence repère est donnée pour chacune ; ce n’est pas toujours le texte fondateur. La sortie indiquée est la sortie principale, à titre indicatif : les frontières entre disciplines se recouvrent.",
     "dc.m.eyebrow": "Programme de recherche proposé par Thibault Njeckil",
     "dc.m.title": "Physique mathématique financière",
-    "dc.m.def": "Étudie comment les propriétés d’un système générateur se transmettent à son coût.",
+    "dc.m.def": "Étude des coûts dont le domaine de définition est celui où le retour reste possible.",
     "dc.m1.t": "Sa loi",
-    "dc.m1.d": "Le Théorème de Filiation Causale et Naturelle : C(t) = F[X(t)]. Le coût conserve les propriétés du système établies par l’état de la recherche.",
+    "dc.m1.d": "La loi de filiation, forme normative du Théorème de Filiation Causale et Naturelle : C(t) = F[X(t)]. Le coût reproduit chaque propriété établie du système.",
     "dc.m2.t": "Sa mesure",
-    "dc.m2.d": "Le Facteur N : l’écart entre le coût qui conserve ces propriétés et celui qui les perd.",
+    "dc.m2.d": "Le Facteur N : l’écart entre le coût qui reproduit ces propriétés et celui qui les perd.",
     "dc.m3.t": "Sa règle de déclaration",
     "dc.m3.d": "Le Principe de sincérité : aucune propriété n’est écartée en silence.",
     "dc.m4.t": "Ce qui la distingue",
@@ -3176,7 +3264,7 @@ const I18N = {
     'card.calc.p': '4 systèmes · propriétés propres à chacun<br>formules visibles',
     'btn.calc': 'Calculateur du Facteur N →',
     // === New additions (FR) ===
-    'hero.lead': 'Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés structurelles pertinentes du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur trois substrats naturels — et sur leur couplage polycrise.',
+    'hero.lead': 'Le Théorème de Filiation Naturelle pose que la représentation mathématique du coût C(t) doit préserver les propriétés établies du générateur naturel X(t). Ce simulateur vérifie visuellement le théorème sur quatre substrats — et sur leur couplage polycrise.',
     'theorem.desc': 'où <strong>F</strong> est un opérateur de filiation dont la forme est <em>morpho-adaptée</em> au générateur X(t) — c\'est-à-dire dont la morphologie mathématique préserve <strong>l\'ensemble</strong> des propriétés dynamiques du système naturel producteur. Un modèle qui trahit cette filiation sur une ou plusieurs propriétés est <strong style="color:var(--dy)">dysmorphique</strong>.',
     'corol.1.n': 'COROLLAIRE 1',
     'corol.2.n': 'COROLLAIRE 2',
@@ -3191,7 +3279,7 @@ const I18N = {
     'card.recits.p': 'Triplet<br>montant × timing × espace',
     'card.boucle.p': 'C(t) → Action → X(t)<br>théorème étendu',
     'card.regime.p': 'Dette cachée<br>cas documentés',
-    'card.ecart.p': 'C_filial ≈ N × C_standard<br>N &gt; 1 structurellement',
+    'card.ecart.p': "C_filial = N × C_standard<br>N ≠ 1 : une propriété manque",
     'card.principe.p': 'Ni sous-estimer<br>ni surestimer',
     'bou.svg.gen': 'Générateur',
     'bou.svg.nat': 'naturel',
@@ -3204,7 +3292,7 @@ const I18N = {
     'bou.svg.mod': 'X(t) modifié',
     'bou.svg.ferm': 'Fermeture causale — l\'action rétroagit sur le générateur',
     'ec.nlList': '<li>Équations climat couplées atmosphère-océan-cryosphère</li><li>Sensibilité climatique dépendante du régime</li><li>Rétroactions albédo, vapeur d\'eau, nuages, carbone</li><li>Fonctions de dommage non proportionnelles à l\'intensité</li><li>Dépendances de queue non réductibles aux corrélations ordinaires</li>',
-    'ec.nsList': '<li>Moyenne mondiale de température qui dérive</li><li>Fréquence des ouragans de catégorie 4-5 qui augmente</li><li>Canicules dépassant plus souvent les records</li><li>Échantillon 1961-1990 non représentatif du présent</li><li>Notion de "période de retour" qui perd son sens</li>',
+    'ec.nsList': '<li>Moyenne mondiale de température qui dérive</li><li>Proportion de cyclones tropicaux majeurs (catégories 3 à 5) qui augmente</li><li>Canicules dépassant plus souvent les records</li><li>Échantillon 1961-1990 non représentatif du présent</li><li>Notion de "période de retour" qui perd son sens</li>',
     'ec.insList': '<li>Tipping points (AMOC, Amazonie, permafrost, Groenland)</li><li>Hystérèse marquée, irréversibilité à échelle humaine</li><li>Bassins d\'attraction multiples (Hothouse Earth)</li><li>Retrait assurantiel brutal (Californie, Gironde, Var)</li><li>Effondrement possible de branches d\'assurance</li>',
     // === Sources modal (FR) ===
     'src.title': 'Sources & distributions statistiques',
@@ -3347,11 +3435,11 @@ const I18N = {
     'card.regime.d': 'Hidden prudential debt — same mechanism on climate and cyber.',
     'card.ecart.cat': 'Structural gap',
     'card.ecart.n': 'N-factor',
-    'card.ecart.d': 'The morpho-adapted cost is on the order of N times the standard cost. Not a margin, a factor.',
+    'card.ecart.d': "The morpho-adapted cost is N times the standard cost. Not a margin, a factor.",
     'card.principe.cat': 'Principle of method',
     'card.principe.n': 'Costing Sincerity',
     'card.principe.d': 'A figure is sincere if it neither understates costs nor overstates coverages. Seven declarations condition sincerity.',
-    'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit), five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach, two <strong>method complements</strong> (the Sincerity Principle and the Morpho-adaptation matrices), a Factor N <strong>calculator</strong>, and a map of the <strong>disciplines</strong>.',
+    'home.footer': 'Four <strong>substrates</strong> instantiated (Form · Dynamics · Audit), five <strong>transversal views</strong> that demonstrate the theorem\'s generic reach, two <strong>method complements</strong> (the Sincerity Principle and the Morpho-adaptation matrices), the <strong>law of filiation</strong>, a Factor N <strong>calculator</strong>, and a map of the <strong>disciplines</strong>.',
     // Demo prompt
     'prompt.text': '<b>Guided demo</b> — walks through the 10 views in ~2 minutes. Auto-starts in <span id="demo-countdown">10</span>s, or explore freely below.',
     'prompt.cancel': 'Cancel',
@@ -3440,7 +3528,7 @@ const I18N = {
     'poly.surLbl': 'Polycrisis overload',
     'poly.nonAdd': 'non-additivity',
     'poly.noteStrong': 'Note:',
-    'poly.noteText': 'the polycrisis cost is <em>never</em> the sum of isolated costs. Couplings amplify — that is exactly what your theory of <strong>costing</strong> formalizes.',
+    'poly.noteText': "C(X₁, …, Xₙ) = C(X₁) + … + C(Xₙ) only if additivity is demonstrated.",
     // Narratives
     'recits.cat': 'Temporal trichotomy',
     'recits.nm': 'Climate narratives — Invertoscope',
@@ -3457,7 +3545,7 @@ const I18N = {
     'boucle.cat': 'Causal closure',
     'boucle.nm': "Action loop — C(t) → Action → X(t)",
     'boucle.sub': 'Extended theorem: the action informed by cost feeds back on the generator',
-    'boucle.intro': "<strong>Political reach of the theorem.</strong> When the terminal link of the causal chain — the decision informed by cost — exerts a return influence on the generating system, filiation closes into a <em>loop</em>. This closure makes informed steering possible <strong>if and only if</strong> the model is morpho-adapted. A dysmorphic model produces a desynchronized action that misses its object or worsens it (mis-action).",
+    'boucle.intro': "<strong>Reach of the theorem.</strong> When the terminal link of the causal chain — the decision informed by cost — exerts a return influence on the generating system, filiation closes into a <em>loop</em>. This closure makes informed steering possible <strong>only if</strong> the model is morpho-adapted. A dysmorphic model produces a desynchronized action that misses its object or worsens it (mis-action).",
     'boucle.b1': '<div class="ex">EXAMPLE 1</div><div class="lbl">China — reforestation</div><div class="flx">Loess Plateau, Great Green Wall</div>',
     'boucle.b2': '<div class="ex">EXAMPLE 2</div><div class="lbl">Carbon price</div><div class="flx">EU-ETS regulation</div>',
     'boucle.b3': '<div class="ex">EXAMPLE 3</div><div class="lbl">Insurance withdrawal</div><div class="flx">California FAIR, France CAT NAT</div>',
@@ -3471,28 +3559,28 @@ const I18N = {
     'reg.lgR2': '<span class="dot" style="background:var(--r2)"></span>R2 observed — actual physics',
     'reg.lgR1': '<span class="dot" style="background:var(--r1)"></span>R1 accounted — institutional framework',
     'reg.lgDet': '<span class="dot" style="background:var(--st)"></span>Hidden debt — silent shift',
-    'reg.summ': "<strong>Transversal diagnosis.</strong> The same structural mechanism operates on both substrates: documented R1→R2 physical tipping, unchanged prudential accounting, debt silently migrating to the State. The <em>hidden prudential debt</em> is neither a climate fatality nor a cyber exception — it is a <em>morphological consequence</em> that cuts across substrates whenever the model is dysmorphic. This is exactly what Caroline Hillairet names \"extreme correlation that weakens the mutualising foundation of insurance\" (Caisse des Dépôts, March 2026).",
+    'reg.summ': "<strong>Transversal diagnosis.</strong> The same structural mechanism operates on both substrates: documented R1→R2 physical tipping, unchanged prudential accounting, debt silently migrating to the State. The <em>hidden prudential debt</em> is neither a climate fatality nor a cyber exception — it is a <em>morphological consequence</em> that cuts across substrates whenever the model is dysmorphic.",
     // Écart
     'ec.cat': 'Structural gap',
-    'ec.nm': 'Morpho-adapted cost ≈ N × Standard cost',
-    'ec.sub': "The N factor shifts the decision — a percentage anomaly does not shift it",
-    'ec.intro': "<strong>The gap between the standard path and the morpho-adapted path is a <em>multiplicative factor</em>, not a correction margin.</strong> Current debates on anomalies in standard models (X% understatement, Y% bias, calibration errors) implicitly assume that if the anomaly were corrected, the decision would change. This is false in many practical cases: a percentage anomaly dissolves in large aggregates. A multiplicative factor, however, <em>changes the nature of the decision</em>.",
+    'ec.nm': "Morpho-adapted cost = N × Standard cost",
+    'ec.sub': "N = C<sub>filial</sub> / C<sub>standard</sub>",
+    'ec.intro': "<strong>The gap between the standard path and the morpho-adapted path is a <em>multiplicative factor</em>, not a correction margin.</strong>",
     'ec.cStd': 'C_standard', 'ec.cStdSub': 'classical actuarial path',
     'ec.factSub': 'structural factor',
     'ec.cFil': 'C_filial', 'ec.cFilSub': 'morpho-adapted path',
-    'ec.formSub': 'N &gt; 1 structurally — the standard path systematically underestimates',
-    'ec.i1t': 'Structural underestimation', 'ec.i1d': 'The real cost of risk derived from a natural system is structurally underestimated by the standard path.',
-    'ec.i2t': 'Distorted trade-offs', 'ec.i2d': 'Economic trade-offs between action and inaction are distorted in favor of inaction.',
-    'ec.i3t': 'Insufficient prudential capital', 'ec.i3d': 'The prudential capital mobilized covers only a fraction of the effective risk.',
-    'ec.i4t': 'Hidden systemic debt', 'ec.i4d': 'Hidden systemic debt accumulates at the pace of the installed regime, until it suddenly becomes visible.',
+    'ec.formSub': "With identical parameters: N ≠ 1 ⇒ an established property is missing from the standard model.",
+    'ec.i1t': "Underestimation", 'ec.i1d': "N &gt; 1 ⇒ C<sub>standard</sub> &lt; C<sub>filial</sub>.",
+    'ec.i2t': 'Distorted trade-offs', 'ec.i2d': "N &gt; 1 ⇒ the cost of inaction enters the trade-off divided by N.",
+    'ec.i3t': 'Insufficient prudential capital', 'ec.i3d': "N &gt; 1 ⇒ capital set on C<sub>standard</sub> covers 1/N of C<sub>filial</sub>.",
+    'ec.i4t': 'Hidden systemic debt', 'ec.i4d': "N &gt; 1 ⇒ D = C<sub>filial</sub> − C<sub>standard</sub> = (N − 1) × C<sub>standard</sub>.",
     'ec.srcT': 'The three sources of amplification — climate example',
-    'ec.srcSub': "Where does the N factor structurally come from? Three mathematically distinct properties, all converging toward amplification.",
+    'ec.srcSub': "Three mathematically distinct properties.",
     'ec.nlT': 'Non-linearity', 'ec.nlD': "Dynamical equations do not respect additivity: response is not proportional to cause.",
     'ec.nsT': 'Non-stationarity', 'ec.nsD': 'Statistical properties of the process depend on time: mean, variance, extremes drift.',
     'ec.insT': 'Instability', 'ec.insD': 'Equilibria or trajectories do not resist small perturbations: bifurcations, tippings, hysteresis.',
-    'ec.conv': "The three properties are <strong>analytically distinct</strong> but all converge in the same direction — <strong>amplification</strong>. Each adds to the N factor; their combination composes the amplifications. A model that misses one misses a source of amplification; a model that misses all three misses everything.",
+    'ec.conv': "The three properties are <strong>analytically distinct</strong>. Their contributions to N <strong>multiply</strong>.",
     'ec.synth': "In a financial-cost model of physical climate risk, <strong>non-linearity</strong> concerns climate dynamics and the hazard-damage relation, <strong>non-stationarity</strong> concerns the hazard-exposure process and its dependence structures over time, and <strong>instability</strong> concerns the trajectory of the exposed financial system.",
-    'ec.summ': "<strong>The gap is not a margin of uncertainty — it is a mismatch of object.</strong> A model that does not preserve the properties of the generator does not model that generator; it models a different object under the same name. This mismatch does not resolve through fine calibration — it demands a change of frame. <em>One cannot be responsible for what one does not measure.</em>",
+    'ec.summ': "<strong>The gap is not a margin of uncertainty — it is a mismatch of object.</strong> A model that does not preserve the properties of the generator does not model that generator; it models a different object under the same name. This mismatch does not resolve through fine calibration — it demands a change of frame.",
     // Footer
     'foot.discl': '<strong>Visual verification of the theorem.</strong> Statistical distributions calibrated on documented references (see Sources). No monetary projection.',
 
@@ -3509,7 +3597,7 @@ const I18N = {
     'demo.bou1': "Action loop — action informed by cost feeds back on the generator",
     'demo.exPrefix': 'Example: ',
     'demo.reg': 'Regime already here — the hidden prudential debt is empirical, on climate and cyber',
-    'demo.ec': 'Structural gap — the morpho-adapted cost is on the order of N times the standard cost',
+    'demo.ec': "Structural gap — the morpho-adapted cost is N times the standard cost",
     'demo.final': 'Natural Filiation Theorem — verified across all its consequences',
     // Principe
     'ps.eyebrow': 'Principle of method · complement to the theorem',
@@ -3535,9 +3623,47 @@ const I18N = {
     'ps.d6.t': 'Reference scenario',
     'ps.d6.d': 'Current Policies, Delayed Transition, Fragmented World, NDCs, Below 2 °C, Net Zero 2050? A figure has meaning only relative to its scenario.',
     'ps.d7.t': 'Sustainability paradigm',
-    'ps.d7.d': "Weak or strong? Under weak, every loss remains compensable and the figure reads as cost-benefit. Under strong, beyond the state distance, the loss can no longer be compensated: the figure is only a lower bound, and the decision follows the physical constraint first.",
+    'ps.d7.d': "Weak or strong? Under weak, every loss is compensable. Under strong, beyond the state distance, the loss is no longer compensated: the figure is a lower bound.",
     'ps.art': "<strong>Articulation with the theorem.</strong> The <strong>Natural Filiation Theorem</strong> is <em>ontological</em>: it states that cost inherits the form of the generating system. The <strong>Costing Sincerity Principle</strong> is <em>epistemic</em>: it states that any publication of a cost must declare the methodological lineage that produced it. Together they form a discipline of <strong>costing</strong>: what must be represented, and what must be declared about what is represented.",
     'ps.note': "A single missing declaration among the seven is enough to place the figure outside the sincerity framework defined here, independently of the statistical rigor of the calculation that produced it. A figure without methodological lineage remains evaluable, but is not held as sincere in the sense of <strong>costing</strong>: the gap between what the figure presents and what its method actually sees remains the responsibility of the one who publishes it.",
+    "card.loi.cat": "Normative form of the theorem",
+    "card.loi.n": "The law of filiation",
+    "card.loi.d": "What the theorem requires of a cost model, in ten articles and one verdict.",
+    "card.loi.p": "3 parts · 10 articles<br>1 verdict",
+    "th.loi": "→ Read the law of filiation",
+    "loi.eyebrow": "Normative form of the Causal and Natural Filiation Theorem",
+    "loi.title": "The law of filiation",
+    "loi.pre": "<strong>Preamble.</strong> The properties of dynamical systems are known: memory, thresholds, hysteresis, drift, jumps, extremes, feedbacks, delays, couplings. For a given system, research establishes which of them it carries.",
+    "loi.p1": "I. Filiation",
+    "loi.p2": "II. Sincerity",
+    "loi.p3": "III. Domain",
+    "loi.art": "Article",
+    "loi.v.t": "Verdict",
+    "loi.v": "A model is <strong>morpho-adapted</strong> if it complies with Articles 1 to 4 and 7, and <strong>dysmorphic</strong> if it breaches any one of them. It is <strong>compliant</strong> if it complies with all ten articles.",
+    "loi.def": "I call <em>financial mathematical physics</em> the study of costs whose domain of definition is the one where return remains possible.",
+    "loi.sig": "Thibault Njeckil, December 2026",
+    "loi.b4": "→ Disciplines",
+    "cx.demo.b": "Read the law",
+    "loi.1.t": "System",
+    "loi.1.d": "The system is defined together with its couplings.",
+    "loi.2.t": "Properties",
+    "loi.2.d": "They are established before any cost calculation, and independently of it.",
+    "loi.3.t": "Conservation",
+    "loi.3.d": "The cost reproduces every established property, except for an omission justified under Article 7. It invents none.",
+    "loi.4.t": "Composition",
+    "loi.4.d": "The cost of a whole is calculated on the whole. It equals the sum of the costs only if additivity is demonstrated.",
+    "loi.5.t": "Measurement",
+    "loi.5.d": "Parameters are measured, together with their uncertainty.",
+    "loi.6.t": "Convention",
+    "loi.6.d": "It comes last, is declared, and erases no property.",
+    "loi.7.t": "Omission",
+    "loi.7.d": "A property may be left out only if its effect, alone and combined with the other omissions, is demonstrated to be below a threshold declared before the calculation, over the chosen horizon and scope. It is named. What cannot be measured is never counted as zero: it is reported as an interval or flagged as not measured.",
+    "loi.8.t": "Observer",
+    "loi.8.d": "The effect of the published result is part of the system.",
+    "loi.9.t": "Boundary",
+    "loi.9.d": "The domain is the set of states from which a return to the reference regime remains possible. This regime is declared. The cost is defined within this domain. Beyond it, the cost is declared undefined, neither zero nor infinite.",
+    "loi.10.t": "Priority",
+    "loi.10.d": "The constraint precedes the criterion.",
     "card.disc.cat": "Positioning",
     "card.disc.n": "Disciplines",
     "card.disc.d": "The main disciplines linking laws of nature and economics, and where financial mathematical physics stands among them.",
@@ -3554,15 +3680,15 @@ const I18N = {
     "dc.lede": "Several disciplines already link the laws of nature and economics. Each asks its own question and stops at a different point: the <em>phenomenon</em>, the <em>decision</em>, or the <em>cost</em>.",
     "dc.jump": "↓ Go to financial mathematical physics",
     "dc.up.t": "Upstream sciences",
-    "dc.up.d": "They describe the system, or provide the tools to describe it, without mentioning cost. They are where the properties the cost will have to preserve come from.",
+    "dc.up.d": "They describe the system, or provide the tools to describe it, without mentioning cost. They are where the properties the cost will have to reproduce come from.",
     "dc.note": "A list of the main disciplines, not a closed one. One landmark reference is given for each; it is not always the founding text. The output shown is the main one, as an indication: the boundaries between disciplines overlap.",
     "dc.m.eyebrow": "Research programme proposed by Thibault Njeckil",
     "dc.m.title": "Financial mathematical physics",
-    "dc.m.def": "Studies how the properties of a generating system are passed on to its cost.",
+    "dc.m.def": "The study of costs whose domain of definition is the one where return remains possible.",
     "dc.m1.t": "Its law",
-    "dc.m1.d": "The Causal and Natural Filiation Theorem: C(t) = F[X(t)]. The cost preserves the properties of the system established by the state of research.",
+    "dc.m1.d": "The law of filiation, normative form of the Causal and Natural Filiation Theorem: C(t) = F[X(t)]. The cost reproduces every established property of the system.",
     "dc.m2.t": "Its measure",
-    "dc.m2.d": "Factor N: the gap between the cost that preserves these properties and the one that loses them.",
+    "dc.m2.d": "Factor N: the gap between the cost that reproduces these properties and the one that loses them.",
     "dc.m3.t": "Its disclosure rule",
     "dc.m3.d": "The Sincerity Principle: no property is left out in silence.",
     "dc.m4.t": "What sets it apart",
@@ -3592,7 +3718,7 @@ const I18N = {
     'card.calc.p': '4 systems · each with its own properties<br>visible formulas',
     'btn.calc': 'Factor N calculator →',
     // === New additions (EN) ===
-    'hero.lead': 'The Natural Filiation Theorem posits that the mathematical representation of cost C(t) must preserve the relevant structural properties of the natural generator X(t). This simulator visually verifies the theorem on three natural substrates — and on their polycrisis coupling.',
+    'hero.lead': 'The Natural Filiation Theorem posits that the mathematical representation of cost C(t) must preserve the established properties of the natural generator X(t). This simulator visually verifies the theorem on four substrates — and on their polycrisis coupling.',
     'theorem.desc': 'where <strong>F</strong> is a filiation operator whose form is <em>morpho-adapted</em> to the generator X(t) — i.e. whose mathematical morphology preserves <strong>every</strong> dynamic property of the producing natural system. A model that betrays this filiation on one or more properties is <strong style="color:var(--dy)">dysmorphic</strong>.',
     'corol.1.n': 'COROLLARY 1',
     'corol.2.n': 'COROLLARY 2',
@@ -3607,7 +3733,7 @@ const I18N = {
     'card.recits.p': 'Triplet<br>amount × timing × space',
     'card.boucle.p': 'C(t) → Action → X(t)<br>extended theorem',
     'card.regime.p': 'Hidden debt<br>documented cases',
-    'card.ecart.p': 'C_filial ≈ N × C_standard<br>N &gt; 1 structurally',
+    'card.ecart.p': "C_filial = N × C_standard<br>N ≠ 1: a property is missing",
     'card.principe.p': 'Neither understate<br>nor overstate',
     'bou.svg.gen': 'Generator',
     'bou.svg.nat': 'natural',
@@ -3620,7 +3746,7 @@ const I18N = {
     'bou.svg.mod': 'X(t) modified',
     'bou.svg.ferm': 'Causal closure — action feeds back on the generator',
     'ec.nlList': '<li>Coupled atmosphere-ocean-cryosphere climate equations</li><li>Regime-dependent climate sensitivity</li><li>Albedo, water-vapor, cloud, carbon feedbacks</li><li>Damage functions not proportional to intensity</li><li>Tail dependencies irreducible to ordinary correlations</li>',
-    'ec.nsList': '<li>Drifting global mean temperature</li><li>Rising frequency of category 4-5 hurricanes</li><li>Heatwaves exceeding records more often</li><li>1961-1990 sample unrepresentative of the present</li><li>"Return period" losing its meaning</li>',
+    'ec.nsList': '<li>Drifting global mean temperature</li><li>Rising proportion of major tropical cyclones (categories 3 to 5)</li><li>Heatwaves exceeding records more often</li><li>1961-1990 sample unrepresentative of the present</li><li>"Return period" losing its meaning</li>',
     'ec.insList': '<li>Tipping points (AMOC, Amazon, permafrost, Greenland)</li><li>Marked hysteresis, irreversibility on human scale</li><li>Multiple attraction basins (Hothouse Earth)</li><li>Sudden insurance withdrawal (California, Gironde, Var)</li><li>Possible collapse of insurance branches</li>',
     // === Sources modal (EN) ===
     'src.title': 'Sources & statistical distributions',
@@ -3982,6 +4108,16 @@ function renderDisc(){
     (d.doi ? '<a href="https://doi.org/' + d.doi + '" target="_blank" rel="noopener">' + esc(d.r) + '</a>' : esc(d.r)) + '</div></div><div class="dc-o">' +
     d.o.split('').map(k => '<span class="o' + k + '">' + DISC_O[L][k] + '</span>').join('') + '</div></div>').join('') + '</section>').join('');
 }
+function openLoi(){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-loi').classList.add('active');
+  document.getElementById('crumb-home').classList.remove('active');
+  const ci = document.getElementById('crumb-inst');
+  ci.textContent = I18N_LOI(); ci.style.display = 'inline';
+  document.getElementById('sep-inst').style.display = 'inline';
+  const w = document.querySelector('#view-loi .ps-wrap'); if (w) w.scrollTop = 0;
+}
+function I18N_LOI(){ return CURRENT_LANG === 'en' ? 'Law of filiation' : 'Loi de filiation'; }
 function openDisc(){
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-disc').classList.add('active');
@@ -3993,7 +4129,7 @@ function openDisc(){
   const w = document.querySelector('#view-disc .ps-wrap'); if (w) w.scrollTop = 0;
 }
 // Sur mobile la page entière défile : chaque vue s'ouvre en haut
-['openInstance','openPolycrise','openRecits','openBoucle','openRegime','openEcart','openPrincipe','openMatrices','openCalc','openDisc','goHome'].forEach(n => {
+['openInstance','openPolycrise','openRecits','openBoucle','openRegime','openEcart','openPrincipe','openMatrices','openCalc','openDisc','openLoi','goHome'].forEach(n => {
   const f = window[n]; if (typeof f !== 'function') return;
   window[n] = function(){ const x = f.apply(this, arguments); window.scrollTo(0, 0); document.body.scrollTop = 0; return x; };
 });
@@ -4526,10 +4662,10 @@ const CX_UI = {
        h:'Horizon H', hh:'Coût cumulé, non actualisé.', a:'Valeur des actifs exposés', ah:'Sert uniquement au ratio coût / actifs.',
        yr:'M€/an', yrs:'ans', std:'Coût standard (dysmorphique)', stds:'B₀ × H', mor:'Coût morpho-adapté', mors:'Opérateurs morpho-adaptés actifs',
        ofA:'des actifs', nlab:'Facteur N', nsub:'C<sub>morpho</sub> / C<sub>standard</sub>, sur l\u2019espérance', dlab:'Élargissement de la queue', dsub:'dispersion du coût cumulé, hors Facteur N',
-       chart:'Coût annuel sur l\u2019horizon (M€)', lstd:'standard', lmor:'morpho-adapté', lgap:'sous-estimation', years:'années',
+       chart:'Coût annuel sur l\u2019horizon (M€)', lstd:'standard', lmor:'morpho-adapté', lgap:'écart', years:'années',
        ops:'Opérateurs sur l\u2019espérance', opsq:'Ils déplacent le coût moyen et construisent le Facteur N.',
        dops:'Opérateurs sur la dispersion', dopsq:'Ils ne changent pas le coût moyen : ils élargissent la queue du coût. Ils n\u2019entrent pas dans le Facteur N.',
-       np:'Propriétés non pertinentes pour ce générateur', npq:'Écartées après examen, avec leur justification : c\u2019est ce que la loi exige.',
+       np:'Propriétés non pertinentes pour ce générateur', npq:'Écartées après examen, avec leur raison.',
        dys:'Dysmorphique', mo:'Morpho-adapté', active:'Opérateur actif', instead:'au lieu de : ', ignores:'ignore : ',
        effM:'Contribution au Facteur N (Shapley)', effD:'Effet sur la dispersion du coût cumulé', needS:'sans objet tant que le seuil est ignoré',
        inter:'Contribution de chaque propriété (Shapley)', prodN:'Produit = Facteur N', interT:'Décomposition de Shapley de ln N : chaque opérateur reçoit sa contribution moyenne sur tous les ordres d\u2019activation ; le produit redonne exactement N.',
@@ -4552,10 +4688,10 @@ const CX_UI = {
        h:'Horizon H', hh:'Cumulative cost, undiscounted.', a:'Value of exposed assets', ah:'Used only for the cost / assets ratio.',
        yr:'M€/yr', yrs:'yrs', std:'Standard cost (dysmorphic)', stds:'B₀ × H', mor:'Morpho-adapted cost', mors:'Active morpho-adapted operators',
        ofA:'of assets', nlab:'Factor N', nsub:'C<sub>morpho</sub> / C<sub>standard</sub>, on the expectation', dlab:'Tail widening', dsub:'dispersion of cumulative cost, outside Factor N',
-       chart:'Annual cost over the horizon (M€)', lstd:'standard', lmor:'morpho-adapted', lgap:'underestimation', years:'years',
+       chart:'Annual cost over the horizon (M€)', lstd:'standard', lmor:'morpho-adapted', lgap:'gap', years:'years',
        ops:'Operators on the expectation', opsq:'They shift the mean cost and build Factor N.',
        dops:'Operators on dispersion', dopsq:'They do not change the mean cost: they widen the tail of the cost. They do not enter Factor N.',
-       np:'Properties not relevant to this generator', npq:'Set aside after examination, with their justification: this is what the law requires.',
+       np:'Properties not relevant to this generator', npq:'Set aside after examination, with their reason.',
        dys:'Dysmorphic', mo:'Morpho-adapted', active:'Active operator', instead:'instead of: ', ignores:'ignores: ',
        effM:'Contribution to Factor N (Shapley)', effD:'Effect on dispersion of cumulative cost', needS:'not applicable while the threshold is ignored',
        inter:'Contribution of each property (Shapley)', prodN:'Product = Factor N', interT:'Shapley decomposition of ln N: each operator receives its average contribution over all activation orders; the product gives N exactly.',
@@ -4906,6 +5042,8 @@ function setLang(lang) {
   renderMatrices();
   renderMxMap();
   renderDisc();
+  if (polyCharts.clim && document.getElementById('poly-diag-text').textContent !== '—') updatePolycrise();
+  if (document.getElementById('view-loi').classList.contains('active')) document.getElementById('crumb-inst').textContent = I18N_LOI();
   cxRefresh();
   if (document.getElementById('view-matrices').classList.contains('active')) {
     document.getElementById('crumb-inst').textContent = MX_UI[lang].crumb;
